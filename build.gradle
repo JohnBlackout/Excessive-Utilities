@@ -1,117 +1,73 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
+// Unofficial local backport of Excessive Utilities (1.21.1 NeoForge) to 1.20.1 Forge.
+// Toolchain: ForgeGradle 6 + Kotlin for Forge 4.x + Java 17.
+
 plugins {
 	id 'java-library'
 	id 'idea'
 	id 'maven-publish'
-	id 'net.neoforged.moddev' version '2.0.124'
-	id 'org.jetbrains.kotlin.jvm' version '2.4.10'
-	id "me.modmuss50.mod-publish-plugin" version "2.1.1"
-	id 'org.moddedmc.wiki.toolkit' version '0.5.0'
+	id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+	id 'org.spongepowered.mixin' version '0.7.+'
+	id 'org.jetbrains.kotlin.jvm' version '2.0.21'
 }
-
-def ENV = System.getenv()
-def isLocal = !ENV.containsKey("GITHUB_RUN_NUMBER")
 
 def archiveName = "${mod_id.replace("_", "-")}-${minecraft_version}"
 
-version = "${mod_version}-${isLocal ? "local.${Instant.now().epochSecond}" : "build.${ENV.GITHUB_RUN_NUMBER}"}"
+version = "${mod_version}-backport"
 group = project.mod_group_id
 base.archivesName = archiveName
 
 println("Building version: ${version}")
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-compileKotlin.compilerOptions.jvmTarget = JvmTarget.JVM_21
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+compileKotlin.compilerOptions.jvmTarget = JvmTarget.JVM_17
 
-neoForge {
-	enable {
-		version = neo_version
-		validateAccessTransformers = ENV.CI != "true"
-		disableRecompilation = ENV.CI == "true"
+minecraft {
+	// Official (Mojang) names, same family as the 1.21.1 source.
+	mappings channel: 'official', version: minecraft_version
 
-		accessTransformers {
-			publish(project.file('src/main/resources/META-INF/accesstransformer.cfg'))
-		}
-	}
+	// NOTE: the 1.21.1 access transformer uses official names; Forge 1.20.1 ATs need SRG names.
+	// It gets converted in a later stage, so it is intentionally not wired yet.
+	// accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
 
-	parchment {
-		mappingsVersion = project.parchment_mappings_version
-		minecraftVersion = project.parchment_minecraft_version
-	}
+	copyIdeResources = true
 
 	runs {
 		configureEach {
-			systemProperty 'forge.logging.markers', 'REGISTRIES'
+			workingDirectory project.file('run')
+			property 'forge.logging.markers', 'REGISTRIES'
+			property 'forge.logging.console.level', 'debug'
 
-			logLevel = org.slf4j.event.Level.DEBUG
+			mods {
+				"${mod_id}" {
+					source sourceSets.main
+				}
+			}
 		}
 
-		"Client-One" {
-			client()
-			ideName = "Client One"
-			systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-
-			if (ENV.MC_CLIENT_ARGS) {
-				programArguments.addAll(ENV.MC_CLIENT_ARGS.split(' '))
-			}
-
-			gameDirectory = file 'runs/1-21/client'
-		}
-
-		"Client-Two" {
-			client()
-			ideName = "Client Two"
-			systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-
-			gameDirectory = file 'runs/1-21/client'
-
-			if (ENV.MC_CLIENT_2_ARGS) {
-				programArguments.addAll(ENV.MC_CLIENT_2_ARGS.split(' '))
-			}
+		client {
+			property 'forge.enabledGameTestNamespaces', mod_id
 		}
 
 		server {
-			server()
-			ideName = "Server"
-			programArgument '--nogui'
-			systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-
-			gameDirectory = file 'runs/1-21/server'
-		}
-
-		gameTestServer {
-			type = "gameTestServer"
-			systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+			property 'forge.enabledGameTestNamespaces', mod_id
+			args '--nogui'
 		}
 
 		data {
-			data()
-
-			programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
-
-			gameDirectory = file 'runs/1-21/client'
-		}
-
-		"Wiki-Export-Client" {
-			client()
-			gameDirectory = file 'runs/1-21/wiki_exporter'
-			systemProperty 'wiki_exporter.enabled', 'true'
+			workingDirectory project.file('run-data')
+			args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
 		}
 	}
+}
 
-	mods {
-		"${mod_id}" {
-			sourceSet(sourceSets.main)
-		}
-	}
+mixin {
+	add sourceSets.main, "${mod_id}.refmap.json"
+	config "mixins.${mod_id}.json"
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
-
-configurations {
-	runtimeClasspath.extendsFrom localRuntime
-}
 
 repositories {
 	mavenLocal()
@@ -121,74 +77,60 @@ repositories {
 		url = 'https://thedarkcolour.github.io/KotlinForForge/'
 	}
 
-	// For EMI
+	// Curios
 	maven {
-		name = "TerraformersMC"
-		url = "https://maven.terraformersmc.com/releases/"
+		name = 'Illusive Soulworks maven'
+		url = 'https://maven.theillusivec4.top/'
 	}
 
-	// For Curios
-	repositories {
-		maven {
-			name = "Illusive Soulworks maven"
-			url = "https://maven.theillusivec4.top/"
-		}
-	}
-
-	// For Modonomicon
-	maven {
-		url = "https://dl.cloudsmith.io/public/klikli-dev/mods/maven/"
-		content {
-			includeGroup "com.klikli_dev"
-		}
-	}
-
-	// For Patchouli DataGen and Aaron
-	maven {
-		url = "https://maven.latvian.dev/releases"
-		content {
-			includeGroup "dev.aaronhowser.mods"
-		}
-	}
-
-	maven { url = "https://maven.sinytra.org" }
-
+	// JEI
 	maven {
 		name = "Jared's maven"
-		url = "https://maven.blamejared.com/"
+		url = 'https://maven.blamejared.com/'
 	}
 
+	maven { url = 'https://maven.minecraftforge.net/' }
 }
 
 dependencies {
-	implementation "thedarkcolour:kotlinforforge-neoforge:${kff_version}"
+	minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
-//	compileOnly "dev.emi:emi-neoforge:${emi_version}:api"
-//	runtimeOnly "dev.emi:emi-neoforge:${emi_version}"
+	implementation "thedarkcolour:kotlinforforge:${kff_version}"
 
-	compileOnly("mezz.jei:jei-1.21.1-neoforge-api:${jei_version}")
-	runtimeOnly("mezz.jei:jei-1.21.1-neoforge:${jei_version}")
+	compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}")
 
-	compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
-	runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+	implementation fg.deobf("top.theillusivec4.curios:curios-forge:${curios_version}")
 
-//	implementation("com.klikli_dev:modonomicon-1.21.1-neoforge:${modonomicon_version}") { transitive = false }
+	annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
 
-//	implementation "dev.aaronhowser.mods:patchoulidatagen-${pdg_version}"
-	implementation "dev.aaronhowser.mods:aaron-1.21.1:${aaron_lib_version}"
+// ---------------------------------------------------------------------------
+// Staged backport. Each stage widens what gets compiled, so every step can be
+// verified with `gradlew build` before moving on.
+//   0 = nothing from src/main/{kotlin,java} (toolchain + dependency check only)
+// Later stages are enabled by editing port_stage in gradle.properties.
+// ---------------------------------------------------------------------------
+def stage = (project.findProperty('port_stage') ?: '0') as int
 
-//	compileOnly "vazkii.patchouli:Patchouli:${patchouli_version}:api"
-//	runtimeOnly "vazkii.patchouli:Patchouli:${patchouli_version}"
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	if (stage < 1) {
+		exclude '**/*'
+	}
+}
 
-	runtimeOnly "org.sinytra:wiki-exporter-neoforge:2.2.1+1.21.1"
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+	if (stage < 1) {
+		exclude '**/*'
+	}
 }
 
 tasks.withType(ProcessResources).configureEach {
 	var replaceProperties = [
 			minecraft_version      : minecraft_version,
 			minecraft_version_range: minecraft_version_range,
-			neo_version            : neo_version,
-			neo_version_range      : neo_version_range,
+			forge_version          : forge_version,
+			forge_version_range    : forge_version_range,
 			loader_version_range   : loader_version_range,
 			mod_id                 : mod_id,
 			mod_name               : mod_name,
@@ -197,110 +139,38 @@ tasks.withType(ProcessResources).configureEach {
 			mod_authors            : mod_authors,
 			mod_description        : mod_description,
 			curios_version_range   : curios_version_range,
-			kff_version_range      : kff_version_range,
-			aaron_lib_version_range: aaron_lib_version_range
+			kff_version_range      : kff_version_range
 	]
 	inputs.properties replaceProperties
 
-	filesMatching(['META-INF/neoforge.mods.toml']) {
+	filesMatching(['META-INF/mods.toml']) {
 		expand replaceProperties
 	}
 }
 
-publishing {
-	publications {
-		mavenNeoForge(MavenPublication) {
-			artifactId = archiveName
-			from components.java
-		}
+jar {
+	manifest {
+		attributes([
+				'Specification-Title'     : mod_id,
+				'Specification-Vendor'    : mod_authors,
+				'Specification-Version'   : '1',
+				'Implementation-Title'    : project.name,
+				'Implementation-Version'  : project.jar.archiveVersion,
+				'Implementation-Vendor'   : mod_authors,
+				'MixinConfigs'            : "mixins.${mod_id}.json"
+		])
 	}
 
-	repositories {
-		if (ENV.MAVEN_URL && ENV.MAVEN_USERNAME && ENV.MAVEN_TOKEN) {
-			maven {
-				url = ENV.MAVEN_URL
-				credentials {
-					username = ENV.MAVEN_USERNAME
-					password = ENV.MAVEN_TOKEN
-				}
-			}
-		}
-	}
+	finalizedBy 'reobfJar'
 }
 
-tasks.withType(JavaCompile).configureEach {
-	options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+java {
+	withSourcesJar()
 }
 
 idea {
 	module {
 		downloadSources = true
 		downloadJavadoc = true
-	}
-}
-
-java {
-	withSourcesJar()
-	withJavadocJar()
-}
-
-publishMods {
-	file = jar.archiveFile
-	displayName = "Excessive Utilities ${project.minecraft_version} ${project.version}"
-	changelog = "https://github.com/Berry-Club/Excessive-Utilities/blob/master/CHANGELOG.md#" + project.mod_version.toString().replace(".", "")
-	modLoaders.add("neoforge")
-
-	type = ENV.RELEASE_TYPE == "beta"
-			? BETA
-			: ENV.RELEASE_TYPE == "alpha" ? ALPHA : STABLE
-
-	if (ENV.CURSEFORGE_KEY) {
-		//noinspection GroovyAssignabilityCheck
-		curseforge {
-			accessToken = providers.environmentVariable("CURSEFORGE_KEY")
-			projectId = project.curseforge_id
-			minecraftVersions.add(project.minecraft_version)
-			client = true
-			server = true
-			requires("kotlin-for-forge")
-			requires("curios")
-			requires("aaron")
-			optional("athena")
-			optional("oracle-index")
-		}
-	}
-
-	if (ENV.MODRINTH_TOKEN) {
-		//noinspection GroovyAssignabilityCheck
-		modrinth {
-			accessToken = providers.environmentVariable("MODRINTH_TOKEN")
-			projectId = project.modrinth_id
-			minecraftVersions.add(project.minecraft_version)
-			requires("kotlin-for-forge")
-			requires("curios")
-			requires("aaron")
-			optional("athena-ctm")
-			optional("oracle-index")
-		}
-	}
-}
-
-wiki {
-	wikiAccessToken = ENV.MODDED_MC_WIKI_TOKEN
-
-	docs {
-		excessive_utilities {
-			root = file('docs/excessive_utilities')
-		}
-	}
-}
-
-tasks.named('processResources') {
-	from("$rootDir/docs") {
-		into "assets/oracle_index/books"
-		exclude "assets/items/**"
-	}
-	doLast {
-		println "processResources executed: wiki folder copied into assets/oracle_index"
 	}
 }

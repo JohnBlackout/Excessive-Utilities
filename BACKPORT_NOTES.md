@@ -1,0 +1,42 @@
+# Backport notes: Excessive Utilities 1.21.1 NeoForge -> 1.20.1 Forge
+
+Local-use backport. Branch: `port-1.20.1-forge`. Upstream: Berry-Club/Excessive-Utilities (LGPL-3.0-only).
+
+## Target (taken from the user's pack)
+- Minecraft 1.20.1, Forge 47.x (compiled against 47.4.0), Java 17
+- Kotlin for Forge 4.12.0, Curios 5.14.1+1.20.1, JEI (compile-only API)
+- The Aaron library is NOT in the pack, so the used parts get bundled instead of added as a new mod.
+
+## Stages
+| Stage | What compiles | Status |
+|-------|---------------|--------|
+| 0 | Nothing from `src/main/{kotlin,java}`; checks that ForgeGradle, Kotlin, Curios, JEI and KFF resolve | done, needs local `gradlew build` check |
+| 1 | Bundled Aaron subset + registries + simple blocks/items | pending |
+| 2 | Networking (SimpleChannel), data components -> NBT, capabilities -> LazyOptional | pending |
+| 3 | Block entities, menus, recipes | pending |
+| 4 | Datagen/data JSON (singular folder names), data maps, AT (SRG names), mixins retarget, JEI/Curios compat | pending |
+
+Raise `port_stage` in `gradle.properties` to widen compilation.
+
+## Aaron library usage (what must be bundled)
+248 files import it; 101 distinct symbols. Importing-file counts by package:
+- `misc` (AaronExtensions / AaronDsls): 386 imports, the biggest chunk
+- `container` 37, `menu` 24, `menu.textures` 23, `menu.components` 21
+- `client` 21 (+ `client.render` 7), `serialization` 10 (StreamCodecs, 1.21-only)
+- `block` 7, `registry` 6, `packet` 5 (+ `packet.c` 3), `block_walker` 5, `block_entity` 5
+- `datagen` 4, `fake_player` 3, `command` 3, `actor` 2, `item` 1
+
+Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, `loadItems`,
+`isServerSide`, `getDefaultInstance`, `tell`, `isSameItemSameComponents` (needs NBT equivalent),
+`saveEnergy`/`loadEnergy`, `withComponent` (needs NBT equivalent).
+
+## Known 1.21 -> 1.20.1 changes to apply
+- `ResourceLocation.fromNamespaceAndPath(a, b)` -> `ResourceLocation(a, b)`
+- Data components -> item NBT (`getOrCreateTag`); StreamCodecs -> manual `FriendlyByteBuf` encode/decode
+- NeoForge capabilities -> Forge `LazyOptional` + `ForgeCapabilities`
+- `CustomPacketPayload`/`PayloadRegistrar` -> `SimpleChannel`
+- NeoForge data maps -> custom reload listener / recipe type
+- Data folders back to singular (`recipe` -> `recipes`, `loot_table` -> `loot_tables`, `tags/item` -> `tags/items`, ...)
+- Access transformer: official names -> SRG names
+- Mixins: re-target against 1.20.1 classes; Forge reads them from the `MixinConfigs` manifest attribute
+- `net.neoforged.*` imports -> `net.minecraftforge.*`
