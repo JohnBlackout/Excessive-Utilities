@@ -8,7 +8,7 @@ plugins {
 	id 'idea'
 	id 'maven-publish'
 	id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
-	id 'org.spongepowered.mixin' version '0.7.+'
+	id 'org.spongepowered.mixin' version '0.7.+' apply false
 	id 'org.jetbrains.kotlin.jvm' version '2.0.21'
 }
 
@@ -69,6 +69,9 @@ def stage = (project.findProperty('port_stage') ?: '0') as int
 def mixinsReady = stage >= 4
 
 if (mixinsReady) {
+	// Applied only now: MixinGradle registers addMixinsToJar even with no mixins configured,
+	// and that task forms a task cycle with jar/compileTestKotlin.
+	apply plugin: 'org.spongepowered.mixin'
 	mixin {
 		add sourceSets.main, "${mod_id}.refmap.json"
 		config "mixins.${mod_id}.json"
@@ -109,7 +112,9 @@ dependencies {
 
 	implementation fg.deobf("top.theillusivec4.curios:curios-forge:${curios_version}")
 
-	annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+	if (mixinsReady) {
+		annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+	}
 }
 
 // ---------------------------------------------------------------------------
