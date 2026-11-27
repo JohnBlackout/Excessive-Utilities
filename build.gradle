@@ -127,6 +127,12 @@ if (stage < 1) {
 	// Only the stub entry point is compiled; the real sources stay out until stage 1.
 	sourceSets.main.java.srcDirs = ['src/stage0/java']
 	sourceSets.main.kotlin.srcDirs = []
+} else {
+	// Ported code lives in src/port. The untouched 1.21.1 sources in src/main/{kotlin,java} stay
+	// as reference and are not compiled; files move into src/port as they get ported.
+	sourceSets.main.java.srcDirs = []
+	sourceSets.main.kotlin.srcDirs = ['src/port/kotlin']
+	sourceSets.main.resources { srcDir 'src/port/resources' }
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -159,11 +165,13 @@ tasks.withType(ProcessResources).configureEach {
 		exclude "mixins.${mod_id}.json"
 		exclude 'META-INF/accesstransformer.cfg'
 	}
-	if (stage < 1) {
-		// 1.21-format data (recipe/, loot_table/, data_maps/...) is not valid for 1.20.1 yet
-		exclude 'data/**'
-		exclude '.cache/**'
+	// The data folders from the 1.21.1 source (recipe/, loot_table/, data_maps/...) are not valid for
+	// 1.20.1. Only data under src/port/resources (already converted) is shipped.
+	exclude { FileTreeElement e ->
+		e.relativePath.pathString.startsWith('data/') &&
+				!e.file.path.replace('\\', '/').contains('/src/port/resources/')
 	}
+	exclude '.cache/**'
 }
 
 jar {

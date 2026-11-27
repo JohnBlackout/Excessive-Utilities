@@ -11,7 +11,7 @@ Local-use backport. Branch: `port-1.20.1-forge`. Upstream: Berry-Club/Excessive-
 | Stage | What compiles | Status |
 |-------|---------------|--------|
 | 0 | Only an empty stub @Mod class; checks the jar loads in the real pack | fixed after first test (see below) |
-| 1 | Bundled Aaron subset + registries + simple blocks/items | pending |
+| 1 | Bundled Aaron subset + registries + simple blocks/items | 1.1 written (untested): 25 plain items, 14 metal/decor blocks, 11 colored families (176 blocks), creative tab |
 | 2 | Networking (SimpleChannel), data components -> NBT, capabilities -> LazyOptional | pending |
 | 3 | Block entities, menus, recipes | pending |
 | 4 | Datagen/data JSON (singular folder names), data maps, AT (SRG names), mixins retarget, JEI/Curios compat | pending |
@@ -45,3 +45,7 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
 - Stage 0 first test: game aborted at launch. The jar declared `mixins.excessive_utilities.json` (and the
   1.21 access transformer) while containing no classes. Fix: mixins/AT/data only ship from the stage that ports them,
   and a stub `@Mod` class gives Forge something to load.
+- Stage 1.1: ported code now lives in `src/port/kotlin` (the 1.21.1 sources stay untouched in `src/main` as reference;
+  files move over as they are ported). Only block loot tables (converted `loot_table` -> `loot_tables`) ship as data.
+  Not yet ported: items/blocks with their own class, block entities, menus, recipes, tags (so no mining-tool tags yet),
+  configs, Curios/JEI compat.

@@ -1,0 +1,20 @@
+package dev.aaronhowser.mods.excessive_utilities.registry
+
+import net.minecraftforge.eventbus.api.IEventBus
+import net.minecraftforge.registries.DeferredRegister
+
+object ModRegistries {
+
+	fun register(modBus: IEventBus) {
+		val registries: List<DeferredRegister<*>> = listOf(
+			ModItems.ITEM_REGISTRY,
+			ModBlocks.BLOCK_REGISTRY,
+			ModCreativeModeTabs.TABS_REGISTRY
+		)
+
+		for (registry in registries) {
+			registry.register(modBus)
+		}
+	}
+
+}

@@ -1,0 +1,53 @@
+package dev.aaronhowser.mods.excessive_utilities.registry
+
+import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
+import net.minecraft.world.item.Item
+import net.minecraftforge.registries.DeferredRegister
+import net.minecraftforge.registries.ForgeRegistries
+import net.minecraftforge.registries.RegistryObject
+
+// Part 1.1: only the items that are plain `Item`s in the original. Items with their own
+// class (tools, filters, rings, ...) are ported in later parts.
+object ModItems {
+
+	val ITEM_REGISTRY: DeferredRegister<Item> =
+		DeferredRegister.create(ForgeRegistries.ITEMS, ExcessiveUtilities.MOD_ID)
+
+	private fun basic(name: String, properties: () -> Item.Properties = { Item.Properties() }): RegistryObject<Item> =
+		ITEM_REGISTRY.register(name) { Item(properties()) }
+
+	// Ingredients
+
+	val ENDER_SHARD = basic("ender_shard")
+	val DEMON_INGOT = basic("demon_ingot") { Item.Properties().fireResistant() }
+	val DEMON_NUGGET = basic("demon_nugget") { Item.Properties().fireResistant() }
+	val ENCHANTED_INGOT = basic("enchanted_ingot")
+	val EVIL_INFUSED_IRON_INGOT = basic("evil_infused_iron_ingot")
+	val EVIL_INFUSED_IRON_NUGGET = basic("evil_infused_iron_nugget")
+	val EYE_OF_REDSTONE = basic("eye_of_redstone")
+	val LUNAR_REACTIVE_DUST = basic("lunar_reactive_dust")
+	val MOON_STONE = basic("moon_stone")
+	val REDSTONE_GEAR = basic("redstone_gear")
+	val RESONATING_REDSTONE_CRYSTAL = basic("resonating_redstone_crystal")
+	val UPGRADE_BASE = basic("upgrade_base")
+	val SEMI_UNSTABLE_NUGGET = basic("semi_unstable_nugget")
+	val TESSERACT = basic("tesseract")
+
+	// Tools and gadgets that are still plain placeholders in the original
+
+	val PRECISION_SHEARS = basic("precision_shears")
+	val PIPE_WRENCH = basic("pipe_wrench")
+	val INDEXER_REMOTE = basic("indexer_remote")
+	val LUX_SABER = basic("lux_saber")
+	val SONAR_GOGGLES = basic("sonar_goggles")
+
+	// Upgrades
+
+	val STACK_UPGRADE = basic("stack_upgrade")
+	val WORLD_INTERACTION_UPGRADE = basic("world_interaction_upgrade")
+	val BREADTH_FIRST_SEARCH_UPGRADE = basic("breadth_first_search_upgrade")
+	val DEPTH_FIRST_SEARCH_UPGRADE = basic("depth_first_search_upgrade")
+	val PSEUDO_ROUND_ROBIN_UPGRADE = basic("pseudo_round_robin_upgrade")
+	val CREATIVE_UPGRADE = basic("creative_upgrade")
+
+}
