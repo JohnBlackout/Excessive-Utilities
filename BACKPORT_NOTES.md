@@ -10,7 +10,7 @@ Local-use backport. Branch: `port-1.20.1-forge`. Upstream: Berry-Club/Excessive-
 ## Stages
 | Stage | What compiles | Status |
 |-------|---------------|--------|
-| 0 | Nothing from `src/main/{kotlin,java}`; checks that ForgeGradle, Kotlin, Curios, JEI and KFF resolve | done, needs local `gradlew build` check |
+| 0 | Only an empty stub @Mod class; checks the jar loads in the real pack | fixed after first test (see below) |
 | 1 | Bundled Aaron subset + registries + simple blocks/items | pending |
 | 2 | Networking (SimpleChannel), data components -> NBT, capabilities -> LazyOptional | pending |
 | 3 | Block entities, menus, recipes | pending |
@@ -40,3 +40,8 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
 - Access transformer: official names -> SRG names
 - Mixins: re-target against 1.20.1 classes; Forge reads them from the `MixinConfigs` manifest attribute
 - `net.neoforged.*` imports -> `net.minecraftforge.*`
+
+## Log
+- Stage 0 first test: game aborted at launch. The jar declared `mixins.excessive_utilities.json` (and the
+  1.21 access transformer) while containing no classes. Fix: mixins/AT/data only ship from the stage that ports them,
+  and a stub `@Mod` class gives Forge something to load.

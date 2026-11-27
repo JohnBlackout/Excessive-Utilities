@@ -62,9 +62,17 @@ minecraft {
 	}
 }
 
-mixin {
-	add sourceSets.main, "${mod_id}.refmap.json"
-	config "mixins.${mod_id}.json"
+// Mixins, the access transformer and the 1.21-format data pack only join the jar once the
+// matching code has been ported. Before that they would break loading (a mixin config that
+// lists classes missing from the jar aborts the whole game launch).
+def stage = (project.findProperty('port_stage') ?: '0') as int
+def mixinsReady = stage >= 4
+
+if (mixinsReady) {
+	mixin {
+		add sourceSets.main, "${mod_id}.refmap.json"
+		config "mixins.${mod_id}.json"
+	}
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
@@ -107,22 +115,17 @@ dependencies {
 // ---------------------------------------------------------------------------
 // Staged backport. Each stage widens what gets compiled, so every step can be
 // verified with `gradlew build` before moving on.
-//   0 = nothing from src/main/{kotlin,java} (toolchain + dependency check only)
+//   0 = only src/stage0 stub (toolchain + dependency + loading check)
 // Later stages are enabled by editing port_stage in gradle.properties.
 // ---------------------------------------------------------------------------
-def stage = (project.findProperty('port_stage') ?: '0') as int
+if (stage < 1) {
+	// Only the stub entry point is compiled; the real sources stay out until stage 1.
+	sourceSets.main.java.srcDirs = ['src/stage0/java']
+	sourceSets.main.kotlin.srcDirs = []
+}
 
 tasks.withType(JavaCompile).configureEach {
 	options.encoding = 'UTF-8'
-	if (stage < 1) {
-		exclude '**/*'
-	}
-}
-
-tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
-	if (stage < 1) {
-		exclude '**/*'
-	}
 }
 
 tasks.withType(ProcessResources).configureEach {
@@ -146,19 +149,32 @@ tasks.withType(ProcessResources).configureEach {
 	filesMatching(['META-INF/mods.toml']) {
 		expand replaceProperties
 	}
+
+	if (!mixinsReady) {
+		exclude "mixins.${mod_id}.json"
+		exclude 'META-INF/accesstransformer.cfg'
+	}
+	if (stage < 1) {
+		// 1.21-format data (recipe/, loot_table/, data_maps/...) is not valid for 1.20.1 yet
+		exclude 'data/**'
+		exclude '.cache/**'
+	}
 }
 
 jar {
 	manifest {
-		attributes([
+		def attrs = [
 				'Specification-Title'     : mod_id,
 				'Specification-Vendor'    : mod_authors,
 				'Specification-Version'   : '1',
 				'Implementation-Title'    : project.name,
 				'Implementation-Version'  : project.jar.archiveVersion,
-				'Implementation-Vendor'   : mod_authors,
-				'MixinConfigs'            : "mixins.${mod_id}.json"
-		])
+				'Implementation-Vendor'   : mod_authors
+		]
+		if (mixinsReady) {
+			attrs['MixinConfigs'] = "mixins.${mod_id}.json"
+		}
+		attributes(attrs)
 	}
 
 	finalizedBy 'reobfJar'
