@@ -49,3 +49,6 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   files move over as they are ported). Only block loot tables (converted `loot_table` -> `loot_tables`) ship as data.
   Not yet ported: items/blocks with their own class, block entities, menus, recipes, tags (so no mining-tool tags yet),
   configs, Curios/JEI compat.
+- Stage 1.1 first build: `Module was compiled with an incompatible version of Kotlin (2.2.0, expected 2.0.0)`.
+  Kotlin for Forge 4.12.0 and its stdlib are built with Kotlin 2.2.x, so the Kotlin Gradle plugin was raised
+  from 2.0.21 to 2.2.21.
