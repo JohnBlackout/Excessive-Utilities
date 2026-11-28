@@ -19,6 +19,7 @@ object ModCreativeModeTabs {
 			.icon { ItemStack(ModBlocks.MACHINE_BLOCK.get()) }
 			.displayItems { _, output ->
 				for (item in ModItems.ITEM_REGISTRY.entries) {
+					if (item in ModItems.NOT_YET_IMPLEMENTED) continue
 					output.accept(item.get())
 				}
 			}

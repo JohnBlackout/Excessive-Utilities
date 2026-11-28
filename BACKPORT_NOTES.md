@@ -52,3 +52,11 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
 - Stage 1.1 first build: `Module was compiled with an incompatible version of Kotlin (2.2.0, expected 2.0.0)`.
   Kotlin for Forge 4.12.0 and its stdlib are built with Kotlin 2.2.x, so the Kotlin Gradle plugin was raised
   from 2.0.21 to 2.2.21.
+- Stage 1.1 in-game test: pack loads, tab and blocks work. Fixes for what the test showed:
+  * Lapis Caelestis white: its model is tinted (tintindex 0) and the tint is applied in code, so the block and item
+    color handlers are registered in `client/ClientEvents.kt` (1.20.1 DyeColor gives `float[]`, not an ARGB int).
+  * Lux Saber / Sonar Goggles / Precision Shears / Indexer Remote: tagged `not_yet_implemented` upstream (no model or
+    texture exists there either); they are now hidden from the tab. Hardcoded set until tags are ported.
+  * Tesseract invisible: its model is `builtin/entity`, drawn by a custom renderer. Ported `TesseractBEWLR` and a
+    `TesseractItem` class (Forge 1.20.1 attaches item renderers from the Item). Config values are constants for now.
+  * Models: `neoforge_data` (per-face light) is rewritten to `forge_data` at resource-processing time.

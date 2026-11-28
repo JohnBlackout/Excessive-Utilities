@@ -172,6 +172,11 @@ tasks.withType(ProcessResources).configureEach {
 				!e.file.path.replace('\\', '/').contains('/src/port/resources/')
 	}
 	exclude '.cache/**'
+
+	// NeoForge's per-face light data key is called forge_data in Forge 1.20.1.
+	filesMatching('assets/**/models/**/*.json') {
+		filter { String line -> line.replace('"neoforge_data"', '"forge_data"') }
+	}
 }
 
 jar {

@@ -1,6 +1,7 @@
 package dev.aaronhowser.mods.excessive_utilities.registry
 
 import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
+import dev.aaronhowser.mods.excessive_utilities.item.TesseractItem
 import net.minecraft.world.item.Item
 import net.minecraftforge.registries.DeferredRegister
 import net.minecraftforge.registries.ForgeRegistries
@@ -31,7 +32,7 @@ object ModItems {
 	val RESONATING_REDSTONE_CRYSTAL = basic("resonating_redstone_crystal")
 	val UPGRADE_BASE = basic("upgrade_base")
 	val SEMI_UNSTABLE_NUGGET = basic("semi_unstable_nugget")
-	val TESSERACT = basic("tesseract")
+	val TESSERACT: RegistryObject<Item> = ITEM_REGISTRY.register("tesseract") { TesseractItem() }
 
 	// Tools and gadgets that are still plain placeholders in the original
 
@@ -49,5 +50,14 @@ object ModItems {
 	val DEPTH_FIRST_SEARCH_UPGRADE = basic("depth_first_search_upgrade")
 	val PSEUDO_ROUND_ROBIN_UPGRADE = basic("pseudo_round_robin_upgrade")
 	val CREATIVE_UPGRADE = basic("creative_upgrade")
+
+	// Items the original author tags excessive_utilities:not_yet_implemented. They exist but are
+	// hidden from the creative tab. (Hardcoded until tags are ported.)
+	val NOT_YET_IMPLEMENTED: Set<RegistryObject<Item>> = setOf(
+		PRECISION_SHEARS,
+		SONAR_GOGGLES,
+		LUX_SABER,
+		INDEXER_REMOTE
+	)
 
 }
