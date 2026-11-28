@@ -60,3 +60,7 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   * Tesseract invisible: its model is `builtin/entity`, drawn by a custom renderer. Ported `TesseractBEWLR` and a
     `TesseractItem` class (Forge 1.20.1 attaches item renderers from the Item). Config values are constants for now.
   * Models: `neoforge_data` (per-face light) is rewritten to `forge_data` at resource-processing time.
+- Stage 1.2: mining tags. `minecraft:mineable/pickaxe` and `mineable/axe` (blocks) plus `planks` and `stone_bricks`
+  (blocks and items), filtered to the blocks/items that exist so far and written to the 1.20.1 folder names
+  (`tags/blocks`, `tags/items`). Tags are regenerated with the same filter whenever more blocks are ported.
+  Not ported yet: the `c:` convention tags (1.20.1 uses `forge:`), enchantment/other tags.
