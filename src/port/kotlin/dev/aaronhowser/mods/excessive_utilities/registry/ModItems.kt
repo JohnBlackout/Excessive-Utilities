@@ -1,6 +1,7 @@
 package dev.aaronhowser.mods.excessive_utilities.registry
 
 import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
+import dev.aaronhowser.mods.excessive_utilities.item.BedrockiumIngotItem
 import dev.aaronhowser.mods.excessive_utilities.item.TesseractItem
 import net.minecraft.world.item.Item
 import net.minecraftforge.registries.DeferredRegister
@@ -19,6 +20,8 @@ object ModItems {
 
 	// Ingredients
 
+	val BEDROCKIUM_INGOT: RegistryObject<Item> =
+		ITEM_REGISTRY.register("bedrockium_ingot") { BedrockiumIngotItem(Item.Properties()) }
 	val ENDER_SHARD = basic("ender_shard")
 	val DEMON_INGOT = basic("demon_ingot") { Item.Properties().fireResistant() }
 	val DEMON_NUGGET = basic("demon_nugget") { Item.Properties().fireResistant() }

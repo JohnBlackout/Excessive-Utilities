@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Regenerates the converted data under src/port/resources from the 1.21.1 generated data.
+
+Run from the repository root after porting more blocks/items:  python3 tools/gen_port_data.py
+
+The Kotlin sources in src/port/kotlin/.../registry are the source of truth: block and item names are
+read from them, then
+  * block loot tables are copied (loot_table/ -> loot_tables/) for blocks that exist,
+  * vanilla tags (mineable/*, planks, stone_bricks) are rewritten with only the entries that exist,
+    in the 1.20.1 folder names (tags/blocks, tags/items).
+Only the registration patterns used in the port are understood; see parse_names().
+"""
+import json
+import os
+import re
+import shutil
+
+REG = 'src/port/kotlin/dev/aaronhowser/mods/excessive_utilities/registry/'
+GEN = 'src/generated/resources/data/'
+OUT = 'src/port/resources/data/'
+COLORS = "white orange magenta light_blue yellow lime pink gray light_gray cyan purple blue brown green red black".split()
+MOD = 'excessive_utilities'
+
+
+def parse_names():
+    blocks_src = open(REG + 'ModBlocks.kt').read()
+    items_src = open(REG + 'ModItems.kt').read()
+
+    blocks, block_without_item = set(), set()
+    for m in re.finditer(r'(registerBlock|registerCopied)\("([a-z_0-9]+)"([^\n]*)', blocks_src):
+        name, rest = m.group(2), m.group(3)
+        blocks.add(name)
+        if 'withItem = false' in rest:
+            block_without_item.add(name)
+    for fam in re.findall(r'colorFamily\("([a-z_0-9]+)"', blocks_src):
+        blocks |= {f'{fam}_{c}' for c in COLORS}
+    for base in re.findall(r'compressedBlocks\("([a-z_0-9]+)"', blocks_src):
+        blocks |= {f'compressed_{base}_{i}' for i in range(1, 17)}
+
+    items = set(re.findall(r'(?:basic\(|ITEM_REGISTRY\.register\()"([a-z_0-9]+)"', items_src))
+    items |= blocks - block_without_item
+    return blocks, items
+
+
+def write_tag(path, values):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w') as f:
+        json.dump({'replace': False, 'values': values}, f, indent=2)
+        f.write('\n')
+
+
+def main():
+    blocks, items = parse_names()
+    print(f'{len(blocks)} blocks, {len(items)} items registered in the port')
+
+    # Loot tables
+    src = GEN + f'{MOD}/loot_table/blocks/'
+    dst = OUT + f'{MOD}/loot_tables/blocks/'
+    shutil.rmtree(dst, ignore_errors=True)
+    os.makedirs(dst)
+    missing = []
+    for name in sorted(blocks):
+        f = src + name + '.json'
+        if os.path.exists(f):
+            shutil.copy(f, dst + name + '.json')
+        else:
+            missing.append(name)
+    print(f'loot tables: {len(blocks) - len(missing)} copied, {len(missing)} without one: {missing}')
+
+    # Tags
+    jobs = [
+        ('block', 'blocks', blocks, ['mineable/pickaxe', 'mineable/axe', 'mineable/shovel', 'planks', 'stone_bricks']),
+        ('item', 'items', items, ['planks', 'stone_bricks']),
+    ]
+    for src_dir, dst_dir, known, tags in jobs:
+        for tag in tags:
+            data = json.load(open(f'{GEN}minecraft/tags/{src_dir}/{tag}.json'))
+            values = [v for v in data['values']
+                      if isinstance(v, str) and v.startswith(MOD + ':') and v.split(':')[1] in known]
+            write_tag(f'{OUT}minecraft/tags/{dst_dir}/{tag}.json', values)
+            print(f'tag {dst_dir}/{tag}: {len(values)}')
+
+
+if __name__ == '__main__':
+    main()
