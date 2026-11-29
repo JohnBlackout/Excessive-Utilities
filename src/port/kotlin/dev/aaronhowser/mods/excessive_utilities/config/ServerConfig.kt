@@ -678,7 +678,7 @@ class ServerConfig(
 		val CONFIG_SPEC: ForgeConfigSpec = configPair.right
 
 		fun updateCachedValues(config: ModConfig) {
-			if (config.spec !== CONFIG_SPEC) return
+			if (config.getSpec() !== CONFIG_SPEC) return
 
 			val configuredBlockId = CONFIG.enderQuarryReplacementBlockId.get()
 			val replacementBlockId = ResourceLocation.tryParse(configuredBlockId)

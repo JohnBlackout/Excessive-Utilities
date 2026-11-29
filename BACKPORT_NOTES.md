@@ -105,3 +105,4 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   * New content: Magical Apple (enchant seed rerolled through `onEnchantmentPerformed(EMPTY, 0)`), Compound Bow (arrows get
     no gravity via `EntityJoinLevelEvent`, since `BowItem.createProjectile` does not exist), Speed Upgrade x3 (glint via
     `isFoil`), Moon Stone Ore x2, Ender Lily, five semi-permeable glasses (Ethereal/Ineffable families).
+- Stage 1.6 build fix: `ModConfig.spec` is a private field in Forge, so the getter `getSpec()` is called.
