@@ -1,0 +1,44 @@
+package dev.aaronhowser.mods.excessive_utilities.event
+
+import dev.aaronhowser.mods.excessive_utilities.config.ServerConfig
+import dev.aaronhowser.mods.excessive_utilities.item.CompoundBowItem
+import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.projectile.AbstractArrow
+import net.minecraftforge.event.entity.EntityJoinLevelEvent
+import net.minecraftforge.eventbus.api.IEventBus
+import net.minecraftforge.fml.event.config.ModConfigEvent
+
+/** Replaces the NeoForge `@EventBusSubscriber` object; registered by hand from the mod entry point. */
+object CommonEvents {
+
+	fun registerModBus(modBus: IEventBus) {
+		modBus.addListener(::onConfigLoading)
+		modBus.addListener(::onConfigReloading)
+	}
+
+	fun registerForgeBus(forgeBus: IEventBus) {
+		forgeBus.addListener(::onEntityJoinLevel)
+	}
+
+	private fun onConfigLoading(event: ModConfigEvent.Loading) {
+		ServerConfig.updateCachedValues(event.config)
+	}
+
+	private fun onConfigReloading(event: ModConfigEvent.Reloading) {
+		ServerConfig.updateCachedValues(event.config)
+	}
+
+	// 1.21's BowItem.createProjectile does not exist in 1.20.1. Arrows shot with the Compound Bow are
+	// tagged here instead: while the bow's releaseUsing runs, the shooter's use item is still the bow.
+	private fun onEntityJoinLevel(event: EntityJoinLevelEvent) {
+		if (event.level.isClientSide) return
+
+		val arrow = event.entity as? AbstractArrow ?: return
+		val owner = arrow.owner as? LivingEntity ?: return
+
+		if (owner.useItem.item is CompoundBowItem) {
+			arrow.isNoGravity = true
+		}
+	}
+
+}

@@ -95,3 +95,13 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   replaces the three handlers: Trowel/Glass Cutter re-roll drops with a Silk Touch netherite tool (a plain item, so no
   recursion), Angel Block puts drops straight into the breaker's inventory. Tags `excessive_utilities:mineable/trowel`
   (= #minecraft:mineable/shovel) and `mineable/glass_cutter` (= #forge:glass, #forge:glass_panes) are hand-written JSON.
+- Stage 1.6 (larger batch): config system, translation keys, shim and more content.
+  * `config/ServerConfig.kt` + `ClientConfig.kt`: mechanical port to `ForgeConfigSpec` (all ~100 options of the original);
+    registered in the mod entry point; `ModConfigEvent` listeners in `event/CommonEvents.kt`. Conveyor Belt now reads its config.
+  * `datagen/language/Mod*Lang.kt`: only the `const val` translation keys of the original (the datagen is not ported;
+    the generated `en_us.json` from the 1.21 source is reused as is).
+  * `util/AaronShim.kt`: `String.toComponent(args)` (missing in the 1.20.1 Aaron). More shims get added here as needed.
+  * `attachment/SoulDebt.kt`: only the `OnDeathConfig` enum (needed by the config); the attachment itself comes later.
+  * New content: Magical Apple (enchant seed rerolled through `onEnchantmentPerformed(EMPTY, 0)`), Compound Bow (arrows get
+    no gravity via `EntityJoinLevelEvent`, since `BowItem.createProjectile` does not exist), Speed Upgrade x3 (glint via
+    `isFoil`), Moon Stone Ore x2, Ender Lily, five semi-permeable glasses (Ethereal/Ineffable families).

@@ -3,6 +3,9 @@ package dev.aaronhowser.mods.excessive_utilities.registry
 import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
 import dev.aaronhowser.mods.excessive_utilities.item.AngelBlockItem
 import dev.aaronhowser.mods.excessive_utilities.item.BedrockiumIngotItem
+import dev.aaronhowser.mods.excessive_utilities.item.CompoundBowItem
+import dev.aaronhowser.mods.excessive_utilities.item.MagicalAppleItem
+import dev.aaronhowser.mods.excessive_utilities.item.SpeedUpgradeItem
 import dev.aaronhowser.mods.excessive_utilities.item.GlassCutterItem
 import dev.aaronhowser.mods.excessive_utilities.item.TrowelItem
 import dev.aaronhowser.mods.excessive_utilities.item.TesseractItem
@@ -29,6 +32,21 @@ object ModItems {
 
 	val ANGEL_BLOCK: RegistryObject<Item> =
 		ITEM_REGISTRY.register("angel_block") { AngelBlockItem(Item.Properties()) }
+
+	val ENDER_LILY: RegistryObject<Item> =
+		ITEM_REGISTRY.register("ender_lily") { BlockItem(ModBlocks.ENDER_LILY.get(), Item.Properties()) }
+
+	val MAGICAL_APPLE: RegistryObject<Item> =
+		ITEM_REGISTRY.register("magical_apple") { MagicalAppleItem(MagicalAppleItem.properties()) }
+	val COMPOUND_BOW: RegistryObject<Item> =
+		ITEM_REGISTRY.register("compound_bow") { CompoundBowItem(Item.Properties()) }
+
+	val SPEED_UPGRADE: RegistryObject<Item> =
+		ITEM_REGISTRY.register("speed_upgrade") { SpeedUpgradeItem(SpeedUpgradeItem.basicProperties()) }
+	val SPEED_UPGRADE_MAGICAL: RegistryObject<Item> =
+		ITEM_REGISTRY.register("speed_upgrade_magical") { SpeedUpgradeItem(SpeedUpgradeItem.magicalProperties(), glint = true) }
+	val SPEED_UPGRADE_ULTIMATE: RegistryObject<Item> =
+		ITEM_REGISTRY.register("speed_upgrade_ultimate") { SpeedUpgradeItem(SpeedUpgradeItem.ultimateProperties(), glint = true) }
 
 	// Tools
 

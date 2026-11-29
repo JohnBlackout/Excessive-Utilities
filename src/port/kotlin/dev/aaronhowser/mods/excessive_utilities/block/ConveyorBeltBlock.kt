@@ -1,6 +1,7 @@
 package dev.aaronhowser.mods.excessive_utilities.block
 
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isBlock
+import dev.aaronhowser.mods.excessive_utilities.config.ServerConfig
 import dev.aaronhowser.mods.excessive_utilities.registry.ModBlocks
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
@@ -50,8 +51,6 @@ class ConveyorBeltBlock : Block(Properties.copy(Blocks.IRON_BLOCK)) {
 
 	companion object {
 		val FACING: DirectionProperty = BlockStateProperties.HORIZONTAL_FACING
-		// TODO: move to the config system (ServerConfig.conveyorBeltSpeed, default 0.1)
-		const val CONVEYOR_BELT_SPEED = 0.1
 		val SHAPE: VoxelShape = box(0.1, 0.1, 0.1, 15.9, 15.9, 15.9)
 
 		private fun moveEntityUp(state: BlockState, pos: BlockPos, entity: Entity) {
@@ -76,7 +75,7 @@ class ConveyorBeltBlock : Block(Properties.copy(Blocks.IRON_BLOCK)) {
 				abs(currentVelocity.x)
 			}
 
-			val requiredSpeed = CONVEYOR_BELT_SPEED
+			val requiredSpeed = ServerConfig.CONFIG.conveyorBeltSpeed.get()
 			if (movementInDirection < requiredSpeed) {
 				val difference = requiredSpeed - movementInDirection
 				val newVelocity = when (movementDirection) {

@@ -6,6 +6,9 @@ import dev.aaronhowser.mods.excessive_utilities.block.BlackoutCurtainBlock
 import dev.aaronhowser.mods.excessive_utilities.block.ConveyorBeltBlock
 import dev.aaronhowser.mods.excessive_utilities.block.EnderCoreBlock
 import dev.aaronhowser.mods.excessive_utilities.block.MagicalWoodBlock
+import dev.aaronhowser.mods.excessive_utilities.block.SemiPermeableGlassBlock
+import dev.aaronhowser.mods.excessive_utilities.block.MoonStoneOreBlock
+import dev.aaronhowser.mods.excessive_utilities.block.EnderLilyBlock
 import dev.aaronhowser.mods.excessive_utilities.block.RedOrchidBlock
 import dev.aaronhowser.mods.excessive_utilities.block.RedstoneLanternBlock
 import net.minecraft.world.item.BlockItem
@@ -42,6 +45,14 @@ object ModBlocks {
 	val ENDER_CORE = registerBlock("ender_core") { EnderCoreBlock() }
 	val BLACKOUT_CURTAIN = registerBlock("blackout_curtain") { BlackoutCurtainBlock() }
 	val ANGEL_BLOCK = registerBlock("angel_block", withItem = false) { AngelBlock() } // item: ModItems.ANGEL_BLOCK
+	val MOON_STONE_ORE = registerBlock("moon_stone_ore") { MoonStoneOreBlock(Blocks.IRON_ORE) }
+	val DEEPSLATE_MOON_STONE_ORE = registerBlock("deepslate_moon_stone_ore") { MoonStoneOreBlock(Blocks.DEEPSLATE_IRON_ORE) }
+	val ENDER_LILY = registerBlock("ender_lily", withItem = false) { EnderLilyBlock() } // item: ModItems.ENDER_LILY
+	val ETHEREAL_GLASS = registerBlock("ethereal_glass") { SemiPermeableGlassBlock(isInverted = false) }
+	val INVERTED_ETHEREAL_GLASS = registerBlock("inverted_ethereal_glass") { SemiPermeableGlassBlock(isInverted = true) }
+	val INEFFABLE_GLASS = registerBlock("ineffable_glass") { SemiPermeableGlassBlock(isInverted = false) }
+	val INVERTED_INEFFABLE_GLASS = registerBlock("inverted_ineffable_glass") { SemiPermeableGlassBlock(isInverted = true) }
+	val DARK_INEFFABLE_GLASS = registerBlock("dark_ineffable_glass") { SemiPermeableGlassBlock.Dark(isInverted = false) }
 	val CONVEYOR_BELT = registerBlock("conveyor_belt") { ConveyorBeltBlock() }
 	val RED_ORCHID = registerBlock("red_orchid", withItem = false) { RedOrchidBlock() } // item: ModItems.RED_ORCHID
 	val REDSTONE_LANTERN = registerBlock("redstone_lantern") { RedstoneLanternBlock() }
