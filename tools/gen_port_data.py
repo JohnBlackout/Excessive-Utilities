@@ -32,6 +32,10 @@ def parse_names():
         blocks.add(name)
         if 'withItem = false' in rest:
             block_without_item.add(name)
+    # plain glass blocks are registered from a list of names
+    m = re.search(r'PLAIN_GLASSES[^=]*=\s*listOf\((.*?)\)\.map', blocks_src, re.S)
+    if m:
+        blocks |= set(re.findall(r'"([a-z_0-9]+)"', m.group(1)))
     for fam in re.findall(r'colorFamily\("([a-z_0-9]+)"', blocks_src):
         blocks |= {f'{fam}_{c}' for c in COLORS}
     for base in re.findall(r'compressedBlocks\("([a-z_0-9]+)"', blocks_src):

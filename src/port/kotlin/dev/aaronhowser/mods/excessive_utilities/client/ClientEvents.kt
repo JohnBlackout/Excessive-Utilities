@@ -72,6 +72,10 @@ object ClientEvents {
 			ItemBlockRenderTypes.setRenderLayer(glass.get(), RenderType.translucent())
 		}
 
+		for (glass in ModBlocks.PLAIN_GLASSES) {
+			ItemBlockRenderTypes.setRenderLayer(glass.get(), RenderType.translucent())
+		}
+
 		// In 1.20.1 only the vanilla bow comes with the "pull"/"pulling" model predicates
 		val bow = ModItems.COMPOUND_BOW.get()
 		ItemProperties.register(bow, ResourceLocation("pull")) { stack, _, entity, _ ->

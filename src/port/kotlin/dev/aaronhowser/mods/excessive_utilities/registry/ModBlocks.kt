@@ -6,6 +6,7 @@ import dev.aaronhowser.mods.excessive_utilities.block.BlackoutCurtainBlock
 import dev.aaronhowser.mods.excessive_utilities.block.ConveyorBeltBlock
 import dev.aaronhowser.mods.excessive_utilities.block.EnderCoreBlock
 import dev.aaronhowser.mods.excessive_utilities.block.MagicalWoodBlock
+import dev.aaronhowser.mods.excessive_utilities.block.PlainGlassBlock
 import dev.aaronhowser.mods.excessive_utilities.block.SemiPermeableGlassBlock
 import dev.aaronhowser.mods.excessive_utilities.block.MoonStoneOreBlock
 import dev.aaronhowser.mods.excessive_utilities.block.EnderLilyBlock
@@ -74,6 +75,28 @@ object ModBlocks {
 	val QUARTZBURNT = registerCopied("quartzburnt", { Blocks.QUARTZ_BLOCK })
 	val MAGICAL_PLANKS = registerCopied("magical_planks", { Blocks.OAK_PLANKS })
 	val DIAGONAL_WOOD = registerCopied("diagonal_wood", { Blocks.OAK_PLANKS })
+
+	val POLISHED_STONE = registerCopied("polished_stone", { Blocks.STONE })
+	val BORDER_STONE = registerCopied("border_stone", { Blocks.STONE })
+	val CROSSED_STONE = registerCopied("crossed_stone", { Blocks.STONE })
+	val EMINENCE_STONE = registerCopied("eminence_stone", { Blocks.STONE })
+	val EDGED_STONE_BRICKS = registerCopied("edged_stone_bricks", { Blocks.STONE })
+	val FROSTED_STONE = registerCopied("frosted_stone", { Blocks.STONE })
+	val STONEBURNT = registerCopied("stoneburnt", { Blocks.STONE })
+	val RAINBOW_STONE = registerCopied("rainbow_stone", { Blocks.STONE })
+
+	// Plain glass (needs the translucent render layer, see ClientEvents)
+
+	private fun plainGlass(name: String): RegistryObject<Block> = registerBlock(name) { PlainGlassBlock() }
+
+	val PLAIN_GLASSES: List<RegistryObject<Block>> = listOf(
+		"glass_bricks", "carved_glass", "edged_glass", "golden_edged_glass", "glowing_glass", "heart_glass",
+		"obsidian_glass", "reinforced_dark_glass", "square_glass", "swirling_glass", "thickened_glass",
+		"patterned_glass", "redstone_glass"
+	).map(::plainGlass)
+
+	// The original registers this one as a plain (non-glass) block
+	val SANDY_GLASS = registerCopied("sandy_glass", { Blocks.GLASS })
 
 	// Colored blocks (only the families that are plain blocks; redstone block, redstone lamp
 	// and soul sand variants have their own classes and come later)

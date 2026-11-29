@@ -6,6 +6,10 @@ import dev.aaronhowser.mods.excessive_utilities.item.BedrockiumIngotItem
 import dev.aaronhowser.mods.excessive_utilities.item.CompoundBowItem
 import dev.aaronhowser.mods.excessive_utilities.item.MagicalAppleItem
 import dev.aaronhowser.mods.excessive_utilities.item.SpeedUpgradeItem
+import dev.aaronhowser.mods.excessive_utilities.item.PortableScanner
+import dev.aaronhowser.mods.excessive_utilities.item.ErosionShovelItem
+import dev.aaronhowser.mods.excessive_utilities.item.DestructionPickaxeItem
+import dev.aaronhowser.mods.excessive_utilities.item.BiomeMarkerItem
 import dev.aaronhowser.mods.excessive_utilities.item.SunCrystalItem
 import dev.aaronhowser.mods.excessive_utilities.item.SickleItem
 import dev.aaronhowser.mods.excessive_utilities.item.ReversingHoeItem
@@ -73,6 +77,14 @@ object ModItems {
 		ITEM_REGISTRY.register("healing_axe") { HealingAxeItem(HealingAxeItem.properties()) }
 	val REVERSING_HOE: RegistryObject<Item> =
 		ITEM_REGISTRY.register("reversing_hoe") { ReversingHoeItem(ReversingHoeItem.properties()) }
+	val DESTRUCTION_PICKAXE: RegistryObject<Item> =
+		ITEM_REGISTRY.register("destruction_pickaxe") { DestructionPickaxeItem(DestructionPickaxeItem.properties()) }
+	val EROSION_SHOVEL: RegistryObject<Item> =
+		ITEM_REGISTRY.register("erosion_shovel") { ErosionShovelItem(ErosionShovelItem.properties()) }
+	val BIOME_MARKER: RegistryObject<Item> =
+		ITEM_REGISTRY.register("biome_marker") { BiomeMarkerItem(Item.Properties()) }
+	val PORTABLE_SCANNER: RegistryObject<Item> =
+		ITEM_REGISTRY.register("portable_scanner") { PortableScanner(Item.Properties().stacksTo(1)) }
 	val SUN_CRYSTAL: RegistryObject<Item> =
 		ITEM_REGISTRY.register("sun_crystal") { SunCrystalItem(SunCrystalItem.properties()) }
 

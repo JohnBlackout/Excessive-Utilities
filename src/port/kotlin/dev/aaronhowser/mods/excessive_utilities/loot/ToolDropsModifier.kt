@@ -21,6 +21,7 @@ import net.minecraftforge.common.loot.LootModifier
 /**
  * Replaces the 1.21 BlockDropsEvent handlers (Forge 1.20.1 has no such event).
  *  - Trowel / Glass Cutter: drops as if mined with Silk Touch, on their mineable tags.
+ *  - Destruction Pickaxe / Erosion Shovel: no drops on their target tags.
  *  - Angel Block: drops go straight to whoever broke it.
  *
  * The Silk Touch re-roll uses a plain netherite tool, so it does not re-trigger this modifier.
@@ -38,6 +39,10 @@ class ToolDropsModifier : LootModifier(arrayOf<LootItemCondition>()) {
 		}
 
 		if (tool == null) return generatedLoot
+
+		// Destruction Pickaxe / Erosion Shovel: the targeted blocks are destroyed without drops
+		if (tool.`is`(ModItems.DESTRUCTION_PICKAXE.get()) && state.`is`(ModBlockTags.DESTRUCTION_PICKAXE_TARGET)) return ObjectArrayList()
+		if (tool.`is`(ModItems.EROSION_SHOVEL.get()) && state.`is`(ModBlockTags.EROSION_SHOVEL_TARGET)) return ObjectArrayList()
 
 		val fakeToolItem = when {
 			tool.`is`(ModItems.TROWEL.get()) && state.`is`(ModBlockTags.TROWEL_MINEABLE) -> Items.NETHERITE_SHOVEL

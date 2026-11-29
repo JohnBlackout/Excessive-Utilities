@@ -120,3 +120,8 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
     the reversing hoe's data map is hardcoded with its default entries), Sun Crystal (tinted via item color handler).
     Unbreakable tools override `canBeDepleted() = false`. Unstable/Opinium tiers use an empty repair ingredient for now.
 - Stage 1.7 build fix: 1.20.1 has no `EntityTypeTags.UNDEAD`; the Healing Axe checks `LivingEntity.mobType == MobType.UNDEAD`.
+- Stage 1.8: 8 stone decor blocks, 13 plain glasses (`PlainGlassBlock`, translucent layer set in ClientEvents) and Sandy Glass
+  (a plain block in the original too), Biome Marker (biome id stored as NBT string), Portable Scanner,
+  Destruction Pickaxe and Erosion Shovel (target tags `destruction_pickaxe_target` / `erosion_shovel_target`; "no drops" handled
+  in `ToolDropsModifier`; 4 extra block reach through `ForgeMod.BLOCK_REACH`).
+  `tools/gen_port_data.py` now also reads the `PLAIN_GLASSES` name list (it had skipped those loot tables).
