@@ -106,3 +106,7 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
     no gravity via `EntityJoinLevelEvent`, since `BowItem.createProjectile` does not exist), Speed Upgrade x3 (glint via
     `isFoil`), Moon Stone Ore x2, Ender Lily, five semi-permeable glasses (Ethereal/Ineffable families).
 - Stage 1.6 build fix: `ModConfig.spec` is a private field in Forge, so the getter `getSpec()` is called.
+- Stage 1.6 fixes after testing: glass blocks rendered black (transparent texture pixels on the solid layer) -> explicit
+  `ItemBlockRenderTypes.setRenderLayer(.., translucent)` in client setup; Compound Bow had no pull animation -> the
+  `pull`/`pulling` item predicates are registered by hand (`ItemProperties.register`), vanilla only does this for its own bow.
+  Semi-permeable behaviour (pass through / pass through when sneaking for the inverted ones) confirmed in game.
