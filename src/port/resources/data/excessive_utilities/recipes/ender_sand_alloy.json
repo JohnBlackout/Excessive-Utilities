@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ES",
+    "SE"
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:end_stone"
+    },
+    "S": {
+      "tag": "forge:sandstone"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:ender_sand_alloy",
+    "count": 4
+  }
+}

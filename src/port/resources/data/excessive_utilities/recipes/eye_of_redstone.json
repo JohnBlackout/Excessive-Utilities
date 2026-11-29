@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "forge:ender_pearls"
+    },
+    {
+      "tag": "forge:dusts/redstone"
+    },
+    {
+      "item": "excessive_utilities:resonating_redstone_crystal"
+    }
+  ],
+  "result": {
+    "item": "excessive_utilities:eye_of_redstone"
+  }
+}

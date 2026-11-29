@@ -125,3 +125,14 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   Destruction Pickaxe and Erosion Shovel (target tags `destruction_pickaxe_target` / `erosion_shovel_target`; "no drops" handled
   in `ToolDropsModifier`; 4 extra block reach through `ForgeMod.BLOCK_REACH`).
   `tools/gen_port_data.py` now also reads the `PLAIN_GLASSES` name list (it had skipped those loot tables).
+- Stage 1.9: crafting recipes + glass suffocation fix.
+  * Bug: walking through a semi-permeable glass hurt the player (suffocation) and showed the "in a block" overlay. Cause: 1.20.1
+    `Properties.copy` does not copy isSuffocating/isViewBlocking/isRedstoneConductor/isValidSpawn (1.21 `ofFullCopy` does). Fixed in
+    `block/GlassProperties.kt`, used by all glasses. Dark Ineffable Glass keeps isViewBlocking = true so its dark tint overlay still shows;
+    the other glasses no longer show the overlay symbol (as in the original).
+  * `tools/gen_port_recipes.py` converts the vanilla-type recipes (shaped/shapeless/smelting) from `recipe/` to `recipes/`:
+    result `{"id"}` -> `{"item"}`, `c:` tags -> `forge:` tags (or the plain vanilla item where Forge has no tag), enchantment-component
+    ingredients -> `forge:partial_nbt`. Recipes needing unported items/types are skipped and get converted when those arrive
+    (re-run `gen_port_data.py` then `gen_port_recipes.py`). The script also writes the `speed_upgrades` item tag.
+    Not converted by design (own recipe types, come with their systems): keep_paintbrush, crusher, shaped_unstable, qed, resonator,
+    enchanter, fuels, world interaction, division, snow globe, glass cutter damage.

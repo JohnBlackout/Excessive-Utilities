@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PPP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "excessive_utilities:enchanted_ingot"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:block_of_enchanted_metal"
+  }
+}

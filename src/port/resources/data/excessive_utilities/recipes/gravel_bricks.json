@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GG",
+    "GG"
+  ],
+  "key": {
+    "G": {
+      "tag": "forge:gravel"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:gravel_bricks"
+  }
+}

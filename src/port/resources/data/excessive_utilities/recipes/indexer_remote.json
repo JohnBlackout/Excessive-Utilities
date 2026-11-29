@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SES",
+    "SFS",
+    "SES"
+  ],
+  "key": {
+    "E": {
+      "item": "excessive_utilities:eye_of_redstone"
+    },
+    "F": {
+      "item": "minecraft:item_frame"
+    },
+    "S": {
+      "tag": "forge:stone"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:indexer_remote"
+  }
+}

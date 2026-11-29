@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AIA",
+    "IUI",
+    "AIA"
+  ],
+  "key": {
+    "A": {
+      "item": "excessive_utilities:magical_apple"
+    },
+    "I": {
+      "item": "excessive_utilities:enchanted_ingot"
+    },
+    "U": {
+      "item": "excessive_utilities:speed_upgrade"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:speed_upgrade_magical"
+  }
+}

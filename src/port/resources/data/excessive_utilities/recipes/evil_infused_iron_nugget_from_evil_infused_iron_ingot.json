@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "excessive_utilities:evil_infused_iron_ingot"
+    }
+  ],
+  "result": {
+    "item": "excessive_utilities:evil_infused_iron_nugget",
+    "count": 9
+  }
+}

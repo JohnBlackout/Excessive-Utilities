@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " DI",
+    " IR",
+    "I  "
+  ],
+  "key": {
+    "D": {
+      "tag": "forge:dyes/red"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:pipe_wrench"
+  }
+}

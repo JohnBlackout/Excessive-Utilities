@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Converts the vanilla-type crafting recipes of the 1.21.1 data into 1.20.1 format.
+
+Run from the repository root:  python3 tools/gen_port_recipes.py   (run gen_port_data.py first if registries changed)
+
+Only minecraft:crafting_shaped / crafting_shapeless / smelting are converted. A recipe is skipped when any
+excessive_utilities item it uses (or produces) is not registered in the port yet, when it needs data components,
+or when a tag has no 1.20.1 equivalent. Recipes of the mod's own types (machines, paintbrush, unstable...) come with those systems.
+"""
+import collections
+import json
+import os
+import re
+import shutil
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from gen_port_data import parse_names  # noqa: E402
+
+SRC = 'src/generated/resources/data/excessive_utilities/recipe/'
+OUT = 'src/port/resources/data/excessive_utilities/recipes/'
+MOD = 'excessive_utilities'
+
+# c: (NeoForge common) tag -> Forge tag, or {"item": id} where Forge has no tag for it, or None = unsupported
+TAGS = {
+    'c:dusts/redstone': 'forge:dusts/redstone', 'c:stones': 'forge:stone', 'c:obsidians/normal': 'forge:obsidian',
+    'c:ingots/iron': 'forge:ingots/iron', 'c:cobblestones/normal': 'forge:cobblestone/normal',
+    'c:storage_blocks/redstone': 'forge:storage_blocks/redstone', 'c:ingots/gold': 'forge:ingots/gold',
+    'c:ender_pearls': 'forge:ender_pearls', 'c:storage_blocks/coal': 'forge:storage_blocks/coal',
+    'c:storage_blocks/lapis': 'forge:storage_blocks/lapis', 'c:storage_blocks/quartz': 'forge:storage_blocks/quartz',
+    'c:gems/diamond': 'forge:gems/diamond', 'c:rods/wooden': 'forge:rods/wooden', 'c:glass_blocks': 'forge:glass',
+    'c:chests/wooden': 'forge:chests/wooden', 'c:gems/lapis': 'forge:gems/lapis', 'c:strings': 'forge:string',
+    'c:dusts/glowstone': 'forge:dusts/glowstone', 'c:nuggets/gold': 'forge:nuggets/gold',
+    'c:glass_blocks/colorless': 'forge:glass_colorless', 'c:feathers': 'forge:feathers', 'c:sands': 'forge:sand',
+    'c:storage_blocks/iron': 'forge:storage_blocks/iron', 'c:storage_blocks/gold': 'forge:storage_blocks/gold',
+    'c:rods/blaze': 'forge:rods/blaze', 'c:gunpowders': 'forge:gunpowder', 'c:gravels': 'forge:gravel',
+    'c:storage_blocks/diamond': 'forge:storage_blocks/diamond', 'c:gems/emerald': 'forge:gems/emerald',
+    'c:slime_balls': 'forge:slimeballs', 'c:end_stones': 'forge:end_stones', 'c:leathers': 'forge:leather',
+    'c:ingots/netherite': 'forge:ingots/netherite', 'c:bones': 'forge:bones', 'c:gems/quartz': 'forge:gems/quartz',
+    'c:sandstone/blocks': 'forge:sandstone', 'c:chests/ender': 'forge:chests/ender',
+    'c:storage_blocks/netherite': 'forge:storage_blocks/netherite', 'c:crops': 'forge:crops',
+    'c:ores/gold': 'forge:ores/gold', 'c:ores/quartz': 'forge:ores/quartz', 'c:ores/coal': 'forge:ores/coal',
+    'c:ores/iron': 'forge:ores/iron', 'c:ores/redstone': 'forge:ores/redstone', 'c:ores/diamond': 'forge:ores/diamond',
+    'c:ores/emerald': 'forge:ores/emerald', 'c:ores/lapis': 'forge:ores/lapis', 'c:cobblestones': 'forge:cobblestone',
+    'c:cobblestones/deepslate': 'forge:cobblestone/deepslate', 'c:nuggets/iron': 'forge:nuggets/iron',
+    # no Forge tag: use the plain vanilla item
+    'c:redstone_lamps': {'item': 'minecraft:redstone_lamp'}, 'c:brick_blocks': {'item': 'minecraft:bricks'},
+    'c:soul_sands': {'item': 'minecraft:soul_sand'}, 'c:glowstones': {'item': 'minecraft:glowstone'},
+    'c:pistons': {'item': 'minecraft:piston'}, 'c:fences/nether_brick': {'item': 'minecraft:nether_brick_fence'},
+    'c:bricks': {'item': 'minecraft:brick'}, 'c:player_workstations/crafting_tables': {'item': 'minecraft:crafting_table'},
+    'c:bookshelves': {'item': 'minecraft:bookshelf'}, 'c:storage_blocks/bone_meal': {'item': 'minecraft:bone_block'},
+}
+for color in 'white orange magenta light_blue yellow lime pink gray light_gray cyan purple blue brown green red black'.split():
+    TAGS[f'c:dyes/{color}'] = f'forge:dyes/{color}'
+# used by the Speed Upgrade recipes; the tag file is written below
+OWN_TAGS = {f'{MOD}:speed_upgrades'}
+
+
+class Skip(Exception):
+    pass
+
+
+def convert_ingredient(ing, items):
+    if isinstance(ing, list):
+        return [convert_ingredient(i, items) for i in ing]
+    if ing.get('type') == 'neoforge:components':
+        # enchantment requirements -> Forge partial NBT ingredient
+        comps = ing.get('components', {})
+        ench = comps.get('minecraft:enchantments', {}).get('levels')
+        if set(comps) != {'minecraft:enchantments'} or not ench or not isinstance(ing.get('items'), str):
+            raise Skip('unsupported component ingredient')
+        entries = ','.join(f'{{id:"{k}",lvl:{v}s}}' for k, v in ench.items())
+        return {'type': 'forge:partial_nbt', 'item': ing['items'], 'nbt': '{Enchantments:[' + entries + ']}'}
+    if 'item' in ing:
+        item = ing['item']
+        if item.startswith(MOD + ':') and item.split(':')[1] not in items:
+            raise Skip(f'item {item} not ported')
+        out = {'item': item}
+    elif 'tag' in ing:
+        tag = ing['tag']
+        if tag.startswith('c:'):
+            mapped = TAGS.get(tag)
+            if mapped is None:
+                raise Skip(f'tag {tag}')
+            out = {'tag': mapped} if isinstance(mapped, str) else dict(mapped)
+        elif tag in OWN_TAGS:
+            out = {'tag': tag}
+        elif tag.startswith(MOD + ':'):
+            raise Skip(f'tag {tag}')
+        else:
+            out = {'tag': tag}
+    else:
+        raise Skip('unknown ingredient')
+    if len(ing) > 1 and set(ing) - {'item', 'tag'}:
+        raise Skip('ingredient with extra data')
+    return out
+
+
+def convert_result(res, items):
+    if set(res) - {'id', 'count'}:
+        raise Skip('result with components')
+    rid = res['id']
+    if rid.startswith(MOD + ':') and rid.split(':')[1] not in items:
+        raise Skip(f'result {rid} not ported')
+    out = {'item': rid}
+    if res.get('count', 1) != 1:
+        out['count'] = res['count']
+    return out
+
+
+def convert(d, items):
+    t = d['type']
+    out = {'type': t}
+    if 'category' in d:
+        out['category'] = d['category']
+    if t == 'minecraft:crafting_shaped':
+        out['pattern'] = d['pattern']
+        out['key'] = {k: convert_ingredient(v, items) for k, v in d['key'].items()}
+        out['result'] = convert_result(d['result'], items)
+    elif t == 'minecraft:crafting_shapeless':
+        out['ingredients'] = [convert_ingredient(i, items) for i in d['ingredients']]
+        out['result'] = convert_result(d['result'], items)
+    elif t == 'minecraft:smelting':
+        out['ingredient'] = convert_ingredient(d['ingredient'], items)
+        out['result'] = d['result']['id'] if isinstance(d['result'], dict) else d['result']
+        out['experience'] = d.get('experience', 0)
+        out['cookingtime'] = d.get('cookingtime', 200)
+        if out['result'].startswith(MOD + ':') and out['result'].split(':')[1] not in items:
+            raise Skip('result not ported')
+    else:
+        raise Skip(f'type {t}')
+    return out
+
+
+def main():
+    _, items = parse_names()
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    done, skipped = 0, collections.Counter()
+    for root, _, files in os.walk(SRC):
+        for fn in files:
+            if not fn.endswith('.json'):
+                continue
+            path = os.path.join(root, fn)
+            rel = os.path.relpath(path, SRC)
+            d = json.load(open(path))
+            try:
+                out = convert(d, items)
+            except Skip as e:
+                reason = str(e)
+                skipped[re.sub(r'item .*', 'item not ported', re.sub(r'result .*', 'result not ported', reason))] += 1
+                continue
+            dest = os.path.join(OUT, rel)
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            json.dump(out, open(dest, 'w'), indent=2)
+            done += 1
+    # items tag for the speed upgrades
+    tag_dir = 'src/port/resources/data/excessive_utilities/tags/items/'
+    os.makedirs(tag_dir, exist_ok=True)
+    json.dump({'values': [f'{MOD}:speed_upgrade', f'{MOD}:speed_upgrade_magical', f'{MOD}:speed_upgrade_ultimate']},
+              open(tag_dir + 'speed_upgrades.json', 'w'), indent=2)
+    print(f'recipes: {done} converted')
+    for reason, n in skipped.most_common():
+        print(f'  skipped {n}: {reason}')
+
+
+if __name__ == '__main__':
+    main()

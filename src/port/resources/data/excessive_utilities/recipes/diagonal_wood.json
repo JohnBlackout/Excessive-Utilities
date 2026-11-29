@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SP",
+    "PS"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "tag": "minecraft:wooden_stairs"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:diagonal_wood",
+    "count": 5
+  }
+}

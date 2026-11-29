@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "excessive_utilities:magical_wood"
+    }
+  ],
+  "result": {
+    "item": "excessive_utilities:magical_planks",
+    "count": 4
+  }
+}

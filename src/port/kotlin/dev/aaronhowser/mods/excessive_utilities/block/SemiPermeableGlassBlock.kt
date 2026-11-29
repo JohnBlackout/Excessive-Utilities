@@ -3,7 +3,6 @@ package dev.aaronhowser.mods.excessive_utilities.block
 import net.minecraft.core.BlockPos
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.BlockGetter
-import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.AbstractGlassBlock
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.pathfinder.PathComputationType
@@ -14,7 +13,7 @@ import net.minecraft.world.phys.shapes.VoxelShape
 
 open class SemiPermeableGlassBlock(
 	private val isInverted: Boolean,
-	properties: Properties = Properties.copy(Blocks.GLASS)
+	properties: Properties = GlassProperties.glass()
 ) : AbstractGlassBlock(properties) {
 
 	override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape {
@@ -40,7 +39,7 @@ open class SemiPermeableGlassBlock(
 
 	class Dark(
 		isInverted: Boolean,
-		properties: Properties = Properties.copy(Blocks.GLASS)
+		properties: Properties = GlassProperties.glass().isViewBlocking { _, _, _ -> true }
 	) : SemiPermeableGlassBlock(isInverted, properties) {
 
 		override fun propagatesSkylightDown(state: BlockState, level: BlockGetter, pos: BlockPos): Boolean {

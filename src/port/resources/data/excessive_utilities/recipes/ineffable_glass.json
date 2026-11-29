@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "GMG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "excessive_utilities:thickened_glass"
+    },
+    "M": {
+      "item": "excessive_utilities:moon_stone"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:ineffable_glass",
+    "count": 8
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GGG",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "excessive_utilities:thickened_glass"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:swirling_glass",
+    "count": 5
+  }
+}

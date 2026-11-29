@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRR",
+    "SDS",
+    "RRR"
+  ],
+  "key": {
+    "D": {
+      "item": "excessive_utilities:depth_first_search_upgrade"
+    },
+    "R": {
+      "tag": "forge:storage_blocks/redstone"
+    },
+    "S": {
+      "tag": "excessive_utilities:speed_upgrades"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:breadth_first_search_upgrade"
+  }
+}

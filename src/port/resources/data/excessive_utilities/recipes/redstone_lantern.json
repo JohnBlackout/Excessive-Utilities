@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RSR",
+    "SCS",
+    "RPR"
+  ],
+  "key": {
+    "C": {
+      "tag": "minecraft:coals"
+    },
+    "P": {
+      "item": "minecraft:repeater"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    },
+    "S": {
+      "item": "excessive_utilities:polished_stone"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:redstone_lantern"
+  }
+}

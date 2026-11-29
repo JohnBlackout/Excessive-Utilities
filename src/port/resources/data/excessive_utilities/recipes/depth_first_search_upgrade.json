@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SRR",
+    "SGS",
+    "GRR"
+  ],
+  "key": {
+    "G": {
+      "tag": "forge:ingots/gold"
+    },
+    "R": {
+      "tag": "forge:storage_blocks/redstone"
+    },
+    "S": {
+      "tag": "excessive_utilities:speed_upgrades"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:depth_first_search_upgrade"
+  }
+}

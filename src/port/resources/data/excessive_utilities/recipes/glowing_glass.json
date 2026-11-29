@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "forge:glass_colorless"
+    },
+    {
+      "tag": "forge:glass_colorless"
+    },
+    {
+      "tag": "forge:dusts/glowstone"
+    }
+  ],
+  "result": {
+    "item": "excessive_utilities:glowing_glass",
+    "count": 2
+  }
+}
