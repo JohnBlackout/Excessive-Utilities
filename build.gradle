@@ -22,6 +22,8 @@ println("Building version: ${version}")
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 compileKotlin.compilerOptions.jvmTarget = JvmTarget.JVM_17
+// The Aaron jar was built with a pre-release Kotlin; allow reading it.
+compileKotlin.compilerOptions.freeCompilerArgs.addAll('-Xskip-prerelease-check', '-Xskip-metadata-version-check')
 
 minecraft {
 	// Official (Mojang) names, same family as the 1.21.1 source.

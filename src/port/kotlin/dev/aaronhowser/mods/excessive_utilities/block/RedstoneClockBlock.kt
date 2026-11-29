@@ -8,7 +8,7 @@ import net.minecraft.util.RandomSource
 import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.LevelReader
+import net.minecraft.world.level.SignalGetter
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockState
@@ -37,8 +37,8 @@ class RedstoneClockBlock : Block(Properties.copy(Blocks.STONE)) {
 
 	override fun isSignalSource(state: BlockState): Boolean = true
 
-	// 1.20.1 Forge takes a LevelReader here; the 1.21 SignalGetter does not exist yet.
-	override fun shouldCheckWeakPower(state: BlockState, level: LevelReader, pos: BlockPos, side: Direction): Boolean = false
+	// 1.20.1 Forge takes a SignalGetter (same as 1.21).
+	override fun shouldCheckWeakPower(state: BlockState, level: SignalGetter, pos: BlockPos, side: Direction): Boolean = false
 
 	override fun getSignal(state: BlockState, level: BlockGetter, pos: BlockPos, direction: Direction): Int {
 		val isPowered = state.getValue(POWERED)

@@ -55,7 +55,7 @@ class ConveyorBeltBlock : Block(Properties.copy(Blocks.IRON_BLOCK)) {
 		val SHAPE: VoxelShape = box(0.1, 0.1, 0.1, 15.9, 15.9, 15.9)
 
 		private fun moveEntityUp(state: BlockState, pos: BlockPos, entity: Entity) {
-			if (!entity.onGround || !entity.horizontalCollision) return
+			if (!entity.onGround() || !entity.horizontalCollision) return
 
 			val direction = state.getValue(FACING)
 			val entityPos = BlockPos.containing(entity.position().add(0.0, 0.2, 0.0))

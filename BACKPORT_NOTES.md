@@ -84,3 +84,6 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   Redstone Lantern uses `use()` (no useItemOn/useWithoutItem split); `shouldCheckWeakPower` takes LevelReader; Conveyor Belt
   speed is a constant (0.1) until the config system is ported; Angel Block does not yet teleport drops to the player
   (no BlockDropsEvent in Forge, needs a global loot modifier). Red Orchid placement uses `forge:ores/redstone`.
+- Stage 1.4 build fixes: `Entity.onGround` is a private field in 1.20.1, so `onGround()` is called as a method;
+  `shouldCheckWeakPower` takes `SignalGetter` in Forge 47 (not LevelReader); the Aaron jar is built with a pre-release Kotlin,
+  so `-Xskip-prerelease-check -Xskip-metadata-version-check` are added to compileKotlin.
