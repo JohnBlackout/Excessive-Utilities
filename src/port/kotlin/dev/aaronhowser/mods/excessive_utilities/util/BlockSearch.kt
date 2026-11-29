@@ -1,6 +1,7 @@
 package dev.aaronhowser.mods.excessive_utilities.util
 
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Vec3i
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
 
@@ -14,7 +15,7 @@ object BlockSearch {
 	fun locate(
 		level: Level,
 		start: BlockPos,
-		offsets: List<BlockPos>,
+		offsets: List<Vec3i>,
 		maxTotalBlocks: Int,
 		filter: (Level, BlockPos, BlockState) -> Boolean
 	): List<BlockPos> {

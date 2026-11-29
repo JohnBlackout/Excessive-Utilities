@@ -145,3 +145,4 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   * Wands: volume passed to the constructor (AMOUNT_BLOCKS component); `util/BlockSearch.kt` replaces Aaron's `BlockWalker.Builder`;
     Destruction Wand listens to `BlockEvent.BreakEvent` (registered in CommonEvents).
   * Heating Coil is deferred: its fuel consumption is done by a mixin in the original (needs the mixin stage), otherwise it would burn forever.
+- Stage 1.10 build fix: `Direction.normal` is a `Vec3i`, so `BlockSearch.locate` takes `List<Vec3i>` offsets.
