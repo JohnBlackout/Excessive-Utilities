@@ -1,0 +1,25 @@
+{
+  "type": "excessive_utilities:keep_paintbrush",
+  "pattern": {
+    "key": {
+      "D": {
+        "tag": "forge:dyes/green"
+      },
+      "I": {
+        "tag": "forge:cobblestone/normal"
+      },
+      "P": {
+        "item": "excessive_utilities:paintbrush"
+      }
+    },
+    "pattern": [
+      "III",
+      "IDI",
+      "IPI"
+    ]
+  },
+  "result": {
+    "item": "excessive_utilities:colored_cobblestone_green",
+    "count": 7
+  }
+}

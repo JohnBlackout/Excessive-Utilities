@@ -3,7 +3,7 @@
 
 Run from the repository root:  python3 tools/gen_port_recipes.py   (run gen_port_data.py first if registries changed)
 
-Only minecraft:crafting_shaped / crafting_shapeless / smelting are converted. A recipe is skipped when any
+Only minecraft:crafting_shaped / crafting_shapeless / smelting and excessive_utilities:keep_paintbrush are converted. A recipe is skipped when any
 excessive_utilities item it uses (or produces) is not registered in the port yet, when it needs data components,
 or when a tag has no 1.20.1 equivalent. Recipes of the mod's own types (machines, paintbrush, unstable...) come with those systems.
 """
@@ -127,6 +127,10 @@ def convert(d, items):
         out['cookingtime'] = d.get('cookingtime', 200)
         if out['result'].startswith(MOD + ':') and out['result'].split(':')[1] not in items:
             raise Skip('result not ported')
+    elif t == f'{MOD}:keep_paintbrush':
+        pat = d['pattern']
+        out['pattern'] = {'key': {k: convert_ingredient(v, items) for k, v in pat['key'].items()}, 'pattern': pat['pattern']}
+        out['result'] = convert_result(d['result'], items)
     else:
         raise Skip(f'type {t}')
     return out

@@ -136,3 +136,12 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
     (re-run `gen_port_data.py` then `gen_port_recipes.py`). The script also writes the `speed_upgrades` item tag.
     Not converted by design (own recipe types, come with their systems): keep_paintbrush, crusher, shaped_unstable, qed, resonator,
     enchanter, fuels, world interaction, division, snow globe, glass cutter damage.
+- Stage 1.10: Paintbrush (+ colored-block recipes), Builders Wand / Destruction Wand (+ creative versions).
+  * Paintbrush: color kept as NBT int ("color"); the `c:dyed/<color>` block tags do not exist on Forge 1.20.1, so the color of a
+    block is read from its id; painting targets are checked with Forge/vanilla tags (colored redstone blocks, redstone lamps and
+    soul sand are not ported yet). Painting a block now returns success (the original returned false after success).
+  * `recipe/KeepPaintbrushRecipe` + `registry/ModRecipeSerializers`: shaped recipe that hands the brush back; reads the nested 1.21 JSON.
+    230 recipes are converted now (`tools/gen_port_recipes.py` also handles `keep_paintbrush`).
+  * Wands: volume passed to the constructor (AMOUNT_BLOCKS component); `util/BlockSearch.kt` replaces Aaron's `BlockWalker.Builder`;
+    Destruction Wand listens to `BlockEvent.BreakEvent` (registered in CommonEvents).
+  * Heating Coil is deferred: its fuel consumption is done by a mixin in the original (needs the mixin stage), otherwise it would burn forever.

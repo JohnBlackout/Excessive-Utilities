@@ -1,0 +1,25 @@
+{
+  "type": "excessive_utilities:keep_paintbrush",
+  "pattern": {
+    "key": {
+      "D": {
+        "tag": "forge:dyes/light_gray"
+      },
+      "I": {
+        "tag": "forge:stone"
+      },
+      "P": {
+        "item": "excessive_utilities:paintbrush"
+      }
+    },
+    "pattern": [
+      "III",
+      "IDI",
+      "IPI"
+    ]
+  },
+  "result": {
+    "item": "excessive_utilities:colored_stone_light_gray",
+    "count": 7
+  }
+}

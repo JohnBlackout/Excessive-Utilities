@@ -10,7 +10,8 @@ object ModRegistries {
 			ModItems.ITEM_REGISTRY,
 			ModBlocks.BLOCK_REGISTRY,
 			ModCreativeModeTabs.TABS_REGISTRY,
-			ModLootModifiers.LOOT_MODIFIER_REGISTRY
+			ModLootModifiers.LOOT_MODIFIER_REGISTRY,
+			ModRecipeSerializers.SERIALIZER_REGISTRY
 		)
 
 		for (registry in registries) {

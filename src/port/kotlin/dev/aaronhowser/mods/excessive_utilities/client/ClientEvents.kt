@@ -8,6 +8,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.Tesselator
 import com.mojang.blaze3d.vertex.VertexFormat
+import dev.aaronhowser.mods.excessive_utilities.item.PaintbrushItem
 import dev.aaronhowser.mods.excessive_utilities.item.SunCrystalItem
 import net.minecraft.client.renderer.GameRenderer
 import net.minecraft.client.renderer.ItemBlockRenderTypes
@@ -105,6 +106,7 @@ object ClientEvents {
 
 	private fun registerItemColors(event: RegisterColorHandlersEvent.Item) {
 		event.register({ stack, tint -> SunCrystalItem.getItemColor(stack, tint) }, ModItems.SUN_CRYSTAL.get())
+		event.register({ stack, tint -> PaintbrushItem.getItemColor(stack, tint) }, ModItems.PAINTBRUSH.get())
 		for (color in DyeColor.entries) {
 			val rgb = diffuseRgb(color)
 			event.register({ _, _ -> rgb }, ModBlocks.LAPIS_CAELESTI.getValue(color).get())

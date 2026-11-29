@@ -6,6 +6,9 @@ import dev.aaronhowser.mods.excessive_utilities.item.BedrockiumIngotItem
 import dev.aaronhowser.mods.excessive_utilities.item.CompoundBowItem
 import dev.aaronhowser.mods.excessive_utilities.item.MagicalAppleItem
 import dev.aaronhowser.mods.excessive_utilities.item.SpeedUpgradeItem
+import dev.aaronhowser.mods.excessive_utilities.item.PaintbrushItem
+import dev.aaronhowser.mods.excessive_utilities.item.DestructionWandItem
+import dev.aaronhowser.mods.excessive_utilities.item.BuildersWandItem
 import dev.aaronhowser.mods.excessive_utilities.item.PortableScanner
 import dev.aaronhowser.mods.excessive_utilities.item.ErosionShovelItem
 import dev.aaronhowser.mods.excessive_utilities.item.DestructionPickaxeItem
@@ -85,6 +88,18 @@ object ModItems {
 		ITEM_REGISTRY.register("biome_marker") { BiomeMarkerItem(Item.Properties()) }
 	val PORTABLE_SCANNER: RegistryObject<Item> =
 		ITEM_REGISTRY.register("portable_scanner") { PortableScanner(Item.Properties().stacksTo(1)) }
+	val PAINTBRUSH: RegistryObject<Item> =
+		ITEM_REGISTRY.register("paintbrush") { PaintbrushItem(PaintbrushItem.properties()) }
+
+	val BUILDERS_WAND: RegistryObject<Item> =
+		ITEM_REGISTRY.register("builders_wand") { BuildersWandItem(9, BuildersWandItem.properties()) }
+	val CREATIVE_BUILDERS_WAND: RegistryObject<Item> =
+		ITEM_REGISTRY.register("creative_builders_wand") { BuildersWandItem(47, BuildersWandItem.properties()) }
+	val DESTRUCTION_WAND: RegistryObject<Item> =
+		ITEM_REGISTRY.register("destruction_wand") { DestructionWandItem(9, DestructionWandItem.properties()) }
+	val CREATIVE_DESTRUCTION_WAND: RegistryObject<Item> =
+		ITEM_REGISTRY.register("creative_destruction_wand") { DestructionWandItem(47, DestructionWandItem.properties()) }
+
 	val SUN_CRYSTAL: RegistryObject<Item> =
 		ITEM_REGISTRY.register("sun_crystal") { SunCrystalItem(SunCrystalItem.properties()) }
 
