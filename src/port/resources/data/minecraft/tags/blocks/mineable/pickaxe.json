@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "excessive_utilities:angel_block",
     "excessive_utilities:conveyor_belt",
     "excessive_utilities:ender_core",
     "excessive_utilities:redstone_lantern",

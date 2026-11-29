@@ -89,3 +89,9 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   so `-Xskip-prerelease-check -Xskip-metadata-version-check` are added to compileKotlin.
 - Stage 1.4 tested OK in-game (Redstone Lantern, Conveyor Belt, Red Orchid). Angel Block and Redstone Clock were removed
   on purpose: the user's pack already has them in another mod (Utilitarian).
+- Stage 1.5: Angel Block restored (the user's Utilitarian mod does not behave the same way; only Redstone Clock stays removed).
+  Added Trowel and Glass Cutter. Forge 1.20.1 has no BlockDropsEvent, so a global loot modifier (`ToolDropsModifier`,
+  registered as `excessive_utilities:tool_drops`, enabled via `data/forge/loot_modifiers/global_loot_modifiers.json`)
+  replaces the three handlers: Trowel/Glass Cutter re-roll drops with a Silk Touch netherite tool (a plain item, so no
+  recursion), Angel Block puts drops straight into the breaker's inventory. Tags `excessive_utilities:mineable/trowel`
+  (= #minecraft:mineable/shovel) and `mineable/glass_cutter` (= #forge:glass, #forge:glass_panes) are hand-written JSON.

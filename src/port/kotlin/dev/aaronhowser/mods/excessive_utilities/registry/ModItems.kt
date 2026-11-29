@@ -1,7 +1,10 @@
 package dev.aaronhowser.mods.excessive_utilities.registry
 
 import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
+import dev.aaronhowser.mods.excessive_utilities.item.AngelBlockItem
 import dev.aaronhowser.mods.excessive_utilities.item.BedrockiumIngotItem
+import dev.aaronhowser.mods.excessive_utilities.item.GlassCutterItem
+import dev.aaronhowser.mods.excessive_utilities.item.TrowelItem
 import dev.aaronhowser.mods.excessive_utilities.item.TesseractItem
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.Item
@@ -23,6 +26,14 @@ object ModItems {
 
 	val RED_ORCHID: RegistryObject<Item> =
 		ITEM_REGISTRY.register("red_orchid") { BlockItem(ModBlocks.RED_ORCHID.get(), Item.Properties()) }
+
+	val ANGEL_BLOCK: RegistryObject<Item> =
+		ITEM_REGISTRY.register("angel_block") { AngelBlockItem(Item.Properties()) }
+
+	// Tools
+
+	val TROWEL: RegistryObject<Item> = ITEM_REGISTRY.register("trowel") { TrowelItem(Item.Properties()) }
+	val GLASS_CUTTER: RegistryObject<Item> = ITEM_REGISTRY.register("glass_cutter") { GlassCutterItem(Item.Properties()) }
 
 	// Ingredients
 
