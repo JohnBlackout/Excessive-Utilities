@@ -21,3 +21,5 @@ build
 # other
 eclipse
 runs/*
+# Aaron library jar (built locally, see libs/README.md)
+libs/*.jar

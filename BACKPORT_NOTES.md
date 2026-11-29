@@ -74,3 +74,8 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
 - Compressed blocks dropped on purpose: the user's pack already has AllTheCompressed. They are not ported (the 80 blocks,
   their loot tables and the CompressedBlock class were removed again). Enchanting power of Magical Wood (5) and Ender
   Core (10) matches the 1.21.1 source; vanilla caps the table at 15 power, so 3 Magical Wood already give level 30.
+- Aaron decision: the user chose to run Aaron as a separate mod. Official Aaron 1.20.1-Forge branch exists
+  (Berry-Club/aaron-lib, LGPL-3.0, Forge 47.4.10, KFF 4.12.0, 68 files). 71 of the 101 symbols the mod imports already
+  exist there; the 30 missing ones (toComponent, saveItems/loadItems, saveEnergy/loadEnergy, withComponent, ...) get a small
+  shim in this repo. The jar is built by the user and placed in libs/aaron-1.20.1.jar; build.gradle then adds it as a
+  compile dependency and mods.toml declares it mandatory. Without the jar, the build still works (stage 1.x parts).

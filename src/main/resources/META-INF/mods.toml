@@ -39,5 +39,6 @@ versionRange = "${curios_version_range}"
 ordering = "NONE"
 side = "BOTH"
 
-# The "aaron" library dependency is intentionally gone: the parts of it that this
-# mod uses get bundled into the backport itself (see BACKPORT_NOTES.md).
+# The Aaron library (a separate 1.20.1 mod) is declared here only when libs/aaron-1.20.1.jar was present at build
+# time; see build.gradle and libs/README.md.
+${aaron_dependency}

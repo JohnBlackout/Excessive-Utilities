@@ -101,7 +101,16 @@ repositories {
 	}
 
 	maven { url = 'https://maven.minecraftforge.net/' }
+
+	// Local libraries (the Aaron jar, see libs/README.md)
+	flatDir { dirs 'libs' }
 }
+
+// The Aaron library is a separate mod. It is only wired in when its jar is in libs/, so a checkout
+// without it still builds the parts that do not need it.
+def aaronJar = file('libs/aaron-1.20.1.jar')
+def aaronPresent = aaronJar.exists()
+println(aaronPresent ? "Aaron: using libs/aaron-1.20.1.jar" : "Aaron: libs/aaron-1.20.1.jar not found, building without it")
 
 dependencies {
 	minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
@@ -111,6 +120,11 @@ dependencies {
 	compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}")
 
 	implementation fg.deobf("top.theillusivec4.curios:curios-forge:${curios_version}")
+
+	if (aaronPresent) {
+		// 'blank' is a placeholder group: flatDir ignores it and finds libs/aaron-1.20.1.jar
+		implementation fg.deobf("blank:aaron:1.20.1")
+	}
 
 	if (mixinsReady) {
 		annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
@@ -153,7 +167,15 @@ tasks.withType(ProcessResources).configureEach {
 			mod_authors            : mod_authors,
 			mod_description        : mod_description,
 			curios_version_range   : curios_version_range,
-			kff_version_range      : kff_version_range
+			kff_version_range      : kff_version_range,
+			aaron_dependency       : aaronPresent ? '''
+[[dependencies.excessive_utilities]]
+modId = "aaron"
+mandatory = true
+versionRange = "[1.0,)"
+ordering = "NONE"
+side = "BOTH"
+''' : ''
 	]
 	inputs.properties replaceProperties
 
