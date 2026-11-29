@@ -1,7 +1,6 @@
 package dev.aaronhowser.mods.excessive_utilities.registry
 
 import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
-import dev.aaronhowser.mods.excessive_utilities.item.AngelBlockItem
 import dev.aaronhowser.mods.excessive_utilities.item.BedrockiumIngotItem
 import dev.aaronhowser.mods.excessive_utilities.item.TesseractItem
 import net.minecraft.world.item.BlockItem
@@ -24,8 +23,6 @@ object ModItems {
 
 	val RED_ORCHID: RegistryObject<Item> =
 		ITEM_REGISTRY.register("red_orchid") { BlockItem(ModBlocks.RED_ORCHID.get(), Item.Properties()) }
-	val ANGEL_BLOCK: RegistryObject<Item> =
-		ITEM_REGISTRY.register("angel_block") { AngelBlockItem(Item.Properties()) }
 
 	// Ingredients
 

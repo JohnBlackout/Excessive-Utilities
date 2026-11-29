@@ -87,3 +87,5 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
 - Stage 1.4 build fixes: `Entity.onGround` is a private field in 1.20.1, so `onGround()` is called as a method;
   `shouldCheckWeakPower` takes `SignalGetter` in Forge 47 (not LevelReader); the Aaron jar is built with a pre-release Kotlin,
   so `-Xskip-prerelease-check -Xskip-metadata-version-check` are added to compileKotlin.
+- Stage 1.4 tested OK in-game (Redstone Lantern, Conveyor Belt, Red Orchid). Angel Block and Redstone Clock were removed
+  on purpose: the user's pack already has them in another mod (Utilitarian).
