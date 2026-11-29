@@ -6,11 +6,18 @@ import dev.aaronhowser.mods.excessive_utilities.item.BedrockiumIngotItem
 import dev.aaronhowser.mods.excessive_utilities.item.CompoundBowItem
 import dev.aaronhowser.mods.excessive_utilities.item.MagicalAppleItem
 import dev.aaronhowser.mods.excessive_utilities.item.SpeedUpgradeItem
+import dev.aaronhowser.mods.excessive_utilities.item.SunCrystalItem
+import dev.aaronhowser.mods.excessive_utilities.item.SickleItem
+import dev.aaronhowser.mods.excessive_utilities.item.ReversingHoeItem
+import dev.aaronhowser.mods.excessive_utilities.item.HealingAxeItem
+import dev.aaronhowser.mods.excessive_utilities.item.FireAxeItem
 import dev.aaronhowser.mods.excessive_utilities.item.GlassCutterItem
 import dev.aaronhowser.mods.excessive_utilities.item.TrowelItem
 import dev.aaronhowser.mods.excessive_utilities.item.TesseractItem
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.Item
+import net.minecraft.world.item.Tier
+import net.minecraft.world.item.Tiers
 import net.minecraftforge.registries.DeferredRegister
 import net.minecraftforge.registries.ForgeRegistries
 import net.minecraftforge.registries.RegistryObject
@@ -49,6 +56,25 @@ object ModItems {
 		ITEM_REGISTRY.register("speed_upgrade_ultimate") { SpeedUpgradeItem(SpeedUpgradeItem.ultimateProperties(), glint = true) }
 
 	// Tools
+
+	private fun sickle(name: String, tier: Tier): RegistryObject<Item> =
+		ITEM_REGISTRY.register(name) { SickleItem(tier, SickleItem.properties(tier)) }
+
+	val WOODEN_SICKLE = sickle("wooden_sickle", Tiers.WOOD)
+	val STONE_SICKLE = sickle("stone_sickle", Tiers.STONE)
+	val IRON_SICKLE = sickle("iron_sickle", Tiers.IRON)
+	val GOLDEN_SICKLE = sickle("golden_sickle", Tiers.GOLD)
+	val DIAMOND_SICKLE = sickle("diamond_sickle", Tiers.DIAMOND)
+	val NETHERITE_SICKLE = sickle("netherite_sickle", Tiers.NETHERITE)
+
+	val FIRE_AXE: RegistryObject<Item> =
+		ITEM_REGISTRY.register("fire_axe") { FireAxeItem(FireAxeItem.properties()) }
+	val HEALING_AXE: RegistryObject<Item> =
+		ITEM_REGISTRY.register("healing_axe") { HealingAxeItem(HealingAxeItem.properties()) }
+	val REVERSING_HOE: RegistryObject<Item> =
+		ITEM_REGISTRY.register("reversing_hoe") { ReversingHoeItem(ReversingHoeItem.properties()) }
+	val SUN_CRYSTAL: RegistryObject<Item> =
+		ITEM_REGISTRY.register("sun_crystal") { SunCrystalItem(SunCrystalItem.properties()) }
 
 	val TROWEL: RegistryObject<Item> = ITEM_REGISTRY.register("trowel") { TrowelItem(Item.Properties()) }
 	val GLASS_CUTTER: RegistryObject<Item> = ITEM_REGISTRY.register("glass_cutter") { GlassCutterItem(Item.Properties()) }

@@ -2,7 +2,16 @@ package dev.aaronhowser.mods.excessive_utilities.client
 
 import dev.aaronhowser.mods.excessive_utilities.registry.ModBlocks
 import dev.aaronhowser.mods.excessive_utilities.registry.ModItems
+import com.mojang.blaze3d.systems.RenderSystem
+import com.mojang.blaze3d.vertex.BufferUploader
+import com.mojang.blaze3d.vertex.DefaultVertexFormat
+import com.mojang.blaze3d.vertex.PoseStack
+import com.mojang.blaze3d.vertex.Tesselator
+import com.mojang.blaze3d.vertex.VertexFormat
+import dev.aaronhowser.mods.excessive_utilities.item.SunCrystalItem
+import net.minecraft.client.renderer.GameRenderer
 import net.minecraft.client.renderer.ItemBlockRenderTypes
+import net.minecraftforge.client.event.RenderBlockScreenEffectEvent
 import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.item.ItemProperties
 import net.minecraft.resources.ResourceLocation
@@ -18,6 +27,37 @@ object ClientEvents {
 		modBus.addListener { event: RegisterColorHandlersEvent.Block -> registerBlockColors(event) }
 		modBus.addListener { event: RegisterColorHandlersEvent.Item -> registerItemColors(event) }
 		modBus.addListener { event: FMLClientSetupEvent -> event.enqueueWork { clientSetup() } }
+	}
+
+	fun registerForgeBus(forgeBus: IEventBus) {
+		forgeBus.addListener { event: RenderBlockScreenEffectEvent -> onBlockScreenEffect(event) }
+	}
+
+	// Inside Dark Ineffable Glass vanilla would paint the block texture opaque (a black screen).
+	// Draw a translucent dark tint instead.
+	private fun onBlockScreenEffect(event: RenderBlockScreenEffectEvent) {
+		if (event.overlayType != RenderBlockScreenEffectEvent.OverlayType.BLOCK) return
+		if (!event.blockState.`is`(ModBlocks.DARK_INEFFABLE_GLASS.get())) return
+
+		event.isCanceled = true
+		drawTint(event.poseStack, 0.55f)
+	}
+
+	private fun drawTint(poseStack: PoseStack, alpha: Float) {
+		RenderSystem.setShader { GameRenderer.getPositionColorShader() }
+		RenderSystem.enableBlend()
+		RenderSystem.defaultBlendFunc()
+
+		val builder = Tesselator.getInstance().builder
+		builder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR)
+		val matrix = poseStack.last().pose()
+		builder.vertex(matrix, -1f, -1f, -0.5f).color(0f, 0f, 0f, alpha).endVertex()
+		builder.vertex(matrix, 1f, -1f, -0.5f).color(0f, 0f, 0f, alpha).endVertex()
+		builder.vertex(matrix, 1f, 1f, -0.5f).color(0f, 0f, 0f, alpha).endVertex()
+		builder.vertex(matrix, -1f, 1f, -0.5f).color(0f, 0f, 0f, alpha).endVertex()
+		BufferUploader.drawWithShader(builder.end())
+
+		RenderSystem.disableBlend()
 	}
 
 	private fun clientSetup() {
@@ -60,6 +100,7 @@ object ClientEvents {
 	}
 
 	private fun registerItemColors(event: RegisterColorHandlersEvent.Item) {
+		event.register({ stack, tint -> SunCrystalItem.getItemColor(stack, tint) }, ModItems.SUN_CRYSTAL.get())
 		for (color in DyeColor.entries) {
 			val rgb = diffuseRgb(color)
 			event.register({ _, _ -> rgb }, ModBlocks.LAPIS_CAELESTI.getValue(color).get())

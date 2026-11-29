@@ -38,6 +38,7 @@ object ExcessiveUtilities {
 
 		runWhenOn(Dist.CLIENT) {
 			ClientEvents.register(MOD_BUS)
+			ClientEvents.registerForgeBus(FORGE_BUS)
 		}
 	}
 

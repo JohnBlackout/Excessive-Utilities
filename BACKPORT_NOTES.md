@@ -110,3 +110,12 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   `ItemBlockRenderTypes.setRenderLayer(.., translucent)` in client setup; Compound Bow had no pull animation -> the
   `pull`/`pulling` item predicates are registered by hand (`ItemProperties.register`), vanilla only does this for its own bow.
   Semi-permeable behaviour (pass through / pass through when sneaking for the inverted ones) confirmed in game.
+- Stage 1.7: fixes + tools.
+  * Fixes: Magical Apple message sent only on the server (was shown twice); Dark Ineffable Glass screen overlay replaced by a
+    translucent black tint (`RenderBlockScreenEffectEvent`, cancelled + own quad); the other glasses keep the vanilla overlay.
+    Ender Lily bone meal is by design (the original only allows it when age > 0 and it makes the lily *younger*), not a bug.
+  * `util/ItemNbt.kt`: item NBT helpers standing in for data components (first user: Sun Crystal "charge").
+  * Tools: 6 Sickles (radius per tier, durabilities as original; `DiggerItem` + `mineable/sickle` tag), Fire Axe (own flood fill
+    instead of Aaron's BlockWalker), Healing Axe and Reversing Hoe (reach attributes through `ForgeMod.ENTITY_REACH`/`BLOCK_REACH`;
+    the reversing hoe's data map is hardcoded with its default entries), Sun Crystal (tinted via item color handler).
+    Unbreakable tools override `canBeDepleted() = false`. Unstable/Opinium tiers use an empty repair ingredient for now.
