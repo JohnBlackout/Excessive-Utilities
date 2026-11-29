@@ -1,7 +1,11 @@
 {
   "replace": false,
   "values": [
+    "excessive_utilities:angel_block",
+    "excessive_utilities:conveyor_belt",
     "excessive_utilities:ender_core",
+    "excessive_utilities:redstone_lantern",
+    "excessive_utilities:redstone_clock",
     "excessive_utilities:machine_block",
     "excessive_utilities:block_of_bedrockium",
     "excessive_utilities:block_of_unstable_ingot",

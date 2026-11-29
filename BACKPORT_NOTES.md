@@ -79,3 +79,8 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   exist there; the 30 missing ones (toComponent, saveItems/loadItems, saveEnergy/loadEnergy, withComponent, ...) get a small
   shim in this repo. The jar is built by the user and placed in libs/aaron-1.20.1.jar; build.gradle then adds it as a
   compile dependency and mods.toml declares it mandatory. Without the jar, the build still works (stage 1.x parts).
+- Stage 1.4 (first Aaron-dependent batch): Angel Block (+ placement item), Redstone Clock, Redstone Lantern, Conveyor Belt,
+  Red Orchid. They use only Aaron symbols that already exist in 1.20.1 (`isBlock`, `isServerSide`). Differences from 1.21:
+  Redstone Lantern uses `use()` (no useItemOn/useWithoutItem split); `shouldCheckWeakPower` takes LevelReader; Conveyor Belt
+  speed is a constant (0.1) until the config system is ported; Angel Block does not yet teleport drops to the player
+  (no BlockDropsEvent in Forge, needs a global loot modifier). Red Orchid placement uses `forge:ores/redstone`.

@@ -1,9 +1,14 @@
 package dev.aaronhowser.mods.excessive_utilities.registry
 
 import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
+import dev.aaronhowser.mods.excessive_utilities.block.AngelBlock
 import dev.aaronhowser.mods.excessive_utilities.block.BlackoutCurtainBlock
+import dev.aaronhowser.mods.excessive_utilities.block.ConveyorBeltBlock
 import dev.aaronhowser.mods.excessive_utilities.block.EnderCoreBlock
 import dev.aaronhowser.mods.excessive_utilities.block.MagicalWoodBlock
+import dev.aaronhowser.mods.excessive_utilities.block.RedOrchidBlock
+import dev.aaronhowser.mods.excessive_utilities.block.RedstoneClockBlock
+import dev.aaronhowser.mods.excessive_utilities.block.RedstoneLanternBlock
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.Item
@@ -37,6 +42,11 @@ object ModBlocks {
 	val MAGICAL_WOOD = registerBlock("magical_wood") { MagicalWoodBlock() }
 	val ENDER_CORE = registerBlock("ender_core") { EnderCoreBlock() }
 	val BLACKOUT_CURTAIN = registerBlock("blackout_curtain") { BlackoutCurtainBlock() }
+	val ANGEL_BLOCK = registerBlock("angel_block", withItem = false) { AngelBlock() } // item: ModItems.ANGEL_BLOCK
+	val CONVEYOR_BELT = registerBlock("conveyor_belt") { ConveyorBeltBlock() }
+	val RED_ORCHID = registerBlock("red_orchid", withItem = false) { RedOrchidBlock() } // item: ModItems.RED_ORCHID
+	val REDSTONE_LANTERN = registerBlock("redstone_lantern") { RedstoneLanternBlock() }
+	val REDSTONE_CLOCK = registerBlock("redstone_clock") { RedstoneClockBlock() }
 
 	// Metal and decorative blocks
 

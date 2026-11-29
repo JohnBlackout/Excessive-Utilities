@@ -1,8 +1,10 @@
 package dev.aaronhowser.mods.excessive_utilities.registry
 
 import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
+import dev.aaronhowser.mods.excessive_utilities.item.AngelBlockItem
 import dev.aaronhowser.mods.excessive_utilities.item.BedrockiumIngotItem
 import dev.aaronhowser.mods.excessive_utilities.item.TesseractItem
+import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.Item
 import net.minecraftforge.registries.DeferredRegister
 import net.minecraftforge.registries.ForgeRegistries
@@ -17,6 +19,13 @@ object ModItems {
 
 	private fun basic(name: String, properties: () -> Item.Properties = { Item.Properties() }): RegistryObject<Item> =
 		ITEM_REGISTRY.register(name) { Item(properties()) }
+
+	// Items that belong to blocks with a special placement rule (no automatic BlockItem)
+
+	val RED_ORCHID: RegistryObject<Item> =
+		ITEM_REGISTRY.register("red_orchid") { BlockItem(ModBlocks.RED_ORCHID.get(), Item.Properties()) }
+	val ANGEL_BLOCK: RegistryObject<Item> =
+		ITEM_REGISTRY.register("angel_block") { AngelBlockItem(Item.Properties()) }
 
 	// Ingredients
 
