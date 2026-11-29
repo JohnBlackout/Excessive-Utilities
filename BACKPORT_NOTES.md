@@ -119,3 +119,4 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
     instead of Aaron's BlockWalker), Healing Axe and Reversing Hoe (reach attributes through `ForgeMod.ENTITY_REACH`/`BLOCK_REACH`;
     the reversing hoe's data map is hardcoded with its default entries), Sun Crystal (tinted via item color handler).
     Unbreakable tools override `canBeDepleted() = false`. Unstable/Opinium tiers use an empty repair ingredient for now.
+- Stage 1.7 build fix: 1.20.1 has no `EntityTypeTags.UNDEAD`; the Healing Axe checks `LivingEntity.mobType == MobType.UNDEAD`.

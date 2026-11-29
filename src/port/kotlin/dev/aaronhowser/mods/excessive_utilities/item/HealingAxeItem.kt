@@ -4,7 +4,7 @@ import com.google.common.collect.ImmutableMultimap
 import com.google.common.collect.Multimap
 import dev.aaronhowser.mods.excessive_utilities.config.ServerConfig
 import dev.aaronhowser.mods.excessive_utilities.item.tier.UnstableTier
-import net.minecraft.tags.EntityTypeTags
+import net.minecraft.world.entity.MobType
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.LivingEntity
@@ -56,7 +56,7 @@ class HealingAxeItem(properties: Properties) : AxeItem(UnstableTier, 5f, -3f, pr
 	override fun onLeftClickEntity(stack: ItemStack, player: Player, entity: Entity): Boolean {
 		if (entity.level().isClientSide || entity !is LivingEntity) return false
 
-		val isUndead = entity.type.`is`(EntityTypeTags.UNDEAD)
+		val isUndead = entity.mobType == MobType.UNDEAD
 		val selfHurtDamage = ServerConfig.CONFIG.healingAxeHealthTransferAmount.get().toFloat()
 
 		if (isUndead) {
