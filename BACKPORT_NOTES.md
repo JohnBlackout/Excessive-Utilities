@@ -65,9 +65,12 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   (`tags/blocks`, `tags/items`). Tags are regenerated with the same filter whenever more blocks are ported.
   Not ported yet: the `c:` convention tags (1.20.1 uses `forge:`), enchantment/other tags.
 - Stage 1.3 (batch A of functional blocks, no Aaron needed): Magical Wood, Ender Core (enchanting power 5/10), Blackout
-  Curtain, the 5 compressed block families (16 levels each = 80 blocks, tooltip with the amount), Bedrockium Ingot (slows
+  Curtain, Bedrockium Ingot (slows
   holders). Changes vs 1.21: `Properties.copy` instead of `ofFullCopy`; `strength()` instead of `destroyTime()`;
   lambdas instead of the access-transformed `Blocks::never`; `Block.appendHoverText` takes a nullable BlockGetter;
   `hasInfiniteMaterials()` became "player is in creative". Skipped for now: Semi-Permeable Glass (uses a collision-context
   entity accessor whose 1.20.1 name still has to be checked).
 - `tools/gen_port_data.py` regenerates loot tables and tags from the registered names; run it after every batch.
+- Compressed blocks dropped on purpose: the user's pack already has AllTheCompressed. They are not ported (the 80 blocks,
+  their loot tables and the CompressedBlock class were removed again). Enchanting power of Magical Wood (5) and Ender
+  Core (10) matches the 1.21.1 source; vanilla caps the table at 15 power, so 3 Magical Wood already give level 30.

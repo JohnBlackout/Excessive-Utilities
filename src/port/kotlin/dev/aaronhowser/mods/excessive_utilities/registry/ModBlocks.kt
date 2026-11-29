@@ -2,14 +2,11 @@ package dev.aaronhowser.mods.excessive_utilities.registry
 
 import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
 import dev.aaronhowser.mods.excessive_utilities.block.BlackoutCurtainBlock
-import dev.aaronhowser.mods.excessive_utilities.block.CompressedBlock
 import dev.aaronhowser.mods.excessive_utilities.block.EnderCoreBlock
 import dev.aaronhowser.mods.excessive_utilities.block.MagicalWoodBlock
-import net.minecraft.core.BlockPos
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.Item
-import net.minecraft.world.level.EmptyBlockGetter
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.state.BlockBehaviour
@@ -58,31 +55,6 @@ object ModBlocks {
 	val QUARTZBURNT = registerCopied("quartzburnt", { Blocks.QUARTZ_BLOCK })
 	val MAGICAL_PLANKS = registerCopied("magical_planks", { Blocks.OAK_PLANKS })
 	val DIAGONAL_WOOD = registerCopied("diagonal_wood", { Blocks.OAK_PLANKS })
-
-	// Compressed blocks: 16 levels each, hardness and blast resistance scale with the level
-
-	private fun compressedBlocks(baseName: String, baseBlock: () -> Block): List<RegistryObject<CompressedBlock>> {
-		return List(16) { i ->
-			val level = i + 1
-
-			registerBlock("compressed_${baseName}_$level") {
-				val base = baseBlock()
-				val baseDestroyTime = base.defaultBlockState().getDestroySpeed(EmptyBlockGetter.INSTANCE, BlockPos.ZERO)
-				val baseExplosionResistance = base.explosionResistance
-
-				CompressedBlock(
-					level,
-					BlockBehaviour.Properties.copy(base).strength(baseDestroyTime * level, baseExplosionResistance * level)
-				)
-			}
-		}
-	}
-
-	val COMPRESSED_COBBLESTONES = compressedBlocks("cobblestone") { Blocks.COBBLESTONE }
-	val COMPRESSED_COBBLED_DEEPSLATES = compressedBlocks("cobbled_deepslate") { Blocks.COBBLED_DEEPSLATE }
-	val COMPRESSED_DIRTS = compressedBlocks("dirt") { Blocks.DIRT }
-	val COMPRESSED_SANDS = compressedBlocks("sand") { Blocks.SAND }
-	val COMPRESSED_GRAVELS = compressedBlocks("gravel") { Blocks.GRAVEL }
 
 	// Colored blocks (only the families that are plain blocks; redstone block, redstone lamp
 	// and soul sand variants have their own classes and come later)
