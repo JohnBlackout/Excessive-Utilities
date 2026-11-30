@@ -17,6 +17,7 @@ import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.renderer.item.ItemProperties
 import net.minecraft.resources.ResourceLocation
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent
+import dev.aaronhowser.mods.excessive_utilities.registry.ModMenuTypes
 import net.minecraft.world.item.DyeColor
 import net.minecraftforge.client.event.RegisterColorHandlersEvent
 import net.minecraftforge.eventbus.api.IEventBus
@@ -28,6 +29,7 @@ object ClientEvents {
 		modBus.addListener { event: RegisterColorHandlersEvent.Block -> registerBlockColors(event) }
 		modBus.addListener { event: RegisterColorHandlersEvent.Item -> registerItemColors(event) }
 		modBus.addListener { event: FMLClientSetupEvent -> event.enqueueWork { clientSetup() } }
+		modBus.addListener { event: FMLClientSetupEvent -> ModMenuTypes.registerScreens(event) }
 	}
 
 	fun registerForgeBus(forgeBus: IEventBus) {

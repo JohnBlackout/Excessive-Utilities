@@ -9,6 +9,8 @@ object ModRegistries {
 		val registries: List<DeferredRegister<*>> = listOf(
 			ModItems.ITEM_REGISTRY,
 			ModBlocks.BLOCK_REGISTRY,
+			ModBlockEntityTypes.BLOCK_ENTITY_REGISTRY,
+			ModMenuTypes.MENU_TYPE_REGISTRY,
 			ModCreativeModeTabs.TABS_REGISTRY,
 			ModLootModifiers.LOOT_MODIFIER_REGISTRY,
 			ModRecipeSerializers.SERIALIZER_REGISTRY

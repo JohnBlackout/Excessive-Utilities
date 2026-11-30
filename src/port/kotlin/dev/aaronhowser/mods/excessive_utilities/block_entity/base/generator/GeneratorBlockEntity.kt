@@ -1,0 +1,288 @@
+package dev.aaronhowser.mods.excessive_utilities.block_entity.base.generator
+
+import dev.aaronhowser.mods.aaron.container.ContainerContainer
+import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isItem
+import dev.aaronhowser.mods.excessive_utilities.block.GeneratorBlock
+import dev.aaronhowser.mods.excessive_utilities.block_entity.base.GpDrainBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.item.SpeedUpgradeItem
+import dev.aaronhowser.mods.excessive_utilities.menu.single_item_generator.SingleItemGeneratorMenu
+import dev.aaronhowser.mods.excessive_utilities.registry.ModItemTags
+import dev.aaronhowser.mods.excessive_utilities.util.BlockEntityShim.loadEnergy
+import dev.aaronhowser.mods.excessive_utilities.util.BlockEntityShim.loadItems
+import dev.aaronhowser.mods.excessive_utilities.util.BlockEntityShim.saveEnergy
+import dev.aaronhowser.mods.excessive_utilities.util.BlockEntityShim.saveItems
+import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
+import net.minecraft.nbt.CompoundTag
+import net.minecraft.network.chat.Component
+import net.minecraft.server.level.ServerLevel
+import net.minecraft.world.Container
+import net.minecraft.world.MenuProvider
+import net.minecraft.world.entity.player.Inventory
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.inventory.AbstractContainerMenu
+import net.minecraft.world.inventory.ContainerData
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.level.Level
+import net.minecraft.world.level.block.entity.BlockEntityType
+import net.minecraft.world.level.block.state.BlockState
+import net.minecraftforge.common.capabilities.Capability
+import net.minecraftforge.common.capabilities.ForgeCapabilities
+import net.minecraftforge.common.util.LazyOptional
+import net.minecraftforge.energy.EnergyStorage
+import net.minecraftforge.energy.IEnergyStorage
+import net.minecraftforge.items.IItemHandlerModifiable
+
+abstract class GeneratorBlockEntity(
+	type: BlockEntityType<*>,
+	pos: BlockPos,
+	blockState: BlockState
+) : GpDrainBlockEntity(type, pos, blockState), ContainerContainer, MenuProvider {
+
+	abstract val generatorType: GeneratorType
+
+	protected open val energyStorage = EnergyStorage(1_000_000)
+	protected open val publicEnergyCapability: IEnergyStorage =
+		object : IEnergyStorage {
+			override fun receiveEnergy(amount: Int, simulate: Boolean): Int = 0
+			override fun extractEnergy(amount: Int, simulate: Boolean): Int = energyStorage.extractEnergy(amount, simulate)
+			override fun getEnergyStored(): Int = energyStorage.energyStored
+			override fun getMaxEnergyStored(): Int = energyStorage.maxEnergyStored
+			override fun canReceive(): Boolean = false
+			override fun canExtract(): Boolean = energyStorage.canExtract()
+		}
+
+	open fun getEnergyCapability(direction: Direction?): IEnergyStorage = publicEnergyCapability
+
+	protected open val container: GeneratorContainer =
+		object : GeneratorContainer(this@GeneratorBlockEntity, amountInputs = 1) {
+			override fun canPlaceInput(stack: ItemStack): Boolean = isValidInput(stack)
+			override fun canPlaceSecondaryInput(stack: ItemStack): Boolean = isValidSecondaryInput(stack)
+			override fun canPlaceUpgrade(stack: ItemStack): Boolean = isValidUpgrade(stack)
+		}
+
+	override fun getContainers(): List<Container> = listOfNotNull(container)
+	open fun getItemHandler(direction: Direction?): IItemHandlerModifiable? = container.itemHandler
+
+	private val energyLazy: LazyOptional<IEnergyStorage> = LazyOptional.of { getEnergyCapability(null) }
+	private val itemLazy: LazyOptional<IItemHandlerModifiable> = LazyOptional.of { getItemHandler(null)!! }
+
+	override fun <T> getCapability(cap: Capability<T>, side: Direction?): LazyOptional<T> {
+		if (!isRemoved) {
+			if (cap == ForgeCapabilities.ENERGY) return energyLazy.cast()
+			if (cap == ForgeCapabilities.ITEM_HANDLER && getItemHandler(side) != null) return itemLazy.cast()
+		}
+		return super.getCapability(cap, side)
+	}
+
+	override fun invalidateCaps() {
+		super.invalidateCaps()
+		energyLazy.invalidate()
+		itemLazy.invalidate()
+	}
+
+	open fun clearContent() {
+		for (c in getContainers()) c.clearContent()
+		energyStorage.extractEnergy(energyStorage.energyStored, false)
+	}
+
+	protected open fun isValidInput(itemStack: ItemStack) = true
+	protected open fun isValidSecondaryInput(itemStack: ItemStack) = false
+	protected open fun isValidUpgrade(itemStack: ItemStack): Boolean {
+		return itemStack.isItem(ModItemTags.SPEED_UPGRADES)
+	}
+
+	override fun getGpUsage(): Double {
+		if (burnTimeRemaining <= 0) return 0.0
+
+		val amountUpgrades = container.getItem(GeneratorContainer.UPGRADE_SLOT).count
+		return SpeedUpgradeItem.getGpCost(amountUpgrades)
+	}
+
+	protected open val containerData: ContainerData =
+		object : ContainerData {
+			override fun getCount(): Int = DEFAULT_GENERATOR_CONTAINER_DATA_SIZE
+
+			override fun get(index: Int): Int {
+				return when (index) {
+					MAX_ENERGY_DATA_INDEX -> energyStorage.maxEnergyStored
+					CURRENT_ENERGY_DATA_INDEX -> energyStorage.energyStored
+					BURN_TIME_REMAINING_DATA_INDEX -> burnTimeRemaining
+					else -> -1
+				}
+			}
+
+			override fun set(index: Int, value: Int) {
+				// Cannot set from container data
+			}
+		}
+
+	protected var lastGeneratedEnergyOnTick: Long = -1L
+	open fun isContributingToRainbowGen(): Boolean {
+		val currentTick = level?.gameTime ?: return false
+		return lastGeneratedEnergyOnTick >= currentTick - 10L
+	}
+
+	protected var fePerTick: Int = 0
+		set(value) {
+			if (field == value) return
+			field = value
+			setChanged()
+		}
+
+	protected var burnTimeRemaining: Int = 0
+		set(value) {
+			if (field == value) return
+			field = value
+			setChanged()
+		}
+
+	override fun serverTick(level: ServerLevel) {
+		super.serverTick(level)
+
+		addToNetwork(level)
+		pushOutEnergy(level)
+
+		if (isOverloaded()) {
+			val wasLit = blockState.getValue(GeneratorBlock.LIT)
+			changeLitState(level, wasLit, false)
+			return
+		}
+
+		val speed = container.getSpeed()
+		var success = false
+		for (i in 0 until speed) {
+			if (generatorTick(level)) success = true
+		}
+
+		if (success) {
+			lastGeneratedEnergyOnTick = level.gameTime
+			effectOnSuccess(level)
+		}
+	}
+
+	protected fun pushOutEnergy(level: ServerLevel) {
+		for (dir in Direction.values()) {
+			val energyCap = level.getBlockEntity(blockPos.relative(dir))
+				?.getCapability(ForgeCapabilities.ENERGY, dir.opposite)
+				?.resolve()?.orElse(null)
+				?: continue
+
+			if (!energyCap.canReceive()) continue
+
+			val energyToPush = energyStorage.energyStored
+			if (energyToPush <= 0) continue
+
+			val pushed = energyCap.receiveEnergy(energyToPush, false)
+			if (pushed > 0) {
+				energyStorage.extractEnergy(pushed, false)
+				setChanged()
+				if (pushed >= energyToPush) break
+			}
+		}
+	}
+
+	// Rainbow Generator network is ported together with the Rainbow Generator itself.
+	protected open fun addToNetwork(level: ServerLevel) {}
+
+	protected open fun effectOnSuccess(level: ServerLevel) {}
+
+	/**
+	 * @return true if it generated energy
+	 */
+	protected open fun generatorTick(level: ServerLevel): Boolean {
+		if (burnTimeRemaining <= 0) {
+			fePerTick = 0
+			if (!tryStartBurning(level)) {
+				val wasLit = blockState.getValue(GeneratorBlock.LIT)
+				changeLitState(level, wasLit, false)
+				return false
+			}
+		}
+
+		val wasLit = blockState.getValue(GeneratorBlock.LIT)
+		val shouldBeLit = generateEnergy(level)
+		changeLitState(level, wasLit, shouldBeLit)
+
+		return shouldBeLit
+	}
+
+	protected open fun changeLitState(level: ServerLevel, wasLit: Boolean, shouldBeLit: Boolean) {
+		if (wasLit != shouldBeLit) {
+			val blockState = level.getBlockState(worldPosition)
+			level.setBlockAndUpdate(
+				worldPosition,
+				blockState.setValue(GeneratorBlock.LIT, shouldBeLit)
+			)
+		}
+	}
+
+	protected abstract fun tryStartBurning(level: ServerLevel): Boolean
+
+	/**
+	 * @return true if it generated energy
+	 */
+	protected open fun generateEnergy(level: ServerLevel): Boolean {
+		val remainingCapacity = energyStorage.maxEnergyStored - energyStorage.energyStored
+		if (remainingCapacity <= 0) return false
+
+		val energyToGenerate = fePerTick.coerceAtMost(remainingCapacity)
+		energyStorage.receiveEnergy(energyToGenerate, false)
+
+		burnTimeRemaining--
+		setChanged()
+		return true
+	}
+
+	override fun clientTick(level: Level) {}
+
+	override fun getDisplayName(): Component = blockState.block.name
+
+	override fun createMenu(containerId: Int, playerInventory: Inventory, player: Player): AbstractContainerMenu? {
+		return SingleItemGeneratorMenu(containerId, playerInventory, container, containerData)
+	}
+
+	override fun saveAdditional(tag: CompoundTag) {
+		super.saveAdditional(tag)
+
+		tag.putInt(BURN_TIME_REMAINING_NBT, burnTimeRemaining)
+		tag.putInt(FE_PER_TICK_NBT, fePerTick)
+		tag.saveEnergy(STORED_ENERGY_NBT, energyStorage)
+		tag.saveItems(container)
+	}
+
+	override fun load(tag: CompoundTag) {
+		super.load(tag)
+
+		burnTimeRemaining = tag.getInt(BURN_TIME_REMAINING_NBT)
+		fePerTick = tag.getInt(FE_PER_TICK_NBT)
+		tag.loadEnergy(STORED_ENERGY_NBT, energyStorage)
+		tag.loadItems(container)
+	}
+
+	companion object {
+		const val BURN_TIME_REMAINING_NBT = "BurnTimeRemaining"
+		const val FE_PER_TICK_NBT = "FePerTick"
+		const val STORED_ENERGY_NBT = "StoredEnergy"
+
+		const val DEFAULT_GENERATOR_CONTAINER_DATA_SIZE = 3
+		const val MAX_ENERGY_DATA_INDEX = 0
+		const val CURRENT_ENERGY_DATA_INDEX = 1
+		const val BURN_TIME_REMAINING_DATA_INDEX = 2
+
+		fun tick(
+			level: Level,
+			blockPos: BlockPos,
+			blockState: BlockState,
+			blockEntity: GeneratorBlockEntity
+		) {
+			if (level is ServerLevel) {
+				blockEntity.serverTick(level)
+			} else {
+				blockEntity.clientTick(level)
+			}
+		}
+
+	}
+
+}

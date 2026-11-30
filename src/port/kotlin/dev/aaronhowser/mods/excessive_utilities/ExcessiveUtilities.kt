@@ -4,12 +4,14 @@ import dev.aaronhowser.mods.excessive_utilities.client.ClientEvents
 import dev.aaronhowser.mods.excessive_utilities.config.ClientConfig
 import dev.aaronhowser.mods.excessive_utilities.config.ServerConfig
 import dev.aaronhowser.mods.excessive_utilities.event.CommonEvents
+import dev.aaronhowser.mods.excessive_utilities.packet.ModPacketHandler
 import dev.aaronhowser.mods.excessive_utilities.registry.ModRegistries
 import net.minecraft.resources.ResourceLocation
 import net.minecraftforge.api.distmarker.Dist
 import net.minecraftforge.fml.ModLoadingContext
 import net.minecraftforge.fml.common.Mod
 import net.minecraftforge.fml.config.ModConfig
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent
 import org.apache.logging.log4j.LogManager
 import org.apache.logging.log4j.Logger
 import thedarkcolour.kotlinforforge.forge.FORGE_BUS
@@ -34,6 +36,7 @@ object ExcessiveUtilities {
 
 		ModRegistries.register(MOD_BUS)
 		CommonEvents.registerModBus(MOD_BUS)
+		MOD_BUS.addListener { event: FMLCommonSetupEvent -> ModPacketHandler.registerPackets(event) }
 		CommonEvents.registerForgeBus(FORGE_BUS)
 
 		runWhenOn(Dist.CLIENT) {

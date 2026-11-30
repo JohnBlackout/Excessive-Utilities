@@ -146,3 +146,13 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
     Destruction Wand listens to `BlockEvent.BreakEvent` (registered in CommonEvents).
   * Heating Coil is deferred: its fuel consumption is done by a mixin in the original (needs the mixin stage), otherwise it would burn forever.
 - Stage 1.10 build fix: `Direction.normal` is a `Vec3i`, so `BlockSearch.locate` takes `List<Vec3i>` offsets.
+- Stage 2.0: machine foundation + first generators (Furnace, Survivalist, Overclocked).
+  * Grid Power: `handler/grid_power/*` ported (SavedData `eu_grid_power_handler`, ticked from `TickEvent.ServerTickEvent` END in CommonEvents);
+    `packet/ModPacketHandler` is a Forge SimpleChannel built on Aaron's `AaronPacketRegistrar`; `UpdateGridPowerPacket` (S2C) registered on FMLCommonSetupEvent.
+  * `GpDrainBlockEntity`, `GeneratorBlockEntity`, `GeneratorContainer`, `FurnaceFuelGeneratorBlockEntity`: energy/items exposed through
+    Forge capabilities (`LazyOptional`, invalidated in `invalidateCaps`); NBT via `util/BlockEntityShim` (saveItems/loadItems/saveEnergy/loadEnergy).
+  * `GeneratorBlock`: opens menus with `player.openMenu`; own ticker (BaseEntityBlock.createTickerHelper is protected in 1.20.1).
+  * Menu/screen: `SingleItemGeneratorMenu/Screen`, own `ContainerSlot` (Slot#mayPlace ignores the container in 1.20.1), simplified
+    `ExcessiveUtilitiesScreen` (plain text labels instead of TexturedLabel), `EnergyBar` uses plain `blit` of `textures/gui/sprites/energy.png`.
+  * Registries: `ModBlockEntityTypes`, `ModMenuTypes` (+ screens on FMLClientSetupEvent), `ModItemTags.SPEED_UPGRADES`.
+  * Deferred: Rainbow Generator network hook, Heating Coil special case (needs mixin).

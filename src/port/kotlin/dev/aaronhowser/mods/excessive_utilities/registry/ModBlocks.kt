@@ -5,6 +5,7 @@ import dev.aaronhowser.mods.excessive_utilities.block.AngelBlock
 import dev.aaronhowser.mods.excessive_utilities.block.BlackoutCurtainBlock
 import dev.aaronhowser.mods.excessive_utilities.block.ConveyorBeltBlock
 import dev.aaronhowser.mods.excessive_utilities.block.EnderCoreBlock
+import dev.aaronhowser.mods.excessive_utilities.block.GeneratorBlock
 import dev.aaronhowser.mods.excessive_utilities.block.MagicalWoodBlock
 import dev.aaronhowser.mods.excessive_utilities.block.PlainGlassBlock
 import dev.aaronhowser.mods.excessive_utilities.block.SemiPermeableGlassBlock
@@ -57,6 +58,12 @@ object ModBlocks {
 	val CONVEYOR_BELT = registerBlock("conveyor_belt") { ConveyorBeltBlock() }
 	val RED_ORCHID = registerBlock("red_orchid", withItem = false) { RedOrchidBlock() } // item: ModItems.RED_ORCHID
 	val REDSTONE_LANTERN = registerBlock("redstone_lantern") { RedstoneLanternBlock() }
+
+	// Generators (machine foundation, stage 2.0)
+
+	val FURNACE_GENERATOR = registerBlock("furnace_generator") { GeneratorBlock { ModBlockEntityTypes.FURNACE_GENERATOR.get() } }
+	val SURVIVALIST_GENERATOR = registerBlock("survivalist_generator") { GeneratorBlock { ModBlockEntityTypes.SURVIVALIST_GENERATOR.get() } }
+	val OVERCLOCKED_GENERATOR = registerBlock("overclocked_generator") { GeneratorBlock { ModBlockEntityTypes.OVERCLOCKED_GENERATOR.get() } }
 
 	// Metal and decorative blocks
 

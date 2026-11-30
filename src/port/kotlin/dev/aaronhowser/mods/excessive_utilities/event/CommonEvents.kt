@@ -1,10 +1,12 @@
 package dev.aaronhowser.mods.excessive_utilities.event
 
 import dev.aaronhowser.mods.excessive_utilities.config.ServerConfig
+import dev.aaronhowser.mods.excessive_utilities.handler.grid_power.GridPowerHandler
 import dev.aaronhowser.mods.excessive_utilities.item.CompoundBowItem
 import dev.aaronhowser.mods.excessive_utilities.item.DestructionWandItem
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.projectile.AbstractArrow
+import net.minecraftforge.event.TickEvent
 import net.minecraftforge.event.entity.EntityJoinLevelEvent
 import net.minecraftforge.event.level.BlockEvent
 import net.minecraftforge.eventbus.api.IEventBus
@@ -20,7 +22,15 @@ object CommonEvents {
 
 	fun registerForgeBus(forgeBus: IEventBus) {
 		forgeBus.addListener(::onEntityJoinLevel)
+		forgeBus.addListener(::afterServerTick)
 		forgeBus.addListener { event: BlockEvent.BreakEvent -> DestructionWandItem.handleBreakBlockEvent(event) }
+	}
+
+	private fun afterServerTick(event: TickEvent.ServerTickEvent) {
+		if (event.phase != TickEvent.Phase.END) return
+
+		val overworld = event.server.overworld()
+		GridPowerHandler.get(overworld).tick(overworld)
 	}
 
 	private fun onConfigLoading(event: ModConfigEvent.Loading) {

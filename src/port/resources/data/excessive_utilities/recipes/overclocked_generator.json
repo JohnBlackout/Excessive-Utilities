@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLL",
+    "LGL",
+    "RFR"
+  ],
+  "key": {
+    "F": {
+      "item": "excessive_utilities:furnace_generator"
+    },
+    "G": {
+      "tag": "forge:storage_blocks/gold"
+    },
+    "L": {
+      "tag": "forge:gems/lapis"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:overclocked_generator"
+  }
+}
