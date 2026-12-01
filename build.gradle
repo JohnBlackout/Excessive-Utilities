@@ -226,6 +226,12 @@ java {
 	withSourcesJar()
 }
 
+// The sources jar takes resources from src/main, src/generated and src/port, which share some files
+// (the converted data overrides the 1.21 copy). Only the sources jar sees both, so keep the first one.
+tasks.named('sourcesJar') {
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
 idea {
 	module {
 		downloadSources = true
