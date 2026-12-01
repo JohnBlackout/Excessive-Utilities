@@ -61,9 +61,9 @@ object ModBlocks {
 
 	// Generators (machine foundation, stage 2.0)
 
-	val FURNACE_GENERATOR = registerBlock("furnace_generator") { GeneratorBlock { ModBlockEntityTypes.FURNACE_GENERATOR.get() } }
-	val SURVIVALIST_GENERATOR = registerBlock("survivalist_generator") { GeneratorBlock { ModBlockEntityTypes.SURVIVALIST_GENERATOR.get() } }
-	val OVERCLOCKED_GENERATOR = registerBlock("overclocked_generator") { GeneratorBlock { ModBlockEntityTypes.OVERCLOCKED_GENERATOR.get() } }
+	val FURNACE_GENERATOR: RegistryObject<GeneratorBlock> = registerBlock("furnace_generator") { GeneratorBlock { ModBlockEntityTypes.FURNACE_GENERATOR.get() } }
+	val SURVIVALIST_GENERATOR: RegistryObject<GeneratorBlock> = registerBlock("survivalist_generator") { GeneratorBlock { ModBlockEntityTypes.SURVIVALIST_GENERATOR.get() } }
+	val OVERCLOCKED_GENERATOR: RegistryObject<GeneratorBlock> = registerBlock("overclocked_generator") { GeneratorBlock { ModBlockEntityTypes.OVERCLOCKED_GENERATOR.get() } }
 
 	// Metal and decorative blocks
 

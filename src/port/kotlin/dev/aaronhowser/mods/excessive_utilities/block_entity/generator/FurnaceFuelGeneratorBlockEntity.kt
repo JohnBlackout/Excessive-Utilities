@@ -53,21 +53,21 @@ class FurnaceFuelGeneratorBlockEntity(
 	}
 
 	companion object {
-		fun furnace(pos: BlockPos, state: BlockState) = FurnaceFuelGeneratorBlockEntity(
+		fun furnace(pos: BlockPos, state: BlockState): FurnaceFuelGeneratorBlockEntity = FurnaceFuelGeneratorBlockEntity(
 			ModBlockEntityTypes.FURNACE_GENERATOR.get(),
 			FurnaceFuelGeneratorType.FURNACE,
 			pos,
 			state
 		)
 
-		fun survival(pos: BlockPos, state: BlockState) = FurnaceFuelGeneratorBlockEntity(
+		fun survival(pos: BlockPos, state: BlockState): FurnaceFuelGeneratorBlockEntity = FurnaceFuelGeneratorBlockEntity(
 			ModBlockEntityTypes.SURVIVALIST_GENERATOR.get(),
 			FurnaceFuelGeneratorType.SURVIVAL,
 			pos,
 			state
 		)
 
-		fun overclocked(pos: BlockPos, state: BlockState) = FurnaceFuelGeneratorBlockEntity(
+		fun overclocked(pos: BlockPos, state: BlockState): FurnaceFuelGeneratorBlockEntity = FurnaceFuelGeneratorBlockEntity(
 			ModBlockEntityTypes.OVERCLOCKED_GENERATOR.get(),
 			FurnaceFuelGeneratorType.OVERCLOCKED,
 			pos,

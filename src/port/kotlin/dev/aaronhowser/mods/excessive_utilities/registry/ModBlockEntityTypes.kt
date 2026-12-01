@@ -24,19 +24,19 @@ object ModBlockEntityTypes {
 		}
 	}
 
-	val FURNACE_GENERATOR = register(
+	val FURNACE_GENERATOR: RegistryObject<BlockEntityType<FurnaceFuelGeneratorBlockEntity>> = register<FurnaceFuelGeneratorBlockEntity>(
 		"furnace_generator",
-		{ pos, state -> FurnaceFuelGeneratorBlockEntity.furnace(pos, state) },
+		BlockEntityType.BlockEntitySupplier { pos, state -> FurnaceFuelGeneratorBlockEntity.furnace(pos, state) },
 		ModBlocks.FURNACE_GENERATOR
 	)
-	val SURVIVALIST_GENERATOR = register(
+	val SURVIVALIST_GENERATOR: RegistryObject<BlockEntityType<FurnaceFuelGeneratorBlockEntity>> = register<FurnaceFuelGeneratorBlockEntity>(
 		"survivalist_generator",
-		{ pos, state -> FurnaceFuelGeneratorBlockEntity.survival(pos, state) },
+		BlockEntityType.BlockEntitySupplier { pos, state -> FurnaceFuelGeneratorBlockEntity.survival(pos, state) },
 		ModBlocks.SURVIVALIST_GENERATOR
 	)
-	val OVERCLOCKED_GENERATOR = register(
+	val OVERCLOCKED_GENERATOR: RegistryObject<BlockEntityType<FurnaceFuelGeneratorBlockEntity>> = register<FurnaceFuelGeneratorBlockEntity>(
 		"overclocked_generator",
-		{ pos, state -> FurnaceFuelGeneratorBlockEntity.overclocked(pos, state) },
+		BlockEntityType.BlockEntitySupplier { pos, state -> FurnaceFuelGeneratorBlockEntity.overclocked(pos, state) },
 		ModBlocks.OVERCLOCKED_GENERATOR
 	)
 
