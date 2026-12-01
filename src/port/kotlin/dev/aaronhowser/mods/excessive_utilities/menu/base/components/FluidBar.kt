@@ -18,8 +18,15 @@ class FluidBar(
 	y: Int,
 	val capacityGetter: Supplier<Int>,
 	val fluidGetter: Supplier<FluidStack>,
-	val font: Font
-) : AbstractWidget(x, y, WIDTH, HEIGHT, Component.empty()) {
+	val font: Font,
+	/** Called when the bar is clicked (used to empty the carried bucket into the tank). */
+	val onClicked: (() -> Unit)? = null
+) : AbstractWidget(x, y, WIDTH, HEIGHT, Component.empty()), DeferredTooltip {
+
+	override fun onClick(mouseX: Double, mouseY: Double) {
+		onClicked?.invoke()
+	}
+
 
 	override fun renderWidget(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
 		val fluid = fluidGetter.get()
@@ -31,7 +38,6 @@ class FluidBar(
 			drawFluid(guiGraphics, fluid, x, y + HEIGHT - filledHeight, WIDTH, filledHeight)
 		}
 
-		if (isHovered) renderTooltip(guiGraphics, mouseX, mouseY)
 	}
 
 	private fun drawFluid(guiGraphics: GuiGraphics, fluid: FluidStack, x: Int, y: Int, width: Int, height: Int) {
@@ -75,7 +81,7 @@ class FluidBar(
 		RenderSystem.disableBlend()
 	}
 
-	private fun renderTooltip(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int) {
+	override fun renderDeferredTooltip(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int) {
 		val fluid = fluidGetter.get()
 		val capacity = capacityGetter.get()
 		val amountString = String.format("%,d", fluid.amount)

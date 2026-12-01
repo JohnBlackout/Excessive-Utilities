@@ -23,7 +23,7 @@ class EnergyBar(
 	if (isSmall) WIDTH_SMALL else WIDTH_BIG,
 	if (isSmall) HEIGHT_SMALL else HEIGHT_BIG,
 	Component.empty()
-) {
+), DeferredTooltip {
 
 	override fun renderWidget(
 		guiGraphics: GuiGraphics,
@@ -52,10 +52,9 @@ class EnergyBar(
 			)
 		}
 
-		if (isHovered) renderTooltip(guiGraphics, mouseX, mouseY)
 	}
 
-	private fun renderTooltip(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int) {
+	override fun renderDeferredTooltip(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int) {
 		val currentAmountString = String.format("%,d", currentGetter.asInt)
 		val maxAmountString = String.format("%,d", maxGetter.asInt)
 

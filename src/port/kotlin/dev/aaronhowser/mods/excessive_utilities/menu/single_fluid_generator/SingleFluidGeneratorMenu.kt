@@ -13,6 +13,8 @@ import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.ContainerData
 import net.minecraft.world.inventory.SimpleContainerData
+import net.minecraftforge.fluids.FluidUtil
+import net.minecraftforge.items.wrapper.PlayerMainInvWrapper
 
 class SingleFluidGeneratorMenu(
 	containerId: Int,
@@ -38,12 +40,28 @@ class SingleFluidGeneratorMenu(
 		this.addSlot(ContainerSlot(generatorContainer, GeneratorContainer.UPGRADE_SLOT, 153, 5))
 	}
 
+	/** Button sent by the screen when the tank is clicked: empties the carried fluid container into it. */
+	override fun clickMenuButton(player: Player, id: Int): Boolean {
+		if (id != BUTTON_FILL_TANK) return false
+		val tank = blockEntity?.tank ?: return false
+		if (carried.isEmpty) return false
+
+		val result = FluidUtil.tryEmptyContainerAndStow(
+			carried, tank, PlayerMainInvWrapper(player.inventory), Int.MAX_VALUE, player, true
+		)
+		if (!result.isSuccess) return false
+
+		setCarried(result.result)
+		return true
+	}
+
 	override fun stillValid(player: Player): Boolean {
 		return generatorContainer.stillValid(player)
 	}
 
 	companion object {
 		const val CONTAINER_SIZE = 2
+		const val BUTTON_FILL_TANK = 0
 
 		fun fromNetwork(containerId: Int, playerInventory: Inventory, data: FriendlyByteBuf?): SingleFluidGeneratorMenu {
 			val be = data?.readBlockPos()

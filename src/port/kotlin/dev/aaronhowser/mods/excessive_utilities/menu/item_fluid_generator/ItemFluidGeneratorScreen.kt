@@ -33,7 +33,10 @@ class ItemFluidGeneratorScreen(
 			y = topPos + 40,
 			capacityGetter = { menu.blockEntity?.tank?.capacity ?: 0 },
 			fluidGetter = { menu.blockEntity?.tank?.fluid ?: FluidStack.EMPTY },
-			font = font
+			font = font,
+			onClicked = {
+				minecraft?.gameMode?.handleInventoryButtonClick(menu.containerId, ItemFluidGeneratorMenu.BUTTON_FILL_TANK)
+			}
 		)
 
 		addRenderableWidget(energyBar)
