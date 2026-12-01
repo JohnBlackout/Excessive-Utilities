@@ -15,11 +15,13 @@ abstract class ExcessiveUtilitiesScreen<M : AbstractContainerMenu>(
 	title: Component
 ) : BaseScreen<M>(menu, playerInventory, title) {
 
-	override val titleLabelOffsetX: Int = 4
-	override val titleLabelOffsetY: Int = 4
+	// The 1.21 offsets position the sprite labels, which sit over the panel border. Plain text uses the
+	// vanilla positions from BaseScreen (title at 8,6; inventory at 8, imageHeight - 94) instead.
+	override val titleLabelOffsetX: Int = 0
+	override val titleLabelOffsetY: Int = 0
 
-	override val inventoryLabelOffsetY: Int = -5
-	override val inventoryLabelOffsetX: Int = -4
+	override val inventoryLabelOffsetY: Int = 0
+	override val inventoryLabelOffsetX: Int = 0
 
 	companion object {
 		const val LABEL_TEXT_COLOR: Int = 4210752
