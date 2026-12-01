@@ -50,10 +50,19 @@ TAGS = {
     'c:bricks': {'item': 'minecraft:brick'}, 'c:player_workstations/crafting_tables': {'item': 'minecraft:crafting_table'},
     'c:bookshelves': {'item': 'minecraft:bookshelf'}, 'c:storage_blocks/bone_meal': {'item': 'minecraft:bone_block'},
 }
+# Pink things for the Pink Generator (Forge 1.20.1 has no "dyed" tags)
+PINK_ITEMS = [f'minecraft:pink_{t}' for t in (
+    'wool carpet bed banner stained_glass stained_glass_pane terracotta glazed_terracotta concrete concrete_powder '
+    'candle shulker_box').split()] + ['minecraft:pink_dye']
+TAGS['c:dyed/pink'] = [{'item': i} for i in PINK_ITEMS]
+TAGS['c:foods/cooked_meat'] = [{'item': f'minecraft:{m}'} for m in
+                              'cooked_beef cooked_porkchop cooked_chicken cooked_mutton cooked_rabbit'.split()]
+# fluid tags
+FLUID_TAGS = {'c:lava': 'minecraft:lava', 'c:milk': 'forge:milk', 'c:water': 'minecraft:water'}
 for color in 'white orange magenta light_blue yellow lime pink gray light_gray cyan purple blue brown green red black'.split():
     TAGS[f'c:dyes/{color}'] = f'forge:dyes/{color}'
 # used by the Speed Upgrade recipes; the tag file is written below
-OWN_TAGS = {f'{MOD}:speed_upgrades'}
+OWN_TAGS = {f'{MOD}:speed_upgrades', f'{MOD}:corpse_parts'}
 
 
 class Skip(Exception):
@@ -82,6 +91,9 @@ def convert_ingredient(ing, items):
             mapped = TAGS.get(tag)
             if mapped is None:
                 raise Skip(f'tag {tag}')
+            if isinstance(mapped, list):
+                out = [dict(m) for m in mapped]
+                return out
             out = {'tag': mapped} if isinstance(mapped, str) else dict(mapped)
         elif tag in OWN_TAGS:
             out = {'tag': tag}
@@ -131,8 +143,33 @@ def convert(d, items):
         pat = d['pattern']
         out['pattern'] = {'key': {k: convert_ingredient(v, items) for k, v in pat['key'].items()}, 'pattern': pat['pattern']}
         out['result'] = convert_result(d['result'], items)
+    elif t == f'{MOD}:single_item_fuel':
+        out.update(generator_type=d['generator_type'], ingredient=convert_ingredient(d['ingredient'], items),
+                   fe_per_tick=d['fe_per_tick'], duration=d['duration'])
+    elif t == f'{MOD}:magmatic_fuel':
+        out.update(ingredient=convert_fluid(d['ingredient']), fe_per_tick=d['fe_per_tick'], duration=d['duration'])
+    elif t == f'{MOD}:item_and_fluid_fuel':
+        out.update(generator_type=d['generator_type'],
+                   item_ingredient=convert_ingredient(d['item_ingredient'], items),
+                   fluid_ingredient=convert_fluid(d['fluid_ingredient']),
+                   fe_per_tick=d['fe_per_tick'], duration=d['duration'])
     else:
         raise Skip(f'type {t}')
+    return out
+
+
+def convert_fluid(ing):
+    """1.21 SizedFluidIngredient (flat) -> the port's {"tag"|"fluid", "amount"}."""
+    out = {'amount': ing.get('amount', 1000)}
+    if 'tag' in ing:
+        tag = FLUID_TAGS.get(ing['tag'], ing['tag'] if not ing['tag'].startswith('c:') else None)
+        if tag is None:
+            raise Skip(f'fluid tag {ing["tag"]}')
+        out['tag'] = tag
+    elif 'fluid' in ing:
+        out['fluid'] = ing['fluid']
+    else:
+        raise Skip('unknown fluid ingredient')
     return out
 
 
@@ -163,6 +200,8 @@ def main():
     os.makedirs(tag_dir, exist_ok=True)
     json.dump({'values': [f'{MOD}:speed_upgrade', f'{MOD}:speed_upgrade_magical', f'{MOD}:speed_upgrade_ultimate']},
               open(tag_dir + 'speed_upgrades.json', 'w'), indent=2)
+    json.dump({'values': ['minecraft:bone', 'minecraft:rotten_flesh']},
+              open(tag_dir + 'corpse_parts.json', 'w'), indent=2)
     print(f'recipes: {done} converted')
     for reason, n in skipped.most_common():
         print(f'  skipped {n}: {reason}')

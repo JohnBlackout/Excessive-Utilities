@@ -65,6 +65,21 @@ object ModBlocks {
 	val SURVIVALIST_GENERATOR: RegistryObject<GeneratorBlock> = registerBlock("survivalist_generator") { GeneratorBlock { ModBlockEntityTypes.SURVIVALIST_GENERATOR.get() } }
 	val OVERCLOCKED_GENERATOR: RegistryObject<GeneratorBlock> = registerBlock("overclocked_generator") { GeneratorBlock { ModBlockEntityTypes.OVERCLOCKED_GENERATOR.get() } }
 
+	// Generators (stage 2.1)
+
+	val MAGMATIC_GENERATOR: RegistryObject<GeneratorBlock> = registerBlock("magmatic_generator") { GeneratorBlock { ModBlockEntityTypes.MAGMATIC_GENERATOR.get() } }
+	val ENDER_GENERATOR: RegistryObject<GeneratorBlock> = registerBlock("ender_generator") { GeneratorBlock { ModBlockEntityTypes.ENDER_GENERATOR.get() } }
+	val HEATED_REDSTONE_GENERATOR: RegistryObject<GeneratorBlock> = registerBlock("heated_redstone_generator") { GeneratorBlock { ModBlockEntityTypes.HEATED_REDSTONE_GENERATOR.get() } }
+	val CULINARY_GENERATOR: RegistryObject<GeneratorBlock> = registerBlock("culinary_generator") { GeneratorBlock { ModBlockEntityTypes.CULINARY_GENERATOR.get() } }
+	val EXPLOSIVE_GENERATOR: RegistryObject<GeneratorBlock> = registerBlock("explosive_generator") { GeneratorBlock { ModBlockEntityTypes.EXPLOSIVE_GENERATOR.get() } }
+	val PINK_GENERATOR: RegistryObject<GeneratorBlock> = registerBlock("pink_generator") { GeneratorBlock { ModBlockEntityTypes.PINK_GENERATOR.get() } }
+	val NETHER_STAR_GENERATOR: RegistryObject<GeneratorBlock> = registerBlock("nether_star_generator") { GeneratorBlock { ModBlockEntityTypes.NETHER_STAR_GENERATOR.get() } }
+	val DISENCHANTMENT_GENERATOR: RegistryObject<GeneratorBlock> = registerBlock("disenchantment_generator") { GeneratorBlock { ModBlockEntityTypes.DISENCHANTMENT_GENERATOR.get() } }
+	val FROSTY_GENERATOR: RegistryObject<GeneratorBlock> = registerBlock("frosty_generator") { GeneratorBlock { ModBlockEntityTypes.FROSTY_GENERATOR.get() } }
+	val HALITOSIS_GENERATOR: RegistryObject<GeneratorBlock> = registerBlock("halitosis_generator") { GeneratorBlock { ModBlockEntityTypes.HALITOSIS_GENERATOR.get() } }
+	val SLIMY_GENERATOR: RegistryObject<GeneratorBlock> = registerBlock("slimy_generator") { GeneratorBlock { ModBlockEntityTypes.SLIMY_GENERATOR.get() } }
+	val DEATH_GENERATOR: RegistryObject<GeneratorBlock> = registerBlock("death_generator") { GeneratorBlock { ModBlockEntityTypes.DEATH_GENERATOR.get() } }
+
 	// Metal and decorative blocks
 
 	val MACHINE_BLOCK = registerCopied("machine_block", { Blocks.STONE })

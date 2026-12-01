@@ -1,0 +1,9 @@
+{
+  "type": "excessive_utilities:single_item_fuel",
+  "generator_type": "pink",
+  "ingredient": {
+    "tag": "forge:dyes/pink"
+  },
+  "fe_per_tick": 40,
+  "duration": 10
+}

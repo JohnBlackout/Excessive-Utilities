@@ -16,11 +16,12 @@ abstract class ExcessiveUtilitiesScreen<M : AbstractContainerMenu>(
 ) : BaseScreen<M>(menu, playerInventory, title) {
 
 	// The 1.21 offsets position the sprite labels, which sit over the panel border. Plain text uses the
-	// vanilla positions from BaseScreen (title at 8,6; inventory at 8, imageHeight - 94) instead.
+	// vanilla positions from BaseScreen (title at 8,6; inventory at 8, imageHeight - 94), with the inventory
+	// label raised 3px because these textures end the top panel higher than vanilla ones.
 	override val titleLabelOffsetX: Int = 0
 	override val titleLabelOffsetY: Int = 0
 
-	override val inventoryLabelOffsetY: Int = 0
+	override val inventoryLabelOffsetY: Int = -3
 	override val inventoryLabelOffsetX: Int = 0
 
 	companion object {

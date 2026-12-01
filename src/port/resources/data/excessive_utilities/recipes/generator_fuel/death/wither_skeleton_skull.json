@@ -1,0 +1,9 @@
+{
+  "type": "excessive_utilities:single_item_fuel",
+  "generator_type": "death",
+  "ingredient": {
+    "item": "minecraft:wither_skeleton_skull"
+  },
+  "fe_per_tick": 150,
+  "duration": 400
+}

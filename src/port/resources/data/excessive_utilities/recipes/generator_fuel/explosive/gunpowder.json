@@ -1,0 +1,9 @@
+{
+  "type": "excessive_utilities:single_item_fuel",
+  "generator_type": "explosive",
+  "ingredient": {
+    "tag": "forge:gunpowder"
+  },
+  "fe_per_tick": 160,
+  "duration": 400
+}

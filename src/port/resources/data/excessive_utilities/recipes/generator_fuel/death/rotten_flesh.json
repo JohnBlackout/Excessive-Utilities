@@ -1,0 +1,9 @@
+{
+  "type": "excessive_utilities:single_item_fuel",
+  "generator_type": "death",
+  "ingredient": {
+    "item": "minecraft:rotten_flesh"
+  },
+  "fe_per_tick": 20,
+  "duration": 400
+}

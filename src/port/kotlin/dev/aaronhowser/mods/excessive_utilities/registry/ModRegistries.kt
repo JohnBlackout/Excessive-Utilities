@@ -13,7 +13,9 @@ object ModRegistries {
 			ModMenuTypes.MENU_TYPE_REGISTRY,
 			ModCreativeModeTabs.TABS_REGISTRY,
 			ModLootModifiers.LOOT_MODIFIER_REGISTRY,
-			ModRecipeSerializers.SERIALIZER_REGISTRY
+			ModRecipeSerializers.SERIALIZER_REGISTRY,
+			ModRecipeTypes.RECIPE_TYPE_REGISTRY,
+			ModMobEffects.EFFECT_REGISTRY
 		)
 
 		for (registry in registries) {

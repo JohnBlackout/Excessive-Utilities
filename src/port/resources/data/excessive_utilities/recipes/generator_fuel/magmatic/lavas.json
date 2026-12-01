@@ -1,0 +1,9 @@
+{
+  "type": "excessive_utilities:magmatic_fuel",
+  "ingredient": {
+    "amount": 1,
+    "tag": "minecraft:lava"
+  },
+  "fe_per_tick": 100,
+  "duration": 1
+}

@@ -1,0 +1,9 @@
+{
+  "type": "excessive_utilities:single_item_fuel",
+  "generator_type": "explosive",
+  "ingredient": {
+    "item": "minecraft:tnt_minecart"
+  },
+  "fe_per_tick": 200,
+  "duration": 3200
+}

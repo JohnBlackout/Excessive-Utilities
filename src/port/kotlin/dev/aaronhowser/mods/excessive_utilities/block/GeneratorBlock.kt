@@ -25,7 +25,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.level.block.state.properties.BooleanProperty
 import net.minecraft.world.level.block.state.properties.DirectionProperty
 import net.minecraft.world.phys.BlockHitResult
+import net.minecraft.server.level.ServerPlayer
 import net.minecraftforge.fluids.FluidUtil
+import net.minecraftforge.network.NetworkHooks
 
 class GeneratorBlock(
 	val beTypeGetter: () -> BlockEntityType<out GeneratorBlockEntity>
@@ -87,7 +89,8 @@ class GeneratorBlock(
 
 		val blockEntity = level.getBlockEntity(pos)
 		if (blockEntity is MenuProvider) {
-			if (!level.isClientSide) player.openMenu(blockEntity)
+			// The position is sent so that the fluid generator screens can read the tank of the block entity.
+			if (player is ServerPlayer) NetworkHooks.openScreen(player, blockEntity, pos)
 			return InteractionResult.sidedSuccess(level.isClientSide)
 		}
 

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "sss",
+    "sSs",
+    "RMR"
+  ],
+  "key": {
+    "M": {
+      "item": "excessive_utilities:furnace_generator"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    },
+    "S": {
+      "item": "minecraft:slime_block"
+    },
+    "s": {
+      "tag": "forge:slimeballs"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:slimy_generator"
+  }
+}

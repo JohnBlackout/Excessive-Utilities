@@ -1,0 +1,9 @@
+{
+  "type": "excessive_utilities:single_item_fuel",
+  "generator_type": "frosty",
+  "ingredient": {
+    "item": "minecraft:packed_ice"
+  },
+  "fe_per_tick": 40,
+  "duration": 360
+}

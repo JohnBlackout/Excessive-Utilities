@@ -1,0 +1,47 @@
+{
+  "type": "excessive_utilities:single_item_fuel",
+  "generator_type": "pink",
+  "ingredient": [
+    {
+      "item": "minecraft:pink_wool"
+    },
+    {
+      "item": "minecraft:pink_carpet"
+    },
+    {
+      "item": "minecraft:pink_bed"
+    },
+    {
+      "item": "minecraft:pink_banner"
+    },
+    {
+      "item": "minecraft:pink_stained_glass"
+    },
+    {
+      "item": "minecraft:pink_stained_glass_pane"
+    },
+    {
+      "item": "minecraft:pink_terracotta"
+    },
+    {
+      "item": "minecraft:pink_glazed_terracotta"
+    },
+    {
+      "item": "minecraft:pink_concrete"
+    },
+    {
+      "item": "minecraft:pink_concrete_powder"
+    },
+    {
+      "item": "minecraft:pink_candle"
+    },
+    {
+      "item": "minecraft:pink_shulker_box"
+    },
+    {
+      "item": "minecraft:pink_dye"
+    }
+  ],
+  "fe_per_tick": 40,
+  "duration": 10
+}

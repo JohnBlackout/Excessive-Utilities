@@ -31,6 +31,7 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities
 import net.minecraftforge.common.util.LazyOptional
 import net.minecraftforge.energy.EnergyStorage
 import net.minecraftforge.energy.IEnergyStorage
+import net.minecraftforge.fluids.capability.IFluidHandler
 import net.minecraftforge.items.IItemHandlerModifiable
 
 abstract class GeneratorBlockEntity(
@@ -64,13 +65,18 @@ abstract class GeneratorBlockEntity(
 	override fun getContainers(): List<Container> = listOfNotNull(container)
 	open fun getItemHandler(direction: Direction?): IItemHandlerModifiable? = container.itemHandler
 
+	/** Generators with a tank override this; the others expose no fluid capability. */
+	open fun getFluidHandler(direction: Direction?): IFluidHandler? = null
+
 	private val energyLazy: LazyOptional<IEnergyStorage> = LazyOptional.of { getEnergyCapability(null) }
 	private val itemLazy: LazyOptional<IItemHandlerModifiable> = LazyOptional.of { getItemHandler(null)!! }
+	private val fluidLazy: LazyOptional<IFluidHandler> = LazyOptional.of { getFluidHandler(null)!! }
 
 	override fun <T> getCapability(cap: Capability<T>, side: Direction?): LazyOptional<T> {
 		if (!isRemoved) {
 			if (cap == ForgeCapabilities.ENERGY) return energyLazy.cast()
 			if (cap == ForgeCapabilities.ITEM_HANDLER && getItemHandler(side) != null) return itemLazy.cast()
+			if (cap == ForgeCapabilities.FLUID_HANDLER && getFluidHandler(side) != null) return fluidLazy.cast()
 		}
 		return super.getCapability(cap, side)
 	}
@@ -79,6 +85,7 @@ abstract class GeneratorBlockEntity(
 		super.invalidateCaps()
 		energyLazy.invalidate()
 		itemLazy.invalidate()
+		fluidLazy.invalidate()
 	}
 
 	open fun clearContent() {

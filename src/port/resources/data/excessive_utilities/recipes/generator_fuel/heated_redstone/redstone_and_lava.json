@@ -1,0 +1,13 @@
+{
+  "type": "excessive_utilities:item_and_fluid_fuel",
+  "generator_type": "heated_redstone",
+  "item_ingredient": {
+    "tag": "forge:dusts/redstone"
+  },
+  "fluid_ingredient": {
+    "amount": 250,
+    "tag": "minecraft:lava"
+  },
+  "fe_per_tick": 3200,
+  "duration": 125
+}

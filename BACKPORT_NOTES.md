@@ -156,3 +156,20 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
     `ExcessiveUtilitiesScreen` (plain text labels instead of TexturedLabel), `EnergyBar` uses plain `blit` of `textures/gui/sprites/energy.png`.
   * Registries: `ModBlockEntityTypes`, `ModMenuTypes` (+ screens on FMLClientSetupEvent), `ModItemTags.SPEED_UPGRADES`.
   * Deferred: Rainbow Generator network hook, Heating Coil special case (needs mixin).
+- Stage 2.0 fixes: explicit types on the generator registrations (Kotlin could not infer the circular
+  ModBlocks <-> ModBlockEntityTypes references); GUI labels at vanilla positions (inventory label 3px higher);
+  Speed Upgrade textures widened by one middle column so they are centred.
+- Stage 2.1: the other fuel generators.
+  * Culinary, Disenchantment (single item); Ender, Explosive, Pink, Frosty, Halitosis, Nether Star, Death (data-driven single item);
+    Magmatic (fluid only); Slimy, Heated Redstone (item + fluid).
+  * Fuel recipes: `recipe/machine/generator_fuel/*` with JSON serializers (fromJson/fromNetwork/toNetwork) and `ModRecipeTypes`.
+    `SizedFluidIngredient` is a small stand-in (`{"tag"|"fluid", "amount"}`). `tools/gen_port_recipes.py` converts the fuel JSONs
+    (c:lava -> minecraft:lava, c:milk -> forge:milk, c:dyed/pink -> list of vanilla pink items, c:foods/cooked_meat -> cooked meats).
+  * Fluid generators: `FluidTank` exposed via `getFluidHandler` in `GeneratorBlockEntity`; synced with the block update packet;
+    menus are `IForgeMenuType` reading the block position; `GeneratorBlock` opens menus with `NetworkHooks.openScreen(player, be, pos)`.
+  * Culinary: 1.20.1 food stores a saturation modifier; saturation = nutrition * modifier * 2 (what 1.21 stores).
+  * Disenchantment: `EnchantmentHelper.getEnchantments`, weight from `Enchantment.rarity.weight`.
+  * Doom effect + `damage_type/doom.json` + vanilla damage type tags; `ModDamageTypes.source` builds the DamageSource from the registry.
+  * Nether Star / Death particles: 1.20.1 ENTITY_EFFECT takes the colour in the speed arguments.
+  * Deferred: Potion Generator (1.20.1 keeps the brewing mixes in a private field of PotionBrewing; needs an access transformer),
+    Rainbow Generator (needs Potion and its network handler).

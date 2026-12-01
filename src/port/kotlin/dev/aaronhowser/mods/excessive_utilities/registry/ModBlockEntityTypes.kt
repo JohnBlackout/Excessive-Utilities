@@ -1,7 +1,14 @@
 package dev.aaronhowser.mods.excessive_utilities.registry
 
 import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
+import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.CulinaryGeneratorBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.DeathGeneratorBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.DisenchantmentGeneratorBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.FurnaceFuelGeneratorBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.ItemAndFluidInputDataDrivenGeneratorBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.MagmaticGeneratorBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.NetherStarGeneratorBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.SingleInputDataDrivenGeneratorBlockEntity
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityType
@@ -38,6 +45,69 @@ object ModBlockEntityTypes {
 		"overclocked_generator",
 		BlockEntityType.BlockEntitySupplier { pos, state -> FurnaceFuelGeneratorBlockEntity.overclocked(pos, state) },
 		ModBlocks.OVERCLOCKED_GENERATOR
+	)
+
+	// Stage 2.1
+
+	val MAGMATIC_GENERATOR: RegistryObject<BlockEntityType<MagmaticGeneratorBlockEntity>> = register<MagmaticGeneratorBlockEntity>(
+		"magmatic_generator",
+		BlockEntityType.BlockEntitySupplier { pos, state -> MagmaticGeneratorBlockEntity(pos, state) },
+		ModBlocks.MAGMATIC_GENERATOR
+	)
+	val CULINARY_GENERATOR: RegistryObject<BlockEntityType<CulinaryGeneratorBlockEntity>> = register<CulinaryGeneratorBlockEntity>(
+		"culinary_generator",
+		BlockEntityType.BlockEntitySupplier { pos, state -> CulinaryGeneratorBlockEntity(pos, state) },
+		ModBlocks.CULINARY_GENERATOR
+	)
+	val DISENCHANTMENT_GENERATOR: RegistryObject<BlockEntityType<DisenchantmentGeneratorBlockEntity>> = register<DisenchantmentGeneratorBlockEntity>(
+		"disenchantment_generator",
+		BlockEntityType.BlockEntitySupplier { pos, state -> DisenchantmentGeneratorBlockEntity(pos, state) },
+		ModBlocks.DISENCHANTMENT_GENERATOR
+	)
+	val ENDER_GENERATOR: RegistryObject<BlockEntityType<SingleInputDataDrivenGeneratorBlockEntity>> = register<SingleInputDataDrivenGeneratorBlockEntity>(
+		"ender_generator",
+		BlockEntityType.BlockEntitySupplier { pos, state -> SingleInputDataDrivenGeneratorBlockEntity.ender(pos, state) },
+		ModBlocks.ENDER_GENERATOR
+	)
+	val EXPLOSIVE_GENERATOR: RegistryObject<BlockEntityType<SingleInputDataDrivenGeneratorBlockEntity>> = register<SingleInputDataDrivenGeneratorBlockEntity>(
+		"explosive_generator",
+		BlockEntityType.BlockEntitySupplier { pos, state -> SingleInputDataDrivenGeneratorBlockEntity.explosive(pos, state) },
+		ModBlocks.EXPLOSIVE_GENERATOR
+	)
+	val PINK_GENERATOR: RegistryObject<BlockEntityType<SingleInputDataDrivenGeneratorBlockEntity>> = register<SingleInputDataDrivenGeneratorBlockEntity>(
+		"pink_generator",
+		BlockEntityType.BlockEntitySupplier { pos, state -> SingleInputDataDrivenGeneratorBlockEntity.pink(pos, state) },
+		ModBlocks.PINK_GENERATOR
+	)
+	val FROSTY_GENERATOR: RegistryObject<BlockEntityType<SingleInputDataDrivenGeneratorBlockEntity>> = register<SingleInputDataDrivenGeneratorBlockEntity>(
+		"frosty_generator",
+		BlockEntityType.BlockEntitySupplier { pos, state -> SingleInputDataDrivenGeneratorBlockEntity.frosty(pos, state) },
+		ModBlocks.FROSTY_GENERATOR
+	)
+	val HALITOSIS_GENERATOR: RegistryObject<BlockEntityType<SingleInputDataDrivenGeneratorBlockEntity>> = register<SingleInputDataDrivenGeneratorBlockEntity>(
+		"halitosis_generator",
+		BlockEntityType.BlockEntitySupplier { pos, state -> SingleInputDataDrivenGeneratorBlockEntity.halitosis(pos, state) },
+		ModBlocks.HALITOSIS_GENERATOR
+	)
+	val NETHER_STAR_GENERATOR: RegistryObject<BlockEntityType<NetherStarGeneratorBlockEntity>> = register<NetherStarGeneratorBlockEntity>(
+		"nether_star_generator",
+		BlockEntityType.BlockEntitySupplier { pos, state -> NetherStarGeneratorBlockEntity(pos, state) },
+		ModBlocks.NETHER_STAR_GENERATOR
+	)
+	val DEATH_GENERATOR: RegistryObject<BlockEntityType<DeathGeneratorBlockEntity>> = register<DeathGeneratorBlockEntity>(
+		"death_generator",
+		BlockEntityType.BlockEntitySupplier { pos, state -> DeathGeneratorBlockEntity(pos, state) },
+		ModBlocks.DEATH_GENERATOR
+	)
+	val SLIMY_GENERATOR: RegistryObject<BlockEntityType<ItemAndFluidInputDataDrivenGeneratorBlockEntity>> = register<ItemAndFluidInputDataDrivenGeneratorBlockEntity>(
+		"slimy_generator",
+		BlockEntityType.BlockEntitySupplier { pos, state -> ItemAndFluidInputDataDrivenGeneratorBlockEntity.slimy(pos, state) },
+		ModBlocks.SLIMY_GENERATOR
+	)
+	val HEATED_REDSTONE_GENERATOR: RegistryObject<BlockEntityType<ItemAndFluidInputDataDrivenGeneratorBlockEntity>> = register<ItemAndFluidInputDataDrivenGeneratorBlockEntity>(
+		"heated_redstone_generator",
+		BlockEntityType.BlockEntitySupplier { pos, state -> ItemAndFluidInputDataDrivenGeneratorBlockEntity.heatedRedstone(pos, state) },
+		ModBlocks.HEATED_REDSTONE_GENERATOR
 	)
 
 }
