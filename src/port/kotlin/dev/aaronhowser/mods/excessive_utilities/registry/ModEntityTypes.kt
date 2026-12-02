@@ -1,5 +1,6 @@
 package dev.aaronhowser.mods.excessive_utilities.registry
 
+import dev.aaronhowser.mods.excessive_utilities.entity.MagicalBoomerangEntity
 import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
 import dev.aaronhowser.mods.excessive_utilities.entity.FlatTransferNodeEntity
 import net.minecraft.world.entity.EntityType
@@ -20,6 +21,15 @@ object ModEntityTypes {
 				.clientTrackingRange(8)
 				.updateInterval(20)
 				.build("flat_transfer_node")
+		}
+
+	val MAGICAL_BOOMERANG: RegistryObject<EntityType<MagicalBoomerangEntity>> =
+		ENTITY_TYPE_REGISTRY.register("magical_boomerang") {
+			EntityType.Builder.of<MagicalBoomerangEntity>({ type, level -> MagicalBoomerangEntity(type, level) }, MobCategory.MISC)
+				.sized(0.5f, 0.5f)
+				.clientTrackingRange(8)
+				.updateInterval(2)
+				.build("magical_boomerang")
 		}
 
 }

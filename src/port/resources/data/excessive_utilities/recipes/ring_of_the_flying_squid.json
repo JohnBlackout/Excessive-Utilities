@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IDI",
+    "LCE",
+    "IDI"
+  ],
+  "key": {
+    "C": {
+      "item": "excessive_utilities:chicken_wing_ring"
+    },
+    "D": {
+      "tag": "forge:gems/diamond"
+    },
+    "E": {
+      "tag": "forge:ender_pearls"
+    },
+    "I": {
+      "item": "minecraft:ink_sac"
+    },
+    "L": {
+      "type": "forge:partial_nbt",
+      "item": "excessive_utilities:golden_lasso",
+      "nbt": "{EntityType:\"minecraft:squid\"}"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:ring_of_the_flying_squid"
+  }
+}

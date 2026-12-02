@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CR",
+    "C "
+  ],
+  "key": {
+    "C": {
+      "tag": "forge:feathers"
+    },
+    "R": {
+      "item": "excessive_utilities:angel_ring"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:angel_ring",
+    "nbt": "{RingType:\"feather\"}"
+  }
+}

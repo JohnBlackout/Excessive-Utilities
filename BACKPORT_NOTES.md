@@ -296,3 +296,16 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   wither skeletons, soul fragments, resonating crystals. The resonating crystal modifier now uses any_of for the two ores
   (the 1.21 data AND-ed them, so it never fired) and skips Silk Touch.
 - Loot converter: 1.21 enchantment tool predicates converted (Cursed Earth's silk touch drop).
+
+## Stage 2.9b — watering cans, lassos, boomerang, bag of holding, rings
+
+- Watering Can / Reinforced: NBT Water (mB) and Broken; durability bar shows the water.
+- Golden / Cursed Lasso: NBT Entity + EntityType (recipes for rings check EntityType). Bosses can't be caught
+  (Forge 1.20.1 has no capturing_not_supported tag).
+- Magical Boomerang: entity ported; the five enchantments are real Enchantment classes (1.21: data-driven). In this port
+  they can be got from an enchanting table (in 1.21 only via commands). Boomerang drags item and XP entities back.
+- Bag of Holding: vanilla 6-row chest menu over world-saved contents (NBT BagId); closes if the bag leaves the hand.
+- Rings (Curios ring slot; data/curios tags and slot files copied): Chicken Wing and Flying Squid work worn or carried
+  (NBT Charge), jump key synced to the server with a packet. Angel Ring gives creative flight (abilities.mayfly, only
+  removes flight it gave) while worn and the Grid Power holds; NBT RingType. The wing model drawn on the player is not
+  ported (only the item texture changes with the type).

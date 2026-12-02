@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FIF",
+    "ILI",
+    "RIR"
+  ],
+  "key": {
+    "F": {
+      "tag": "forge:feathers"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "L": {
+      "type": "forge:partial_nbt",
+      "item": "excessive_utilities:golden_lasso",
+      "nbt": "{EntityType:\"minecraft:chicken\"}"
+    },
+    "R": {
+      "item": "excessive_utilities:resonating_redstone_crystal"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:chicken_wing_ring"
+  }
+}

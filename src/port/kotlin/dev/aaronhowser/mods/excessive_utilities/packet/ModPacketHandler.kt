@@ -1,5 +1,6 @@
 package dev.aaronhowser.mods.excessive_utilities.packet
 
+import dev.aaronhowser.mods.excessive_utilities.packet.client_to_server.UpdateControlsPacket
 import dev.aaronhowser.mods.aaron.packet.AaronPacketRegistrar
 import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
 import dev.aaronhowser.mods.excessive_utilities.packet.server_to_client.UpdateGridPowerPacket
@@ -39,6 +40,14 @@ object ModPacketHandler : AaronPacketRegistrar() {
 			ConfigureEnderFrequencyPacket::class.java,
 			{ packet, buffer -> packet.encode(buffer) },
 			{ buffer -> ConfigureEnderFrequencyPacket.decode(buffer) },
+			{ packet, context -> packet.receiveOnServer(context) }
+		)
+
+		CHANNEL.registerMessage(
+			++i,
+			UpdateControlsPacket::class.java,
+			{ packet, buffer -> packet.encode(buffer) },
+			{ buffer -> UpdateControlsPacket.decode(buffer) },
 			{ packet, context -> packet.receiveOnServer(context) }
 		)
 	}

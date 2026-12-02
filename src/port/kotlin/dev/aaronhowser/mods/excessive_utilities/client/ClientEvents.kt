@@ -1,5 +1,12 @@
 package dev.aaronhowser.mods.excessive_utilities.client
 
+import dev.aaronhowser.mods.excessive_utilities.client.render.MagicalBoomerangRenderer
+import dev.aaronhowser.mods.excessive_utilities.handler.key_handler.ClientKeyHandler
+import dev.aaronhowser.mods.excessive_utilities.item.misc.AngelRingItem
+import dev.aaronhowser.mods.excessive_utilities.item.misc.EntityLassoItem
+import dev.aaronhowser.mods.excessive_utilities.item.misc.MagicalBoomerangItem
+import dev.aaronhowser.mods.excessive_utilities.item.misc.WateringCanItem
+import net.minecraftforge.event.TickEvent
 import dev.aaronhowser.mods.excessive_utilities.item.misc.HeatingCoilItem
 import dev.aaronhowser.mods.excessive_utilities.item.misc.UnstableIngotItem
 import net.minecraftforge.event.entity.player.ItemTooltipEvent
@@ -52,6 +59,7 @@ object ClientEvents {
 			event.registerBlockEntityRenderer(ModBlockEntityTypes.PLAYER_CHEST.get()) { context -> ChestLidRenderer(context) }
 			event.registerBlockEntityRenderer(ModBlockEntityTypes.CREATIVE_HARVEST.get()) { context -> CreativeHarvestRenderer(context) }
 			event.registerBlockEntityRenderer(ModBlockEntityTypes.RESTURBED_MOB_SPAWNER.get()) { context -> ResturbedMobSpawnerRenderer(context) }
+			event.registerEntityRenderer(ModEntityTypes.MAGICAL_BOOMERANG.get()) { context -> MagicalBoomerangRenderer(context) }
 			event.registerEntityRenderer(ModEntityTypes.FLAT_TRANSFER_NODE.get()) { context -> FlatTransferNodeRenderer(context) }
 		}
 		modBus.addListener { event: ModelEvent.RegisterAdditional ->
@@ -65,6 +73,7 @@ object ClientEvents {
 	fun registerForgeBus(forgeBus: IEventBus) {
 		forgeBus.addListener { event: RenderBlockScreenEffectEvent -> onBlockScreenEffect(event) }
 		forgeBus.addListener { event: ItemTooltipEvent -> UnstableIngotItem.handleTooltip(event) }
+		forgeBus.addListener { event: TickEvent.ClientTickEvent -> if (event.phase == TickEvent.Phase.END) ClientKeyHandler.updateControls() }
 	}
 
 	// Inside Dark Ineffable Glass vanilla would paint the block texture opaque (a black screen).
@@ -118,6 +127,21 @@ object ClientEvents {
 		}
 		ItemProperties.register(bow, ResourceLocation("pulling")) { stack, _, entity, _ ->
 			if (entity != null && entity.isUsingItem && entity.useItem == stack) 1f else 0f
+		}
+
+		for (lasso in listOf(ModItems.GOLDEN_LASSO.get(), ModItems.CURSED_LASSO.get())) {
+			ItemProperties.register(lasso, EntityLassoItem.HAS_ENTITY) { stack, _, _, _ ->
+				if (stack.tag?.contains(EntityLassoItem.TYPE_NBT) == true) 1f else 0f
+			}
+		}
+		ItemProperties.register(ModItems.ANGEL_RING.get(), AngelRingItem.RING_TYPE) { stack, level, entity, seed ->
+			AngelRingItem.typePredicate(stack, level, entity, seed)
+		}
+		for (can in listOf(ModItems.WATERING_CAN.get(), ModItems.REINFORCED_WATERING_CAN.get())) {
+			ItemProperties.register(can, WateringCanItem.IS_BROKEN_PREDICATE) { stack, _, _, _ -> if (WateringCanItem.isBroken(stack)) 1f else 0f }
+		}
+		ItemProperties.register(ModItems.MAGICAL_BOOMERANG.get(), MagicalBoomerangItem.THROWN_PREDICATE) { stack, _, _, _ ->
+			if (MagicalBoomerangItem.isThrown(stack)) 1f else 0f
 		}
 	}
 

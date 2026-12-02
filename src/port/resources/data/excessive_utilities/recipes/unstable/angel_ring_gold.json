@@ -1,0 +1,36 @@
+{
+  "type": "excessive_utilities:shaped_unstable",
+  "pattern": [
+    "GIG",
+    "ISI",
+    "BUH"
+  ],
+  "key": {
+    "B": {
+      "type": "forge:partial_nbt",
+      "item": "excessive_utilities:golden_lasso",
+      "nbt": "{EntityType:\"minecraft:bat\"}"
+    },
+    "G": {
+      "tag": "forge:nuggets/gold"
+    },
+    "H": {
+      "type": "forge:partial_nbt",
+      "item": "excessive_utilities:cursed_lasso",
+      "nbt": "{EntityType:\"minecraft:ghast\"}"
+    },
+    "I": {
+      "tag": "forge:ingots/gold"
+    },
+    "S": {
+      "item": "excessive_utilities:ring_of_the_flying_squid"
+    },
+    "U": {
+      "item": "excessive_utilities:unstable_ingot"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:angel_ring",
+    "nbt": "{RingType:\"gold\"}"
+  }
+}

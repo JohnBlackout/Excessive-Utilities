@@ -1,5 +1,12 @@
 package dev.aaronhowser.mods.excessive_utilities.registry
 
+import dev.aaronhowser.mods.excessive_utilities.item.misc.WateringCanItem
+import dev.aaronhowser.mods.excessive_utilities.item.misc.EntityLassoItem
+import dev.aaronhowser.mods.excessive_utilities.item.misc.MagicalBoomerangItem
+import dev.aaronhowser.mods.excessive_utilities.item.misc.BagOfHoldingItem
+import dev.aaronhowser.mods.excessive_utilities.item.misc.ChickenWingRingItem
+import dev.aaronhowser.mods.excessive_utilities.item.misc.FlyingSquidRingItem
+import dev.aaronhowser.mods.excessive_utilities.item.misc.AngelRingItem
 import dev.aaronhowser.mods.excessive_utilities.item.misc.RedCoalItem
 import dev.aaronhowser.mods.excessive_utilities.item.misc.WardensWakeItem
 import dev.aaronhowser.mods.excessive_utilities.item.misc.SoulFragmentItem
@@ -159,6 +166,15 @@ object ModItems {
 	val ETHERIC_SWORD: RegistryObject<Item> = ITEM_REGISTRY.register("etheric_sword") { EthericSwordItem() }
 	val KIKOKU: RegistryObject<Item> = ITEM_REGISTRY.register("kikoku") { KikokuItem() }
 	val HEATING_COIL: RegistryObject<Item> = ITEM_REGISTRY.register("heating_coil") { HeatingCoilItem() }
+	val WATERING_CAN: RegistryObject<Item> = ITEM_REGISTRY.register("watering_can") { WateringCanItem(isReinforced = false) }
+	val REINFORCED_WATERING_CAN: RegistryObject<Item> = ITEM_REGISTRY.register("reinforced_watering_can") { WateringCanItem(isReinforced = true) }
+	val GOLDEN_LASSO: RegistryObject<Item> = ITEM_REGISTRY.register("golden_lasso") { EntityLassoItem(canHoldHostileMobs = false) }
+	val CURSED_LASSO: RegistryObject<Item> = ITEM_REGISTRY.register("cursed_lasso") { EntityLassoItem(canHoldHostileMobs = true) }
+	val MAGICAL_BOOMERANG: RegistryObject<Item> = ITEM_REGISTRY.register("magical_boomerang") { MagicalBoomerangItem() }
+	val BAG_OF_HOLDING: RegistryObject<Item> = ITEM_REGISTRY.register("bag_of_holding") { BagOfHoldingItem() }
+	val CHICKEN_WING_RING: RegistryObject<Item> = ITEM_REGISTRY.register("chicken_wing_ring") { ChickenWingRingItem() }
+	val RING_OF_THE_FLYING_SQUID: RegistryObject<Item> = ITEM_REGISTRY.register("ring_of_the_flying_squid") { FlyingSquidRingItem() }
+	val ANGEL_RING: RegistryObject<Item> = ITEM_REGISTRY.register("angel_ring") { AngelRingItem() }
 	val BLOCK_OF_DEMON_METAL: RegistryObject<Item> =
 		ITEM_REGISTRY.register("block_of_demon_metal") { BlockItem(ModBlocks.BLOCK_OF_DEMON_METAL.get(), Item.Properties().fireResistant()) }
 

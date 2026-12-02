@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "type": "forge:partial_nbt",
+      "item": "excessive_utilities:watering_can",
+      "nbt": "{Broken:1b}"
+    }
+  ],
+  "result": {
+    "item": "excessive_utilities:watering_can"
+  }
+}

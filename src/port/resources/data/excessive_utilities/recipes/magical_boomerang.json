@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "M M"
+  ],
+  "key": {
+    "M": {
+      "item": "excessive_utilities:magical_wood"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:magical_boomerang"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IS ",
+    "IBI",
+    " I "
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bowl"
+    },
+    "I": {
+      "item": "excessive_utilities:bedrockium_ingot"
+    },
+    "S": {
+      "item": "excessive_utilities:soul_fragment"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:reinforced_watering_can"
+  }
+}
