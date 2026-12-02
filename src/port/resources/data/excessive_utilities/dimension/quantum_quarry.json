@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:overworld",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "excessive_utilities:quantum_quarry",
+      "biomes": "#minecraft:is_overworld",
+      "dimension": "overworld",
+      "fallback_biome": "minecraft:plains"
+    },
+    "settings": "minecraft:overworld"
+  }
+}

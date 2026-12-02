@@ -1,0 +1,20 @@
+{
+  "type": "excessive_utilities:qed",
+  "pattern": [
+    " O ",
+    "OQO",
+    " O "
+  ],
+  "key": {
+    "O": {
+      "item": "excessive_utilities:ender_infused_obsidian"
+    },
+    "Q": {
+      "item": "excessive_utilities:quartzburnt"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:ender_quarry_upgrade_base"
+  },
+  "crystal_ticks": 300
+}

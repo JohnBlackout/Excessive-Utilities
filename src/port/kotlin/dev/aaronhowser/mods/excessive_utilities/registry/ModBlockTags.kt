@@ -18,6 +18,10 @@ object ModBlockTags {
 	val RENDER_GP_WHILE_LOOKING_AT: TagKey<Block> = create("render_gp_while_looking_at")
 	val MECHANICAL_MINER_BLACKLIST: TagKey<Block> = create("mechanical_miner_blacklist")
 	val FE_TRANSMITTER_BLACKLIST: TagKey<Block> = create("fe_transmitter_blacklist")
+	val ENDER_QUARRY_PART: TagKey<Block> = create("ender_quarry_part")
+	val ENDER_QUARRY_BLACKLIST: TagKey<Block> = create("ender_quarry_blacklist")
+	val ENDER_QUARRY_WORLD_HOLE_BLACKLIST: TagKey<Block> = create("ender_quarry_world_hole_blacklist")
+	val ENDER_PORCUPINE_BLACKLIST: TagKey<Block> = create("ender_porcupine_blacklist")
 
 	private fun create(path: String): TagKey<Block> =
 		TagKey.create(Registries.BLOCK, ExcessiveUtilities.modResource(path))

@@ -1,0 +1,20 @@
+{
+  "type": "excessive_utilities:qed",
+  "pattern": [
+    "E",
+    "O",
+    "O"
+  ],
+  "key": {
+    "E": {
+      "tag": "forge:ender_pearls"
+    },
+    "O": {
+      "item": "excessive_utilities:ender_infused_obsidian"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:ender_marker"
+  },
+  "crystal_ticks": 300
+}

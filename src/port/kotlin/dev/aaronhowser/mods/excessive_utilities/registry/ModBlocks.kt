@@ -37,6 +37,14 @@ import dev.aaronhowser.mods.excessive_utilities.block.RedstoneLanternBlock
 import dev.aaronhowser.mods.excessive_utilities.block.FilingCabinetBlock
 import dev.aaronhowser.mods.excessive_utilities.block.PeacefulTableBlock
 import dev.aaronhowser.mods.excessive_utilities.block.transfer.TransferNodeBlock
+import dev.aaronhowser.mods.excessive_utilities.block.quarry.EnderMarkerBlock
+import dev.aaronhowser.mods.excessive_utilities.block.quarry.EnderQuarryBlock
+import dev.aaronhowser.mods.excessive_utilities.block.quarry.EnderQuarryUpgradeBlock
+import dev.aaronhowser.mods.excessive_utilities.block.quarry.QuantumQuarryActuatorBlock
+import dev.aaronhowser.mods.excessive_utilities.block.quarry.QuantumQuarryBlock
+import dev.aaronhowser.mods.excessive_utilities.block.ender.EnderCollectorBlock
+import dev.aaronhowser.mods.excessive_utilities.block.ender.EnderPorcupineBlock
+import dev.aaronhowser.mods.excessive_utilities.block_entity.quarry.EnderQuarryUpgradeType
 import dev.aaronhowser.mods.excessive_utilities.block.transfer.TransferPipeBlock
 import dev.aaronhowser.mods.excessive_utilities.block.wireless.WirelessFeBatteryBlock
 import dev.aaronhowser.mods.excessive_utilities.block.wireless.WirelessFeTransmitterBlock
@@ -216,6 +224,33 @@ object ModBlocks {
 
 	val WIRELESS_FE_BATTERY: RegistryObject<WirelessFeBatteryBlock> = registerBlock("wireless_fe_battery") { WirelessFeBatteryBlock() }
 	val WIRELESS_FE_TRANSMITTER: RegistryObject<WirelessFeTransmitterBlock> = registerBlock("wireless_fe_transmitter") { WirelessFeTransmitterBlock() }
+
+	// Quarries, Ender Collector, Ender Porcupine (stage 2.7)
+
+	val ENDER_QUARRY: RegistryObject<EnderQuarryBlock> = registerBlock("ender_quarry") { EnderQuarryBlock() }
+	val ENDER_MARKER: RegistryObject<EnderMarkerBlock> = registerBlock("ender_marker") { EnderMarkerBlock() }
+	val ENDER_QUARRY_UPGRADE_BASE: RegistryObject<EnderQuarryUpgradeBlock> =
+		registerBlock("ender_quarry_upgrade_base") { EnderQuarryUpgradeBlock(EnderQuarryUpgradeType.NONE) }
+	val ENDER_QUARRY_FORTUNE_UPGRADE: RegistryObject<EnderQuarryUpgradeBlock> =
+		registerBlock("ender_quarry_fortune_upgrade") { EnderQuarryUpgradeBlock(EnderQuarryUpgradeType.FORTUNE_ONE) }
+	val ENDER_QUARRY_FORTUNE_TWO_UPGRADE: RegistryObject<EnderQuarryUpgradeBlock> =
+		registerBlock("ender_quarry_fortune_two_upgrade") { EnderQuarryUpgradeBlock(EnderQuarryUpgradeType.FORTUNE_TWO) }
+	val ENDER_QUARRY_FORTUNE_THREE_UPGRADE: RegistryObject<EnderQuarryUpgradeBlock> =
+		registerBlock("ender_quarry_fortune_three_upgrade") { EnderQuarryUpgradeBlock(EnderQuarryUpgradeType.FORTUNE_THREE) }
+	val ENDER_QUARRY_SILK_TOUCH_UPGRADE: RegistryObject<EnderQuarryUpgradeBlock> =
+		registerBlock("ender_quarry_silk_touch_upgrade") { EnderQuarryUpgradeBlock(EnderQuarryUpgradeType.SILK_TOUCH) }
+	val ENDER_QUARRY_SPEED_UPGRADE: RegistryObject<EnderQuarryUpgradeBlock> =
+		registerBlock("ender_quarry_speed_upgrade") { EnderQuarryUpgradeBlock(EnderQuarryUpgradeType.SPEED_ONE) }
+	val ENDER_QUARRY_SPEED_TWO_UPGRADE: RegistryObject<EnderQuarryUpgradeBlock> =
+		registerBlock("ender_quarry_speed_two_upgrade") { EnderQuarryUpgradeBlock(EnderQuarryUpgradeType.SPEED_TWO) }
+	val ENDER_QUARRY_SPEED_THREE_UPGRADE: RegistryObject<EnderQuarryUpgradeBlock> =
+		registerBlock("ender_quarry_speed_three_upgrade") { EnderQuarryUpgradeBlock(EnderQuarryUpgradeType.SPEED_THREE) }
+	val ENDER_QUARRY_WORLD_HOLE_UPGRADE: RegistryObject<EnderQuarryUpgradeBlock> =
+		registerBlock("ender_quarry_world_hole_upgrade") { EnderQuarryUpgradeBlock(EnderQuarryUpgradeType.WORLD_HOLE) }
+	val QUANTUM_QUARRY: RegistryObject<QuantumQuarryBlock> = registerBlock("quantum_quarry") { QuantumQuarryBlock() }
+	val QUANTUM_QUARRY_ACTUATOR: RegistryObject<QuantumQuarryActuatorBlock> = registerBlock("quantum_quarry_actuator") { QuantumQuarryActuatorBlock() }
+	val ENDER_COLLECTOR: RegistryObject<EnderCollectorBlock> = registerBlock("ender_collector") { EnderCollectorBlock() }
+	val ENDER_PORCUPINE: RegistryObject<EnderPorcupineBlock> = registerBlock("ender_porcupine") { EnderPorcupineBlock() }
 
 	// Metal and decorative blocks
 

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "RUR"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:partial_nbt",
+      "item": "minecraft:golden_pickaxe",
+      "nbt": "{Enchantments:[{id:\"minecraft:fortune\",lvl:1s}]}"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    },
+    "U": {
+      "item": "excessive_utilities:ender_quarry_fortune_upgrade"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:ender_quarry_fortune_two_upgrade"
+  }
+}

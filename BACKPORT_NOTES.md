@@ -250,3 +250,13 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   * Flat Transfer Nodes: `FlatTransferNodeEntity` (+ renderer, menu); right-click with a wrench/flat node opens the filter,
     left-click removes it. Unlike the original, the filter in its slot is applied.
   * Transfer Filter, Transfer Pipe Filter and Indexer are unfinished in the original: plain blocks, hidden.
+- Stage 2.7: quarries, Ender Collector, Ender Porcupine.
+  * Ender Quarry (`block_entity/quarry`): fence loop or Ender Markers; upgrades chained through Upgrade Bases (several bases
+    allowed); the type comes from the block, not NBT. Scans at most 4096 positions per advance (the original could scan a
+    whole empty area in one tick) and does not spend FE on skipped positions. Tag fix: `short_grass` -> `grass` (1.20.1 id).
+  * Quantum Quarry + Actuators: three hidden dimensions (`data/excessive_utilities/dimension/quantum_quarry*.json`) with
+    `QuantumQuarryBiomeSource` (registered in `ModWorldgen`, 1.20.1 Codec instead of MapCodec). Chunks are claimed in memory
+    and reclaimed after a restart; region tickets keep the target loaded. Biome Marker = biome filter; Item Filter; enchanted
+    book (Efficiency speeds it up).
+  * Ender Collector; Ender Porcupine (proxy capabilities per side, offsets clamped to +-64, linked block never itself).
+    The porcupine now uses `GpDrainBlock` so its GP cost applies.

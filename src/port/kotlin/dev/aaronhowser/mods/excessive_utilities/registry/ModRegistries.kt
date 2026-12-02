@@ -16,7 +16,8 @@ object ModRegistries {
 			ModRecipeSerializers.SERIALIZER_REGISTRY,
 			ModRecipeTypes.RECIPE_TYPE_REGISTRY,
 			ModMobEffects.EFFECT_REGISTRY,
-			ModEntityTypes.ENTITY_TYPE_REGISTRY
+			ModEntityTypes.ENTITY_TYPE_REGISTRY,
+			ModWorldgen.BIOME_SOURCE_REGISTRY
 		)
 
 		for (registry in registries) {

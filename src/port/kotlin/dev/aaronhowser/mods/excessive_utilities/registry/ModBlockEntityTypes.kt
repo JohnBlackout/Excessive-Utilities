@@ -3,6 +3,12 @@ package dev.aaronhowser.mods.excessive_utilities.registry
 import dev.aaronhowser.mods.excessive_utilities.block_entity.FilingCabinetBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.PeacefulTableBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.QedBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.quarry.EnderQuarryBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.quarry.EnderQuarryUpgradeBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.quarry.QuantumQuarryBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block.quarry.QuantumQuarryActuatorBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block.ender.EnderCollectorBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.ender.EnderPorcupineBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.transfer_node.EnergyTransferNodeBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.transfer_node.FluidTransferNodeBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.transfer_node.ItemTransferNodeBlockEntity
@@ -313,6 +319,30 @@ object ModBlockEntityTypes {
 		"wireless_fe_transmitter",
 		BlockEntityType.BlockEntitySupplier { pos, state -> WirelessFeTransmitterBlockEntity(pos, state) },
 		ModBlocks.WIRELESS_FE_TRANSMITTER
+	)
+
+	// Quarries, Ender Collector, Ender Porcupine (stage 2.7)
+	val ENDER_QUARRY: RegistryObject<BlockEntityType<EnderQuarryBlockEntity>> = register<EnderQuarryBlockEntity>(
+		"ender_quarry", BlockEntityType.BlockEntitySupplier { pos, state -> EnderQuarryBlockEntity(pos, state) }, ModBlocks.ENDER_QUARRY
+	)
+	val ENDER_QUARRY_UPGRADE: RegistryObject<BlockEntityType<EnderQuarryUpgradeBlockEntity>> = register<EnderQuarryUpgradeBlockEntity>(
+		"ender_quarry_upgrade",
+		BlockEntityType.BlockEntitySupplier { pos, state -> EnderQuarryUpgradeBlockEntity(pos, state) },
+		ModBlocks.ENDER_QUARRY_UPGRADE_BASE, ModBlocks.ENDER_QUARRY_FORTUNE_UPGRADE, ModBlocks.ENDER_QUARRY_FORTUNE_TWO_UPGRADE,
+		ModBlocks.ENDER_QUARRY_FORTUNE_THREE_UPGRADE, ModBlocks.ENDER_QUARRY_SILK_TOUCH_UPGRADE, ModBlocks.ENDER_QUARRY_SPEED_UPGRADE,
+		ModBlocks.ENDER_QUARRY_SPEED_TWO_UPGRADE, ModBlocks.ENDER_QUARRY_SPEED_THREE_UPGRADE, ModBlocks.ENDER_QUARRY_WORLD_HOLE_UPGRADE
+	)
+	val QUANTUM_QUARRY: RegistryObject<BlockEntityType<QuantumQuarryBlockEntity>> = register<QuantumQuarryBlockEntity>(
+		"quantum_quarry", BlockEntityType.BlockEntitySupplier { pos, state -> QuantumQuarryBlockEntity(pos, state) }, ModBlocks.QUANTUM_QUARRY
+	)
+	val QUANTUM_QUARRY_ACTUATOR: RegistryObject<BlockEntityType<QuantumQuarryActuatorBlockEntity>> = register<QuantumQuarryActuatorBlockEntity>(
+		"quantum_quarry_actuator", BlockEntityType.BlockEntitySupplier { pos, state -> QuantumQuarryActuatorBlockEntity(pos, state) }, ModBlocks.QUANTUM_QUARRY_ACTUATOR
+	)
+	val ENDER_COLLECTOR: RegistryObject<BlockEntityType<EnderCollectorBlockEntity>> = register<EnderCollectorBlockEntity>(
+		"ender_collector", BlockEntityType.BlockEntitySupplier { pos, state -> EnderCollectorBlockEntity(pos, state) }, ModBlocks.ENDER_COLLECTOR
+	)
+	val ENDER_PORCUPINE: RegistryObject<BlockEntityType<EnderPorcupineBlockEntity>> = register<EnderPorcupineBlockEntity>(
+		"ender_porcupine", BlockEntityType.BlockEntitySupplier { pos, state -> EnderPorcupineBlockEntity(pos, state) }, ModBlocks.ENDER_PORCUPINE
 	)
 
 }

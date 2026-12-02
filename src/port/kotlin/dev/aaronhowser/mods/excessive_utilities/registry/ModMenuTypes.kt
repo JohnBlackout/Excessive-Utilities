@@ -25,6 +25,10 @@ import dev.aaronhowser.mods.excessive_utilities.menu.single_fluid_generator.Sing
 import dev.aaronhowser.mods.excessive_utilities.menu.single_item_generator.SingleItemGeneratorMenu
 import dev.aaronhowser.mods.excessive_utilities.menu.single_item_generator.SingleItemGeneratorScreen
 import net.minecraft.client.gui.screens.MenuScreens
+import dev.aaronhowser.mods.excessive_utilities.menu.quarry.QuantumQuarryMenu
+import dev.aaronhowser.mods.excessive_utilities.menu.quarry.QuantumQuarryScreen
+import dev.aaronhowser.mods.excessive_utilities.menu.ender.EnderPorcupineMenu
+import dev.aaronhowser.mods.excessive_utilities.menu.ender.EnderPorcupineScreen
 import dev.aaronhowser.mods.excessive_utilities.menu.FlatTransferNodeMenu
 import dev.aaronhowser.mods.excessive_utilities.menu.FlatTransferNodeScreen
 import dev.aaronhowser.mods.excessive_utilities.menu.ender_frequency.EnderFrequencyMenu
@@ -59,6 +63,9 @@ object ModMenuTypes : AaronMenuTypesRegistry() {
 	val QED: RegistryObject<MenuType<QedMenu>> = register("qed") { id, inventory -> QedMenu(id, inventory) }
 	val MECHANICAL_MINER: RegistryObject<MenuType<MechanicalMinerMenu>> = register("mechanical_miner") { id, inventory -> MechanicalMinerMenu(id, inventory) }
 	val MECHANICAL_USER: RegistryObject<MenuType<MechanicalUserMenu>> = register("mechanical_user") { id, inventory -> MechanicalUserMenu(id, inventory) }
+
+	val QUANTUM_QUARRY: RegistryObject<MenuType<QuantumQuarryMenu>> = register("quantum_quarry") { id, inventory -> QuantumQuarryMenu(id, inventory) }
+	val ENDER_PORCUPINE: RegistryObject<MenuType<EnderPorcupineMenu>> = register("ender_porcupine") { id, inventory -> EnderPorcupineMenu(id, inventory) }
 
 	// Logistics (stage 2.6)
 	val ITEM_TRANSFER_NODE: RegistryObject<MenuType<TransferNodeMenu>> = MENU_TYPE_REGISTRY.register("item_transfer_node") {
@@ -121,6 +128,8 @@ object ModMenuTypes : AaronMenuTypesRegistry() {
 			MenuScreens.register(FLUID_FILTER.get()) { menu, inventory, title -> FilterScreen(menu, inventory, title) }
 			MenuScreens.register(ENDER_FREQUENCY.get()) { menu, inventory, title -> EnderFrequencyScreen(menu, inventory, title) }
 			MenuScreens.register(FLAT_TRANSFER_NODE.get()) { menu, inventory, title -> FlatTransferNodeScreen(menu, inventory, title) }
+			MenuScreens.register(QUANTUM_QUARRY.get()) { menu, inventory, title -> QuantumQuarryScreen(menu, inventory, title) }
+			MenuScreens.register(ENDER_PORCUPINE.get()) { menu, inventory, title -> EnderPorcupineScreen(menu, inventory, title) }
 		}
 	}
 

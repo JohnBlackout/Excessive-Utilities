@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "SBS"
+  ],
+  "key": {
+    "B": {
+      "item": "excessive_utilities:ender_quarry_upgrade_base"
+    },
+    "P": {
+      "type": "forge:partial_nbt",
+      "item": "minecraft:diamond_pickaxe",
+      "nbt": "{Enchantments:[{id:\"minecraft:efficiency\",lvl:1s}]}"
+    },
+    "S": {
+      "item": "excessive_utilities:speed_upgrade"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:ender_quarry_speed_upgrade"
+  }
+}

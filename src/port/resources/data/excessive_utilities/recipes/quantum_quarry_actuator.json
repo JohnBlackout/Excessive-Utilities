@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ERE",
+    "EDE",
+    "SSS"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond_pickaxe"
+    },
+    "E": {
+      "tag": "forge:end_stones"
+    },
+    "R": {
+      "item": "minecraft:end_rod"
+    },
+    "S": {
+      "item": "excessive_utilities:stoneburnt"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:quantum_quarry_actuator"
+  }
+}
