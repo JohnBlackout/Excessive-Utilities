@@ -322,5 +322,46 @@
   [
    "twilightforest:wither_skeleton_skull_candle"
   ]
+ ],
+ "explosive/thermal_tnt": [
+  "explosive",
+  160,
+  3200,
+  [
+   "thermal:phyto_tnt",
+   "thermal:fire_tnt",
+   "thermal:earth_tnt",
+   "thermal:ice_tnt",
+   "thermal:lightning_tnt",
+   "thermal:ender_tnt",
+   "thermal:glowstone_tnt",
+   "thermal:redstone_tnt",
+   "thermal:slime_tnt"
+  ]
+ ],
+ "explosive/thermal_strong_tnt": [
+  "explosive",
+  160,
+  6400,
+  [
+   "thermal:nuke_tnt"
+  ]
+ ],
+ "explosive/thermal_grenades": [
+  "explosive",
+  160,
+  400,
+  [
+   "thermal:explosive_grenade",
+   "thermal:phyto_grenade",
+   "thermal:fire_grenade",
+   "thermal:earth_grenade",
+   "thermal:ice_grenade",
+   "thermal:lightning_grenade",
+   "thermal:ender_grenade",
+   "thermal:glowstone_grenade",
+   "thermal:redstone_grenade",
+   "thermal:slime_grenade"
+  ]
  ]
 }

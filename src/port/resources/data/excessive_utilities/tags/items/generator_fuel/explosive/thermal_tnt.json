@@ -1,0 +1,40 @@
+{
+  "values": [
+    {
+      "id": "thermal:phyto_tnt",
+      "required": false
+    },
+    {
+      "id": "thermal:fire_tnt",
+      "required": false
+    },
+    {
+      "id": "thermal:earth_tnt",
+      "required": false
+    },
+    {
+      "id": "thermal:ice_tnt",
+      "required": false
+    },
+    {
+      "id": "thermal:lightning_tnt",
+      "required": false
+    },
+    {
+      "id": "thermal:ender_tnt",
+      "required": false
+    },
+    {
+      "id": "thermal:glowstone_tnt",
+      "required": false
+    },
+    {
+      "id": "thermal:redstone_tnt",
+      "required": false
+    },
+    {
+      "id": "thermal:slime_tnt",
+      "required": false
+    }
+  ]
+}

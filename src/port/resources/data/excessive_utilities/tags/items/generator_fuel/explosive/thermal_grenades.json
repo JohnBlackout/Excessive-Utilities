@@ -1,0 +1,44 @@
+{
+  "values": [
+    {
+      "id": "thermal:explosive_grenade",
+      "required": false
+    },
+    {
+      "id": "thermal:phyto_grenade",
+      "required": false
+    },
+    {
+      "id": "thermal:fire_grenade",
+      "required": false
+    },
+    {
+      "id": "thermal:earth_grenade",
+      "required": false
+    },
+    {
+      "id": "thermal:ice_grenade",
+      "required": false
+    },
+    {
+      "id": "thermal:lightning_grenade",
+      "required": false
+    },
+    {
+      "id": "thermal:ender_grenade",
+      "required": false
+    },
+    {
+      "id": "thermal:glowstone_grenade",
+      "required": false
+    },
+    {
+      "id": "thermal:redstone_grenade",
+      "required": false
+    },
+    {
+      "id": "thermal:slime_grenade",
+      "required": false
+    }
+  ]
+}
