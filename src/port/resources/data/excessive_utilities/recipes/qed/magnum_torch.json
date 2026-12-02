@@ -1,0 +1,30 @@
+{
+  "type": "excessive_utilities:qed",
+  "pattern": [
+    "RCH",
+    "CLC",
+    "CLC"
+  ],
+  "key": {
+    "C": {
+      "item": "excessive_utilities:chandelier"
+    },
+    "H": {
+      "type": "forge:partial_nbt",
+      "item": "minecraft:potion",
+      "nbt": "{Potion:\"minecraft:strong_healing\"}"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "R": {
+      "type": "forge:partial_nbt",
+      "item": "minecraft:potion",
+      "nbt": "{Potion:\"minecraft:strong_regeneration\"}"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:magnum_torch"
+  },
+  "crystal_ticks": 300
+}

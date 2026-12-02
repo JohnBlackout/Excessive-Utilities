@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WCW",
+    "WCW",
+    "WCW"
+  ],
+  "key": {
+    "C": {
+      "item": "excessive_utilities:filing_cabinet"
+    },
+    "W": {
+      "item": "excessive_utilities:magical_wood"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:advanced_filing_cabinet"
+  }
+}

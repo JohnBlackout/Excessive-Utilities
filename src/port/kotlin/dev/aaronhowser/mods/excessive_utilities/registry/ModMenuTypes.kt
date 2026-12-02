@@ -10,6 +10,12 @@ import dev.aaronhowser.mods.excessive_utilities.menu.enchanter.EnchanterMenu
 import dev.aaronhowser.mods.excessive_utilities.menu.enchanter.EnchanterScreen
 import dev.aaronhowser.mods.excessive_utilities.menu.resonator.ResonatorMenu
 import dev.aaronhowser.mods.excessive_utilities.menu.resonator.ResonatorScreen
+import dev.aaronhowser.mods.excessive_utilities.menu.qed.QedMenu
+import dev.aaronhowser.mods.excessive_utilities.menu.mechanical.MechanicalMinerMenu
+import dev.aaronhowser.mods.excessive_utilities.menu.mechanical.MechanicalMinerScreen
+import dev.aaronhowser.mods.excessive_utilities.menu.mechanical.MechanicalUserMenu
+import dev.aaronhowser.mods.excessive_utilities.menu.mechanical.MechanicalUserScreen
+import dev.aaronhowser.mods.excessive_utilities.menu.qed.QedScreen
 import dev.aaronhowser.mods.excessive_utilities.menu.simple_machine.SimpleMachineMenu
 import dev.aaronhowser.mods.excessive_utilities.menu.simple_machine.SimpleMachineScreen
 import dev.aaronhowser.mods.excessive_utilities.menu.item_fluid_generator.ItemFluidGeneratorMenu
@@ -42,6 +48,9 @@ object ModMenuTypes : AaronMenuTypesRegistry() {
 	val CRUSHER: RegistryObject<MenuType<CrusherMenu>> = register("crusher") { id, inventory -> CrusherMenu(id, inventory) }
 	val ENCHANTER: RegistryObject<MenuType<EnchanterMenu>> = register("enchanter") { id, inventory -> EnchanterMenu(id, inventory) }
 	val RESONATOR: RegistryObject<MenuType<ResonatorMenu>> = register("resonator") { id, inventory -> ResonatorMenu(id, inventory) }
+	val QED: RegistryObject<MenuType<QedMenu>> = register("qed") { id, inventory -> QedMenu(id, inventory) }
+	val MECHANICAL_MINER: RegistryObject<MenuType<MechanicalMinerMenu>> = register("mechanical_miner") { id, inventory -> MechanicalMinerMenu(id, inventory) }
+	val MECHANICAL_USER: RegistryObject<MenuType<MechanicalUserMenu>> = register("mechanical_user") { id, inventory -> MechanicalUserMenu(id, inventory) }
 
 	val SINGLE_SLOT: RegistryObject<MenuType<SingleSlotMenu>> = register("single_slot") { id, inventory -> SingleSlotMenu(id, inventory) }
 
@@ -71,6 +80,9 @@ object ModMenuTypes : AaronMenuTypesRegistry() {
 			MenuScreens.register(CRUSHER.get()) { menu, inventory, title -> CrusherScreen(menu, inventory, title) }
 			MenuScreens.register(ENCHANTER.get()) { menu, inventory, title -> EnchanterScreen(menu, inventory, title) }
 			MenuScreens.register(RESONATOR.get()) { menu, inventory, title -> ResonatorScreen(menu, inventory, title) }
+			MenuScreens.register(QED.get()) { menu, inventory, title -> QedScreen(menu, inventory, title) }
+			MenuScreens.register(MECHANICAL_MINER.get()) { menu, inventory, title -> MechanicalMinerScreen(menu, inventory, title) }
+			MenuScreens.register(MECHANICAL_USER.get()) { menu, inventory, title -> MechanicalUserScreen(menu, inventory, title) }
 		}
 	}
 

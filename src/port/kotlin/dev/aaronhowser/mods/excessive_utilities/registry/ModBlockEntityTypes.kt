@@ -1,5 +1,10 @@
 package dev.aaronhowser.mods.excessive_utilities.registry
 
+import dev.aaronhowser.mods.excessive_utilities.block_entity.FilingCabinetBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.PeacefulTableBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.QedBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.mechanical.MechanicalMinerBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.mechanical.MechanicalUserBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
 import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.CulinaryGeneratorBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.DeathGeneratorBlockEntity
@@ -242,6 +247,34 @@ object ModBlockEntityTypes {
 		"chandelier",
 		BlockEntityType.BlockEntitySupplier { pos, state -> SpawnBlockerBlockEntity.chandelier(pos, state) },
 		ModBlocks.CHANDELIER
+	)
+
+	// QED, filing cabinets, peaceful table (stage 2.5)
+
+	val QED: RegistryObject<BlockEntityType<QedBlockEntity>> = register<QedBlockEntity>(
+		"qed",
+		BlockEntityType.BlockEntitySupplier { pos, state -> QedBlockEntity(pos, state) },
+		ModBlocks.QED
+	)
+	val FILING_CABINET: RegistryObject<BlockEntityType<FilingCabinetBlockEntity>> = register<FilingCabinetBlockEntity>(
+		"filing_cabinet",
+		BlockEntityType.BlockEntitySupplier { pos, state -> FilingCabinetBlockEntity(pos, state) },
+		ModBlocks.FILING_CABINET, ModBlocks.ADVANCED_FILING_CABINET
+	)
+	val PEACEFUL_TABLE: RegistryObject<BlockEntityType<PeacefulTableBlockEntity>> = register<PeacefulTableBlockEntity>(
+		"peaceful_table",
+		BlockEntityType.BlockEntitySupplier { pos, state -> PeacefulTableBlockEntity(pos, state) },
+		ModBlocks.PEACEFUL_TABLE
+	)
+	val MECHANICAL_MINER: RegistryObject<BlockEntityType<MechanicalMinerBlockEntity>> = register<MechanicalMinerBlockEntity>(
+		"mechanical_miner",
+		BlockEntityType.BlockEntitySupplier { pos, state -> MechanicalMinerBlockEntity(pos, state) },
+		ModBlocks.MECHANICAL_MINER
+	)
+	val MECHANICAL_USER: RegistryObject<BlockEntityType<MechanicalUserBlockEntity>> = register<MechanicalUserBlockEntity>(
+		"mechanical_user",
+		BlockEntityType.BlockEntitySupplier { pos, state -> MechanicalUserBlockEntity(pos, state) },
+		ModBlocks.MECHANICAL_USER
 	)
 
 }

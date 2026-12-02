@@ -34,6 +34,11 @@ import dev.aaronhowser.mods.excessive_utilities.block.MoonStoneOreBlock
 import dev.aaronhowser.mods.excessive_utilities.block.EnderLilyBlock
 import dev.aaronhowser.mods.excessive_utilities.block.RedOrchidBlock
 import dev.aaronhowser.mods.excessive_utilities.block.RedstoneLanternBlock
+import dev.aaronhowser.mods.excessive_utilities.block.FilingCabinetBlock
+import dev.aaronhowser.mods.excessive_utilities.block.PeacefulTableBlock
+import dev.aaronhowser.mods.excessive_utilities.block.MechanicalInteractorBlock
+import dev.aaronhowser.mods.excessive_utilities.block.qed.EnderFluxCrystalBlock
+import dev.aaronhowser.mods.excessive_utilities.block.qed.QedBlock
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.Item
@@ -171,6 +176,18 @@ object ModBlocks {
 
 	val MAGNUM_TORCH: RegistryObject<MagnumTorchBlock> = registerBlock("magnum_torch") { MagnumTorchBlock() }
 	val CHANDELIER: RegistryObject<ChandelierBlock> = registerBlock("chandelier") { ChandelierBlock() }
+
+	// QED, filing cabinets, peaceful table, mechanical miner/user (stage 2.5)
+
+	val QED: RegistryObject<QedBlock> = registerBlock("qed") { QedBlock() }
+	val ENDER_FLUX_CRYSTAL: RegistryObject<EnderFluxCrystalBlock> = registerBlock("ender_flux_crystal") { EnderFluxCrystalBlock() }
+	val FILING_CABINET: RegistryObject<FilingCabinetBlock> = registerBlock("filing_cabinet") { FilingCabinetBlock() }
+	val ADVANCED_FILING_CABINET: RegistryObject<FilingCabinetBlock> = registerBlock("advanced_filing_cabinet") { FilingCabinetBlock() }
+	val PEACEFUL_TABLE: RegistryObject<PeacefulTableBlock> = registerBlock("peaceful_table") { PeacefulTableBlock() }
+	val MECHANICAL_MINER: RegistryObject<MechanicalInteractorBlock> =
+		registerBlock("mechanical_miner") { MechanicalInteractorBlock { ModBlockEntityTypes.MECHANICAL_MINER.get() } }
+	val MECHANICAL_USER: RegistryObject<MechanicalInteractorBlock> =
+		registerBlock("mechanical_user") { MechanicalInteractorBlock { ModBlockEntityTypes.MECHANICAL_USER.get() } }
 
 	// Metal and decorative blocks
 

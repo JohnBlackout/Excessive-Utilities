@@ -212,3 +212,15 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   * Magnum Torch / Chandelier: `SpawnBlockerRegistry` (positions per level, filled from block entity load/unload) instead of the
     Level mixin; denies monster SpawnPlacementCheck in range. The range wireframe renderer is not ported.
   * OBJ models: build.gradle rewrites `neoforge:obj` -> `forge:obj` and `neoforge_TintIndex` -> `forge_TintIndex`.
+- Stage 2.5: QED, Ender Flux Crystal, Filing Cabinets, Peaceful Table, Mechanical Miner and User.
+  * `QedRecipe` keeps its pattern as a vanilla `ShapedRecipe` (1.20.1 has no ShapedRecipePattern); the port's JSON uses the
+    vanilla shaped fields at the top level plus `crystal_ticks`. Converter: potion component ingredients -> `forge:partial_nbt`
+    `{Potion:"..."}`. Pipes can take the QED output. QED GUI output slot shrunk to 18px.
+  * Filing Cabinets key the stored variants by the stack's NBT (1.21: data components). Right-click shows count / capacity.
+  * Peaceful Table: FakePlayerFactory player; loot through `lootData` + `ForgeHooks.onLivingDrops`; accepts `SwordItem` or
+    `forge:tools/swords`; sword wear goes through `Item#damageItem` + `ItemStack#hurt` (Unbreaking, modded tools, no fake
+    player stats/advancements). Jockey riders/mounts are discarded.
+  * Mechanical Miner/User: `MechanicalInteractorBlock` extends `GpDrainBlock`. `util/ItemCatcher` replaces Aaron's ItemCatcher
+    (cancels ItemEntity joins at highest priority while catching). The User has its own FakePlayer subclass (full attack
+    strength) and applies the held item's attribute modifiers by hand, since fake players never tick. 1.20.1 `BlockState#use`
+    replaces useItemOn/useWithoutItem. Buttons use vanilla `clickMenuButton` (id = button * 2 + shift) and vanilla Buttons.

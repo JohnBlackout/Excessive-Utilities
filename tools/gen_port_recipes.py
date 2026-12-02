@@ -3,7 +3,7 @@
 
 Run from the repository root:  python3 tools/gen_port_recipes.py   (run gen_port_data.py first if registries changed)
 
-Only minecraft:crafting_shaped / crafting_shapeless / smelting and excessive_utilities:keep_paintbrush are converted. A recipe is skipped when any
+Vanilla crafting/smelting recipes and the mod's ported recipe types (see convert) are converted. A recipe is skipped when any
 excessive_utilities item it uses (or produces) is not registered in the port yet, when it needs data components,
 or when a tag has no 1.20.1 equivalent. Recipes of the mod's own types (machines, paintbrush, unstable...) come with those systems.
 """
@@ -97,6 +97,10 @@ def convert_ingredient(ing, items):
     if ing.get('type') == 'neoforge:components':
         # enchantment requirements -> Forge partial NBT ingredient
         comps = ing.get('components', {})
+        potion = comps.get('minecraft:potion_contents', {}).get('potion')
+        if potion and isinstance(ing.get('items'), str):
+            # A potion item: the datagen also wrote the item's default components, which 1.20.1 has no NBT for.
+            return {'type': 'forge:partial_nbt', 'item': ing['items'], 'nbt': '{Potion:"' + potion + '"}'}
         ench = comps.get('minecraft:enchantments', {}).get('levels')
         if set(comps) != {'minecraft:enchantments'} or not ench or not isinstance(ing.get('items'), str):
             raise Skip('unsupported component ingredient')
@@ -181,6 +185,13 @@ def convert(d, items):
         out['ticks'] = d['ticks']
         if 'enchanting_power' in d:
             out['enchanting_power'] = d['enchanting_power']
+    elif t == f'{MOD}:qed':
+        # The port's QED recipe uses the vanilla shaped fields at the top level.
+        pat = d['pattern']
+        out['pattern'] = pat['pattern']
+        out['key'] = {k: convert_ingredient(v, items) for k, v in pat['key'].items()}
+        out['result'] = convert_result(d['result'], items)
+        out['crystal_ticks'] = d['crystal_ticks']
     elif t == f'{MOD}:resonator':
         out['ingredient'] = convert_ingredient(d['ingredient'], items)
         out['output'] = convert_result(d['output'], items)
