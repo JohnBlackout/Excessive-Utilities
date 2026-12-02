@@ -1,0 +1,268 @@
+{
+  "values": [
+    {
+      "id": "chipped:angry_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:blank_blue_ice_carving",
+      "required": false
+    },
+    {
+      "id": "chipped:blue_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:blue_ice_mini_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:blue_ice_pillar",
+      "required": false
+    },
+    {
+      "id": "chipped:blue_ice_pillar_top",
+      "required": false
+    },
+    {
+      "id": "chipped:blue_ice_scales",
+      "required": false
+    },
+    {
+      "id": "chipped:bordered_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:brick_bordered_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:carved_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:checkered_blue_ice_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_blue_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_disordered_blue_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_blue_ice_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:creeper_blue_ice_carving",
+      "required": false
+    },
+    {
+      "id": "chipped:crying_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:curly_blue_ice_pillar",
+      "required": false
+    },
+    {
+      "id": "chipped:cut_blank_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:cut_blue_ice_column",
+      "required": false
+    },
+    {
+      "id": "chipped:duh_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:edged_blue_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:engraved_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:eroded_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:etched_blue_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:fine_blue_ice_pillar",
+      "required": false
+    },
+    {
+      "id": "chipped:flat_blue_ice_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:glad_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:inlayed_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:inscribed_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:layed_blue_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:loded_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:massive_blue_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:offset_blue_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:ornate_blue_ice_pillar",
+      "required": false
+    },
+    {
+      "id": "chipped:overlapping_blue_ice_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:pillar_blue_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:polished_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:prismal_blue_ice_remnants",
+      "required": false
+    },
+    {
+      "id": "chipped:rough_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:rounded_blue_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:runic_carved_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:sad_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:sanded_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:simple_blue_ice_pillar",
+      "required": false
+    },
+    {
+      "id": "chipped:small_blue_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:smooth_blue_ice_column",
+      "required": false
+    },
+    {
+      "id": "chipped:smooth_inlayed_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:smooth_ringed_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:smoothed_double_inlayed_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:spider_blue_ice_carving",
+      "required": false
+    },
+    {
+      "id": "chipped:spiraled_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:stacked_blue_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:thick_inlayed_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:tiled_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:tiled_blue_ice_column",
+      "required": false
+    },
+    {
+      "id": "chipped:tiled_bordered_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:tiny_blue_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:tiny_brick_bordered_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:tiny_layered_blue_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:tiny_layered_blue_ice_slabs",
+      "required": false
+    },
+    {
+      "id": "chipped:trodden_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:unamused_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:vertical_cut_blue_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:vertical_disordered_blue_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:weathered_blue_ice",
+      "required": false
+    }
+  ]
+}

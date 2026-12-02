@@ -1,0 +1,9 @@
+{
+  "type": "excessive_utilities:single_item_fuel",
+  "generator_type": "death",
+  "ingredient": {
+    "tag": "excessive_utilities:generator_fuel/death/modded_bones"
+  },
+  "fe_per_tick": 40,
+  "duration": 400
+}

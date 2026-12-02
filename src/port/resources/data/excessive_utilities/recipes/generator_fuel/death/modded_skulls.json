@@ -1,0 +1,9 @@
+{
+  "type": "excessive_utilities:single_item_fuel",
+  "generator_type": "death",
+  "ingredient": {
+    "tag": "excessive_utilities:generator_fuel/death/modded_skulls"
+  },
+  "fe_per_tick": 100,
+  "duration": 400
+}

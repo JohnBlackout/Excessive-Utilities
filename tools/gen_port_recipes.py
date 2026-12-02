@@ -80,6 +80,12 @@ EXTRA_FUELS = {
     'halitosis/modded_dragon_breath_buckets': ('halitosis', 40, 48000, ['create_dragons_plus:dragon_breath_bucket']),
 }
 
+# Longer lists (Chipped ice and snow variants, Twilight Forest / Tinkers skulls and bones), same format.
+_more = os.path.join(os.path.dirname(__file__), 'modded_fuel_items.json')
+if os.path.exists(_more):
+    for _name, (_gen, _fe, _dur, _ids) in json.load(open(_more)).items():
+        EXTRA_FUELS[_name] = (_gen, _fe, _dur, _ids)
+
 
 class Skip(Exception):
     pass

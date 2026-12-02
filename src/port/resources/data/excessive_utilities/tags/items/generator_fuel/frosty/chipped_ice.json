@@ -1,0 +1,268 @@
+{
+  "values": [
+    {
+      "id": "chipped:angry_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:blank_ice_carving",
+      "required": false
+    },
+    {
+      "id": "chipped:bordered_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:brick_bordered_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:carved_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:checkered_ice_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cobbled_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_disordered_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_flat_ice_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:cracked_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:creeper_ice_carving",
+      "required": false
+    },
+    {
+      "id": "chipped:crying_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:curly_ice_pillar",
+      "required": false
+    },
+    {
+      "id": "chipped:cut_blank_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:cut_ice_column",
+      "required": false
+    },
+    {
+      "id": "chipped:duh_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:edged_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:engraved_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:eroded_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:etched_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:fine_ice_pillar",
+      "required": false
+    },
+    {
+      "id": "chipped:flat_ice_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:glad_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:ice_mini_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:ice_pillar",
+      "required": false
+    },
+    {
+      "id": "chipped:ice_pillar_top",
+      "required": false
+    },
+    {
+      "id": "chipped:ice_scales",
+      "required": false
+    },
+    {
+      "id": "chipped:inlayed_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:inscribed_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:layed_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:loded_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:massive_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:offset_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:ornate_ice_pillar",
+      "required": false
+    },
+    {
+      "id": "chipped:overlapping_ice_tiles",
+      "required": false
+    },
+    {
+      "id": "chipped:pillar_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:polished_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:prismal_ice_remnants",
+      "required": false
+    },
+    {
+      "id": "chipped:rough_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:rounded_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:runic_carved_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:sad_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:sanded_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:simple_ice_pillar",
+      "required": false
+    },
+    {
+      "id": "chipped:small_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:smooth_ice_column",
+      "required": false
+    },
+    {
+      "id": "chipped:smooth_inlayed_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:smooth_ringed_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:smoothed_double_inlayed_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:spider_ice_carving",
+      "required": false
+    },
+    {
+      "id": "chipped:spiraled_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:stacked_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:thick_inlayed_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:tiled_bordered_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:tiled_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:tiled_ice_column",
+      "required": false
+    },
+    {
+      "id": "chipped:tiny_brick_bordered_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:tiny_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:tiny_layered_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:tiny_layered_ice_slabs",
+      "required": false
+    },
+    {
+      "id": "chipped:trodden_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:unamused_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:vertical_cut_ice",
+      "required": false
+    },
+    {
+      "id": "chipped:vertical_disordered_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "chipped:weathered_ice",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "tconstruct:necrotic_bone",
+      "required": false
+    },
+    {
+      "id": "tconstruct:necronium_bone",
+      "required": false
+    },
+    {
+      "id": "tconstruct:blazing_bone",
+      "required": false
+    }
+  ]
+}

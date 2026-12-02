@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "twilightforest:skeleton_skull_candle",
+      "required": false
+    },
+    {
+      "id": "twilightforest:zombie_skull_candle",
+      "required": false
+    },
+    {
+      "id": "twilightforest:creeper_skull_candle",
+      "required": false
+    },
+    {
+      "id": "twilightforest:piglin_skull_candle",
+      "required": false
+    },
+    {
+      "id": "twilightforest:player_skull_candle",
+      "required": false
+    },
+    {
+      "id": "tconstruct:stray_head",
+      "required": false
+    }
+  ]
+}
