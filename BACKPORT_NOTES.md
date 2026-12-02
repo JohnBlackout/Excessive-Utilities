@@ -309,3 +309,18 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   (NBT Charge), jump key synced to the server with a packet. Angel Ring gives creative flight (abilities.mayfly, only
   removes flight it gave) while worn and the Grid Power holds; NBT RingType. The wing model drawn on the player is not
   ported (only the item texture changes with the type).
+
+## Stage 2.10a — generators, sound muffler, compressed blocks, dimensions
+
+- Potion Generator: brewing steps read from vanilla PotionBrewing by reflection (the mix list is private in 1.20.1);
+  Forge brewing recipes of other mods are not counted.
+- Rainbow Generator (+ decorative slabs): per-owner network of generators; rays drawn like the dying Ender Dragon's.
+- Sound Muffler: client PlaySoundEvent + server VanillaGameEvent (vibrations), positions tracked per level (no mixin).
+- Compressed cobblestone/cobbled deepslate/dirt/sand/gravel (1-16).
+- Damage Glass Cutter recipe type (Ender Shards).
+- The Depths (dimension, biome, noise settings, carver, ores, ancient cities, pillar/stalactite/sculk features, room
+  structure, Grue darkness damage) and The Last Millennium (flat world, per-player island). Worldgen JSONs copied as-is
+  (they are 1.20.1-compatible); structure templates rewritten by tools/port_structures.py (tuff blocks -> deepslate,
+  DataVersion 1.20.1). The Last Millennium uses the overworld sky effects (the 1.21 data names its own, never registered).
+- Overworld worldgen added via Forge biome modifiers: Red Orchids next to redstone ore, Ender Lilies on outer End islands.
+- Not ported: /tlm command, dimension advancements, the Anvil "infinite enchant stacking" mixin, cursed mob tint.

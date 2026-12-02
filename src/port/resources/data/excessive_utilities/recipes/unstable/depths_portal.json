@@ -1,0 +1,22 @@
+{
+  "type": "excessive_utilities:shaped_unstable",
+  "pattern": [
+    "4I4",
+    "IWI",
+    "4I4"
+  ],
+  "key": {
+    "4": {
+      "item": "excessive_utilities:compressed_cobblestone_4"
+    },
+    "I": {
+      "item": "excessive_utilities:unstable_ingot"
+    },
+    "W": {
+      "item": "excessive_utilities:wardens_wake"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:depths_portal"
+  }
+}

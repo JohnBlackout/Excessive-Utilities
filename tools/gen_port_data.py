@@ -42,7 +42,7 @@ def parse_names():
     for base in re.findall(r'compressedBlocks\("([a-z_0-9]+)"', blocks_src):
         blocks |= {f'compressed_{base}_{i}' for i in range(1, 17)}
 
-    items = set(re.findall(r'(?:basic\(|ITEM_REGISTRY\.register\()"([a-z_0-9]+)"', items_src))
+    items = set(re.findall(r'(?:basic\(|sickle\(|ITEM_REGISTRY\.register\()"([a-z_0-9]+)"', items_src))
     items |= blocks - block_without_item
     return blocks, items
 

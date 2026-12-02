@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CCC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "tag": "minecraft:dirt"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:compressed_dirt_1"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "BSB",
+    "RMR"
+  ],
+  "key": {
+    "B": {
+      "tag": "forge:rods/blaze"
+    },
+    "M": {
+      "item": "excessive_utilities:furnace_generator"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    },
+    "S": {
+      "item": "minecraft:brewing_stand"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:potion_generator"
+  }
+}

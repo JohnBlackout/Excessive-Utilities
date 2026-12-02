@@ -1,5 +1,10 @@
 package dev.aaronhowser.mods.excessive_utilities.block
 
+import dev.aaronhowser.mods.excessive_utilities.block_entity.base.generator.GeneratorType
+import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.RainbowGeneratorBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.RainbowGeneratorHandler
+import net.minecraft.network.chat.Component
+import net.minecraft.server.level.ServerLevel
 import dev.aaronhowser.mods.aaron.block.SimpleContainerBlock
 import dev.aaronhowser.mods.excessive_utilities.block_entity.base.generator.GeneratorBlockEntity
 import net.minecraft.core.BlockPos
@@ -88,6 +93,17 @@ class GeneratorBlock(
 		}
 
 		val blockEntity = level.getBlockEntity(pos)
+		if (blockEntity is RainbowGeneratorBlockEntity) {
+			if (level is ServerLevel) {
+				val owner = blockEntity.ownerUuid ?: player.uuid
+				val active = RainbowGeneratorHandler.get(level).getGeneratorNetwork(owner).getActiveGeneratorTypes()
+				val (yes, no) = GeneratorType.NON_RAINBOW.partition { it in active }
+				player.sendSystemMessage(Component.literal("Rainbow Generator Status: "))
+				if (yes.isNotEmpty()) player.sendSystemMessage(Component.literal("Active: " + yes.joinToString(", ") { it.name }))
+				if (no.isNotEmpty()) player.sendSystemMessage(Component.literal("Inactive: " + no.joinToString(", ") { it.name }))
+			}
+			return InteractionResult.sidedSuccess(level.isClientSide)
+		}
 		if (blockEntity is MenuProvider) {
 			// The position is sent so that the fluid generator screens can read the tank of the block entity.
 			if (player is ServerPlayer) NetworkHooks.openScreen(player, blockEntity, pos)

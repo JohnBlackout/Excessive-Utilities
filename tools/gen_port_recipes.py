@@ -243,7 +243,7 @@ def convert(d, items):
             out['output'] = convert_result(d['output'], items)
         else:
             out['output'] = {'fluid': d['output']['id'], 'amount': d['output'].get('amount', 1000)}
-    elif t in (f'{MOD}:shaped_unstable', f'{MOD}:shaped_division'):
+    elif t in (f'{MOD}:shaped_unstable', f'{MOD}:shaped_division', f'{MOD}:damage_glass_cutter'):
         pat = d['pattern']
         out['pattern'] = pat['pattern']
         out['key'] = {k: convert_ingredient(v, items) for k, v in pat['key'].items()}

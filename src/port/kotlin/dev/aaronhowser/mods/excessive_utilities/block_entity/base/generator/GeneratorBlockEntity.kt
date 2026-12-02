@@ -191,8 +191,10 @@ abstract class GeneratorBlockEntity(
 		}
 	}
 
-	// Rainbow Generator network is ported together with the Rainbow Generator itself.
-	protected open fun addToNetwork(level: ServerLevel) {}
+	protected open fun addToNetwork(level: ServerLevel) {
+		val owner = ownerUuid ?: return
+		dev.aaronhowser.mods.excessive_utilities.block_entity.generator.RainbowGeneratorHandler.get(level).getGeneratorNetwork(owner).addGenerator(this)
+	}
 
 	protected open fun effectOnSuccess(level: ServerLevel) {}
 

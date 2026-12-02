@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SIS",
+    "IBI"
+  ],
+  "key": {
+    "B": {
+      "item": "excessive_utilities:compressed_cobblestone_1"
+    },
+    "I": {
+      "tag": "forge:cobblestone/normal"
+    },
+    "S": {
+      "item": "minecraft:stone_sword"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:stone_spike",
+    "count": 4
+  }
+}

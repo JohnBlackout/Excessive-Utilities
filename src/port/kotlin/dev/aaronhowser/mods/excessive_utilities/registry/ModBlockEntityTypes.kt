@@ -1,5 +1,9 @@
 package dev.aaronhowser.mods.excessive_utilities.registry
 
+import dev.aaronhowser.mods.excessive_utilities.handler.dimension.LastMillenniumPortalBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block.misc.SoundMufflerBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.PotionGeneratorBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.RainbowGeneratorBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block.misc.CreativeEnergySourceBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block.misc.CreativeHarvestBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block.misc.MagicalSnowGlobeBlockEntity
@@ -347,6 +351,21 @@ object ModBlockEntityTypes {
 	)
 	val ENDER_PORCUPINE: RegistryObject<BlockEntityType<EnderPorcupineBlockEntity>> = register<EnderPorcupineBlockEntity>(
 		"ender_porcupine", BlockEntityType.BlockEntitySupplier { pos, state -> EnderPorcupineBlockEntity(pos, state) }, ModBlocks.ENDER_PORCUPINE
+	)
+
+	// Stage 2.10
+	val SOUND_MUFFLER: RegistryObject<BlockEntityType<SoundMufflerBlockEntity>> = register<SoundMufflerBlockEntity>(
+		"sound_muffler", BlockEntityType.BlockEntitySupplier { pos, state -> SoundMufflerBlockEntity(pos, state) }, ModBlocks.SOUND_MUFFLER
+	)
+	val POTION_GENERATOR: RegistryObject<BlockEntityType<PotionGeneratorBlockEntity>> = register<PotionGeneratorBlockEntity>(
+		"potion_generator", BlockEntityType.BlockEntitySupplier { pos, state -> PotionGeneratorBlockEntity(pos, state) }, ModBlocks.POTION_GENERATOR
+	)
+	val RAINBOW_GENERATOR: RegistryObject<BlockEntityType<RainbowGeneratorBlockEntity>> = register<RainbowGeneratorBlockEntity>(
+		"rainbow_generator", BlockEntityType.BlockEntitySupplier { pos, state -> RainbowGeneratorBlockEntity(pos, state) }, ModBlocks.RAINBOW_GENERATOR
+	)
+
+	val LAST_MILLENNIUM_PORTAL: RegistryObject<BlockEntityType<LastMillenniumPortalBlockEntity>> = register<LastMillenniumPortalBlockEntity>(
+		"last_millennium_portal", BlockEntityType.BlockEntitySupplier { pos, state -> LastMillenniumPortalBlockEntity(pos, state) }, ModBlocks.LAST_MILLENNIUM_PORTAL
 	)
 
 	// Stage 2.8

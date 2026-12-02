@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TQT",
+    "QDQ",
+    "TQT"
+  ],
+  "key": {
+    "D": {
+      "tag": "forge:storage_blocks/diamond"
+    },
+    "Q": {
+      "item": "excessive_utilities:compressed_cobblestone_4"
+    },
+    "T": {
+      "item": "excessive_utilities:compressed_cobblestone_3"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:bedrockium_ingot"
+  }
+}

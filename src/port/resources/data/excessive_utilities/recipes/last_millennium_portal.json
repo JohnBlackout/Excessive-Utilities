@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "QSQ",
+    "SCS",
+    "QSQ"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:clock"
+    },
+    "Q": {
+      "item": "excessive_utilities:quartzburnt"
+    },
+    "S": {
+      "item": "excessive_utilities:eminence_stone"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:last_millennium_portal"
+  }
+}

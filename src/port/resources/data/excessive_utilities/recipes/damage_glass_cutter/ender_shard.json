@@ -1,0 +1,19 @@
+{
+  "type": "excessive_utilities:damage_glass_cutter",
+  "pattern": [
+    "P",
+    "C"
+  ],
+  "key": {
+    "C": {
+      "item": "excessive_utilities:glass_cutter"
+    },
+    "P": {
+      "tag": "forge:ender_pearls"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:ender_shard",
+    "count": 8
+  }
+}

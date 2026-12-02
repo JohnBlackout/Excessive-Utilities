@@ -74,6 +74,10 @@ object CommonEvents {
 		forgeBus.addListener { event: TickEvent.LevelTickEvent -> InversionRitual.onLevelTick(event) }
 		forgeBus.addListener { _: ServerStoppedEvent -> InversionRitual.onServerStopped() }
 		forgeBus.addListener { event: EntityLeaveLevelEvent -> WardensWakeItem.onEntityLeave(event) }
+		forgeBus.addListener { event: TickEvent.PlayerTickEvent -> dev.aaronhowser.mods.excessive_utilities.handler.dimension.DepthsHandler.onPlayerTick(event) }
+		forgeBus.addListener { event: net.minecraftforge.event.VanillaGameEvent ->
+			dev.aaronhowser.mods.excessive_utilities.block.misc.SoundMufflerBlockEntity.onVanillaGameEvent(event)
+		}
 	}
 
 	private fun afterServerTick(event: TickEvent.ServerTickEvent) {
@@ -81,6 +85,7 @@ object CommonEvents {
 
 		val overworld = event.server.overworld()
 		GridPowerHandler.get(overworld).tick(overworld)
+		dev.aaronhowser.mods.excessive_utilities.block_entity.generator.RainbowGeneratorHandler.get(overworld).tick()
 	}
 
 	private fun onConfigLoading(event: ModConfigEvent.Loading) {

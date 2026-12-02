@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CCC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "excessive_utilities:compressed_cobblestone_3"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:compressed_cobblestone_4"
+  }
+}

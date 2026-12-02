@@ -18,7 +18,8 @@ object ModRegistries {
 			ModMobEffects.EFFECT_REGISTRY,
 			ModEntityTypes.ENTITY_TYPE_REGISTRY,
 			ModWorldgen.BIOME_SOURCE_REGISTRY,
-			ModEnchantments.ENCHANTMENT_REGISTRY
+			ModEnchantments.ENCHANTMENT_REGISTRY,
+			ModFeatures.FEATURE_REGISTRY
 		)
 
 		for (registry in registries) {

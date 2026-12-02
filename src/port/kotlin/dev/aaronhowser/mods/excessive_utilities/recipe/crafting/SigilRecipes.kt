@@ -127,3 +127,39 @@ class ShapedDivisionRecipe(base: ShapedRecipe, val requiredInversion: Inversion)
 	}
 
 }
+
+/** Shaped recipe that damages the Glass Cutter by one instead of using it up (Ender Shards from pearls). */
+class DamageGlassCutterRecipe(base: ShapedRecipe) : ShapedRecipe(
+	base.id, base.group, base.category(), base.width, base.height, base.ingredients, base.getResultItem(RegistryAccess.EMPTY)
+) {
+
+	override fun getRemainingItems(container: CraftingContainer): NonNullList<ItemStack> {
+		val list = super.getRemainingItems(container)
+		for (i in 0 until container.containerSize) {
+			val stack = container.getItem(i)
+			if (!stack.`is`(ModItems.GLASS_CUTTER.get())) continue
+			val nextDamage = stack.damageValue + 1
+			if (nextDamage < stack.maxDamage) {
+				val copy = stack.copy()
+				copy.damageValue = nextDamage
+				list[i] = copy
+			}
+			break
+		}
+		return list
+	}
+
+	override fun getSerializer(): RecipeSerializer<*> = ModRecipeSerializers.DAMAGE_GLASS_CUTTER.get()
+
+	class Serializer : RecipeSerializer<DamageGlassCutterRecipe> {
+		override fun fromJson(id: ResourceLocation, json: JsonObject): DamageGlassCutterRecipe =
+			DamageGlassCutterRecipe(RecipeSerializer.SHAPED_RECIPE.fromJson(id, json))
+
+		override fun fromNetwork(id: ResourceLocation, buf: FriendlyByteBuf): DamageGlassCutterRecipe =
+			DamageGlassCutterRecipe(RecipeSerializer.SHAPED_RECIPE.fromNetwork(id, buf)!!)
+
+		override fun toNetwork(buf: FriendlyByteBuf, recipe: DamageGlassCutterRecipe) =
+			RecipeSerializer.SHAPED_RECIPE.toNetwork(buf, recipe)
+	}
+
+}

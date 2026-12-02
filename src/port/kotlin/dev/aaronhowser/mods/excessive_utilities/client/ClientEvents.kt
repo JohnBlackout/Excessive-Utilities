@@ -59,6 +59,9 @@ object ClientEvents {
 			event.registerBlockEntityRenderer(ModBlockEntityTypes.PLAYER_CHEST.get()) { context -> ChestLidRenderer(context) }
 			event.registerBlockEntityRenderer(ModBlockEntityTypes.CREATIVE_HARVEST.get()) { context -> CreativeHarvestRenderer(context) }
 			event.registerBlockEntityRenderer(ModBlockEntityTypes.RESTURBED_MOB_SPAWNER.get()) { context -> ResturbedMobSpawnerRenderer(context) }
+			event.registerBlockEntityRenderer(ModBlockEntityTypes.RAINBOW_GENERATOR.get()) { context ->
+				dev.aaronhowser.mods.excessive_utilities.block_entity.generator.RainbowGeneratorRenderer(context)
+			}
 			event.registerEntityRenderer(ModEntityTypes.MAGICAL_BOOMERANG.get()) { context -> MagicalBoomerangRenderer(context) }
 			event.registerEntityRenderer(ModEntityTypes.FLAT_TRANSFER_NODE.get()) { context -> FlatTransferNodeRenderer(context) }
 		}
@@ -73,6 +76,9 @@ object ClientEvents {
 	fun registerForgeBus(forgeBus: IEventBus) {
 		forgeBus.addListener { event: RenderBlockScreenEffectEvent -> onBlockScreenEffect(event) }
 		forgeBus.addListener { event: ItemTooltipEvent -> UnstableIngotItem.handleTooltip(event) }
+		forgeBus.addListener { event: net.minecraftforge.client.event.sound.PlaySoundEvent ->
+			dev.aaronhowser.mods.excessive_utilities.block.misc.SoundMufflerBlockEntity.onPlaySound(event)
+		}
 		forgeBus.addListener { event: TickEvent.ClientTickEvent -> if (event.phase == TickEvent.Phase.END) ClientKeyHandler.updateControls() }
 	}
 

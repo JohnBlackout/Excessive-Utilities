@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "excessive_utilities:red_orchid",
+  "step": "underground_decoration"
+}
