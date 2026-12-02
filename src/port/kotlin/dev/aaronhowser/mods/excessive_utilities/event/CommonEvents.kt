@@ -8,7 +8,7 @@ import dev.aaronhowser.mods.excessive_utilities.handler.division_sigil.DivisionS
 import dev.aaronhowser.mods.excessive_utilities.handler.division_sigil.InversionRitual
 import dev.aaronhowser.mods.excessive_utilities.item.misc.UnstableIngotItem
 import dev.aaronhowser.mods.excessive_utilities.item.misc.WardensWakeItem
-import net.minecraftforge.event.PlaySoundAtEntityEvent
+import net.minecraftforge.event.PlayLevelSoundEvent
 import net.minecraftforge.event.entity.EntityLeaveLevelEvent
 import net.minecraftforge.event.entity.living.LivingDeathEvent
 import net.minecraftforge.event.entity.living.LivingEvent
@@ -62,7 +62,7 @@ object CommonEvents {
 			SoulRendHandler.onLivingTick(event)
 			CurseHandler.onLivingTick(event)
 		}
-		forgeBus.addListener { event: PlaySoundAtEntityEvent -> CurseHandler.onPlaySound(event) }
+		forgeBus.addListener { event: PlayLevelSoundEvent.AtEntity -> CurseHandler.onPlaySound(event) }
 		forgeBus.addListener { event: MobSpawnEvent.FinalizeSpawn -> CurseHandler.onFinalizeSpawn(event) }
 		forgeBus.addListener { event: LivingDeathEvent ->
 			if (!event.isCanceled) {

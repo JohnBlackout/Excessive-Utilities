@@ -30,7 +30,8 @@ abstract class HeldRingConsumer(stack: ItemStack, player: Player) : GridPowerCon
 
 	override fun isStillValid(): Boolean {
 		if (!player.isAlive || player.isRemoved) return false
-		for (compartment in player.inventory.compartments) for (stack in compartment) if (stack === gpStack) return true
+		val inventory = player.inventory
+		for (list in listOf(inventory.items, inventory.armor, inventory.offhand)) for (stack in list) if (stack === gpStack) return true
 
 		val curios = CuriosApi.getCuriosInventory(player).resolve().orElse(null) ?: return false
 		val worn = curios.equippedCurios

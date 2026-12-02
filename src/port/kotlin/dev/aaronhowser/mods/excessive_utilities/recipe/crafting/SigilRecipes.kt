@@ -48,7 +48,7 @@ class ShapedUnstableRecipe(base: ShapedRecipe, val requiredStability: Stability)
 
 	class Serializer : RecipeSerializer<ShapedUnstableRecipe> {
 		override fun fromJson(id: ResourceLocation, json: JsonObject): ShapedUnstableRecipe =
-			ShapedUnstableRecipe(RecipeSerializer.SHAPED_RECIPE.fromJson(id, json), Stability.of(GsonHelper.getAsString(json, "stability", "either")))
+			ShapedUnstableRecipe(RecipeSerializer.SHAPED_RECIPE.fromJson(id, json), Stability.of(GsonHelper.getAsString(json, "stability", "either") ?: "either"))
 
 		override fun fromNetwork(id: ResourceLocation, buf: FriendlyByteBuf): ShapedUnstableRecipe {
 			val stability = buf.readEnum(Stability::class.java)
@@ -113,7 +113,7 @@ class ShapedDivisionRecipe(base: ShapedRecipe, val requiredInversion: Inversion)
 
 	class Serializer : RecipeSerializer<ShapedDivisionRecipe> {
 		override fun fromJson(id: ResourceLocation, json: JsonObject): ShapedDivisionRecipe =
-			ShapedDivisionRecipe(RecipeSerializer.SHAPED_RECIPE.fromJson(id, json), Inversion.of(GsonHelper.getAsString(json, "inversion", "either")))
+			ShapedDivisionRecipe(RecipeSerializer.SHAPED_RECIPE.fromJson(id, json), Inversion.of(GsonHelper.getAsString(json, "inversion", "either") ?: "either"))
 
 		override fun fromNetwork(id: ResourceLocation, buf: FriendlyByteBuf): ShapedDivisionRecipe {
 			val inversion = buf.readEnum(Inversion::class.java)

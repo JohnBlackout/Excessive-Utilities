@@ -8,7 +8,7 @@ import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.attributes.AttributeModifier
 import net.minecraft.world.entity.ai.attributes.Attributes
-import net.minecraftforge.event.PlaySoundAtEntityEvent
+import net.minecraftforge.event.PlayLevelSoundEvent
 import net.minecraftforge.event.entity.living.LivingEvent
 import net.minecraftforge.event.entity.living.MobSpawnEvent
 import java.util.UUID
@@ -66,10 +66,10 @@ object CurseHandler {
 		)
 	}
 
-	fun onPlaySound(event: PlaySoundAtEntityEvent) {
+	fun onPlaySound(event: PlayLevelSoundEvent.AtEntity) {
 		val entity = event.entity ?: return
 		if (entity.level().isClientSide || !isCursed(entity)) return
-		event.pitch = event.pitch - ServerConfig.CONFIG.cursedMobSoundPitchReduction.get().toFloat()
+		event.newPitch = event.newPitch - ServerConfig.CONFIG.cursedMobSoundPitchReduction.get().toFloat()
 	}
 
 	fun onFinalizeSpawn(event: MobSpawnEvent.FinalizeSpawn) {

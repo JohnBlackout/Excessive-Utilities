@@ -1,5 +1,6 @@
 package dev.aaronhowser.mods.excessive_utilities.block_entity.quarry
 
+import dev.aaronhowser.mods.excessive_utilities.util.Directions
 import com.mojang.authlib.GameProfile
 import dev.aaronhowser.mods.aaron.container.ContainerContainer
 import dev.aaronhowser.mods.aaron.container.ImprovedSimpleContainer
@@ -410,7 +411,7 @@ class EnderQuarryBlockEntity(
 		val searchDistance = ServerConfig.CONFIG.enderQuarryMarkerSearchDistance.get()
 
 		// The quarry is on one side of this marker; look along the other three
-		val directionToQuarry = Direction.fromNormal(blockPos.x - markerPos.x, 0, blockPos.z - markerPos.z) ?: return false
+		val directionToQuarry = Directions.fromDelta(blockPos.x - markerPos.x, 0, blockPos.z - markerPos.z) ?: return false
 		val directions = Direction.Plane.HORIZONTAL.toMutableSet()
 		directions.remove(directionToQuarry)
 

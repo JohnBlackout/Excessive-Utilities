@@ -1,5 +1,6 @@
 package dev.aaronhowser.mods.excessive_utilities.block_entity.transfer_node
 
+import dev.aaronhowser.mods.excessive_utilities.util.Directions
 import dev.aaronhowser.mods.excessive_utilities.block.transfer.TransferNodeBlock
 import dev.aaronhowser.mods.excessive_utilities.block.transfer.TransferPipeBlock
 import net.minecraft.core.BlockPos
@@ -117,7 +118,7 @@ sealed class TransferNodePing(
 			while (path.size > 1) {
 				val previousPos = path.removeAt(path.lastIndex)
 				val nextPos = path.last()
-				val cameFrom = Direction.fromNormal(
+				val cameFrom = Directions.fromDelta(
 					previousPos.x - nextPos.x,
 					previousPos.y - nextPos.y,
 					previousPos.z - nextPos.z
