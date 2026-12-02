@@ -40,7 +40,7 @@ open class SingleInputDataDrivenGeneratorBlockEntity(
 		fePerTick = recipe.fePerTick
 		burnTimeRemaining = recipe.duration
 
-		inputStack.shrink(1)
+		consumeInputItem(level, inputStack)
 		setChanged()
 
 		return true

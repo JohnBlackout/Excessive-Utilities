@@ -13,6 +13,7 @@ import net.minecraft.world.item.crafting.RecipeManager
 import net.minecraft.world.item.crafting.RecipeSerializer
 import net.minecraft.world.item.crafting.RecipeType
 import net.minecraft.world.level.Level
+import net.minecraftforge.registries.ForgeRegistries
 
 class SingleItemFuelRecipe(
 	id: ResourceLocation,
@@ -34,7 +35,22 @@ class SingleItemFuelRecipe(
 	companion object {
 		fun getRecipe(level: Level, type: GeneratorType, stack: ItemStack): SingleItemFuelRecipe? {
 			if (stack.isEmpty) return null
-			return getAllRecipesOfType(type, level.recipeManager).firstOrNull { it.matches(stack) }
+			val recipes = getAllRecipesOfType(type, level.recipeManager)
+			val recipe = recipes.firstOrNull { it.matches(stack) }
+			if (recipe != null) return recipe
+
+			// 1.21 feeds the Pink Generator with the c:dyed/pink tag, which mods fill with their pink items.
+			// Forge 1.20.1 has no such tag, so any item whose id has the word "pink" burns like a pink dye.
+			if (type == GeneratorType.PINK && isPinkById(stack)) return recipes.firstOrNull()
+
+			return null
+		}
+
+		private val PINK_WORD = Regex("(^|[_/])pink($|[_/])")
+
+		private fun isPinkById(stack: ItemStack): Boolean {
+			val id = ForgeRegistries.ITEMS.getKey(stack.item) ?: return false
+			return PINK_WORD.containsMatchIn(id.path)
 		}
 
 		fun getAllRecipesOfType(generatorType: GeneratorType, recipeManager: RecipeManager): List<SingleItemFuelRecipe> {

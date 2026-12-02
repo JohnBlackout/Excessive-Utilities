@@ -77,7 +77,7 @@ open class ItemAndFluidInputDataDrivenGeneratorBlockEntity(
 		fePerTick = recipe.fePerTick
 		burnTimeRemaining = recipe.duration
 
-		inputItemStack.shrink(1)
+		consumeInputItem(level, inputItemStack)
 		tank.drain(recipe.fluidIngredient.amount(), IFluidHandler.FluidAction.EXECUTE)
 		setChanged()
 

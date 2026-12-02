@@ -34,7 +34,7 @@ class CulinaryGeneratorBlockEntity(
 		this.fePerTick = fePerTick
 		this.burnTimeRemaining = duration
 
-		inputStack.shrink(1)
+		consumeInputItem(level, inputStack)
 		setChanged()
 
 		return true

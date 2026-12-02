@@ -34,7 +34,14 @@ open class GeneratorContainer(
 
 	open val itemHandler: InvWrapper =
 		object : InvWrapper(this) {
-			override fun extractItem(slot: Int, amount: Int, simulate: Boolean): ItemStack = ItemStack.EMPTY
+			// Only leftovers can be pulled out: something in the input slot that is not a valid input
+			// (an empty bucket after a lava bucket burned, for example).
+			override fun extractItem(slot: Int, amount: Int, simulate: Boolean): ItemStack {
+				if (slot != INPUT_SLOT) return ItemStack.EMPTY
+				val stack = getItem(slot)
+				if (stack.isEmpty || this@GeneratorContainer.canPlaceItem(slot, stack)) return ItemStack.EMPTY
+				return super.extractItem(slot, amount, simulate)
+			}
 		}
 
 	companion object {

@@ -65,6 +65,22 @@ for color in 'white orange magenta light_blue yellow lime pink gray light_gray c
 OWN_TAGS = {f'{MOD}:speed_upgrades', f'{MOD}:corpse_parts'}
 
 
+# Fuels for items of other mods in the user's pack (1.21 relies on c: tags those mods fill; Forge 1.20.1 has no
+# such tags). Each group is an item tag with optional entries, so a missing mod is simply skipped.
+# name: (generator_type, fe_per_tick, duration, [item ids])
+EXTRA_FUELS = {
+    'explosive/modded_tnt': ('explosive', 160, 3200, [
+        'supplementaries:bomb', 'supplementaries:bomb_blue', 'supplementaries:bomb_spiky', 'evilcraft:lightning_bomb',
+        'scguns:grenade', 'scguns:nail_bomb', 'scguns:swarm_bomb']),
+    'explosive/modded_strong_tnt': ('explosive', 160, 6400, ['mekanismadditions:obsidian_tnt']),
+    'explosive/modded_gunpowder': ('explosive', 160, 400, [
+        'ae2:tiny_tnt', 'scguns:gunpowder_dust', 'evilcraft:redstone_grenade', 'evilcraft:lightning_grenade']),
+    'explosive/gunpowder_sacks': ('explosive', 160, 3600, ['quark:gunpowder_sack']),
+    # a bucket holds four bottles of dragon's breath; the empty bucket is given back
+    'halitosis/modded_dragon_breath_buckets': ('halitosis', 40, 48000, ['create_dragons_plus:dragon_breath_bucket']),
+}
+
+
 class Skip(Exception):
     pass
 
@@ -202,6 +218,17 @@ def main():
               open(tag_dir + 'speed_upgrades.json', 'w'), indent=2)
     json.dump({'values': ['minecraft:bone', 'minecraft:rotten_flesh']},
               open(tag_dir + 'corpse_parts.json', 'w'), indent=2)
+    for name, (gen, fe, dur, ids) in EXTRA_FUELS.items():
+        tag_path = f'generator_fuel/{name}'
+        os.makedirs(os.path.dirname(tag_dir + tag_path), exist_ok=True)
+        json.dump({'values': [{'id': i, 'required': False} for i in ids]},
+                  open(tag_dir + tag_path + '.json', 'w'), indent=2)
+        dest = os.path.join(OUT, 'generator_fuel', name + '.json')
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        json.dump({'type': f'{MOD}:single_item_fuel', 'generator_type': gen,
+                   'ingredient': {'tag': f'{MOD}:{tag_path}'}, 'fe_per_tick': fe, 'duration': dur},
+                  open(dest, 'w'), indent=2)
+        done += 1
     print(f'recipes: {done} converted')
     for reason, n in skipped.most_common():
         print(f'  skipped {n}: {reason}')

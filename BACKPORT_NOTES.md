@@ -173,3 +173,13 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   * Nether Star / Death particles: 1.20.1 ENTITY_EFFECT takes the colour in the speed arguments.
   * Deferred: Potion Generator (1.20.1 keeps the brewing mixes in a private field of PotionBrewing; needs an access transformer),
     Rainbow Generator (needs Potion and its network handler).
+- Stage 2.1 follow-up (user testing):
+  * Widget tooltips (energy/fluid bars) drawn by `ExcessiveUtilitiesScreen.render` after the slots (`DeferredTooltip`);
+    drawing them inside renderWidget made the item icons brighter.
+  * Item + fluid generators: input slot at 47,46 (the 1.21 menu puts it at 68,46, on top of the tank in the texture).
+  * Clicking the tank with a bucket empties it into the tank (`clickMenuButton`, sent with `handleInventoryButtonClick`).
+  * Generators keep crafting leftovers (`consumeInputItem`: empty buckets, bowls, bottles); leftovers can be pulled
+    out of the input slot by pipes/hoppers.
+  * Pink Generator: any item whose id has the word "pink" burns like a pink dye (stand-in for c:dyed/pink).
+  * `EXTRA_FUELS` in `tools/gen_port_recipes.py`: optional item tags + recipes for modded explosives and Create Dragons Plus'
+    dragon's breath bucket (found by scanning the language files of the user's mods).

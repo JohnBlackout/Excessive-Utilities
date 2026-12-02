@@ -1,0 +1,9 @@
+{
+  "type": "excessive_utilities:single_item_fuel",
+  "generator_type": "halitosis",
+  "ingredient": {
+    "tag": "excessive_utilities:generator_fuel/halitosis/modded_dragon_breath_buckets"
+  },
+  "fe_per_tick": 40,
+  "duration": 48000
+}

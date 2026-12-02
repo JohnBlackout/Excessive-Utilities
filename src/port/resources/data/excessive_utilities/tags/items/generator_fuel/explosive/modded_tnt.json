@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "supplementaries:bomb",
+      "required": false
+    },
+    {
+      "id": "supplementaries:bomb_blue",
+      "required": false
+    },
+    {
+      "id": "supplementaries:bomb_spiky",
+      "required": false
+    },
+    {
+      "id": "evilcraft:lightning_bomb",
+      "required": false
+    },
+    {
+      "id": "scguns:grenade",
+      "required": false
+    },
+    {
+      "id": "scguns:nail_bomb",
+      "required": false
+    },
+    {
+      "id": "scguns:swarm_bomb",
+      "required": false
+    }
+  ]
+}

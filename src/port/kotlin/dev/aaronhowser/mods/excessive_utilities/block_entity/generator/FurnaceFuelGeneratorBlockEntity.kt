@@ -45,7 +45,7 @@ class FurnaceFuelGeneratorBlockEntity(
 		}
 
 		// The Heating Coil special case comes back together with the Heating Coil item.
-		inputStack.shrink(1)
+		consumeInputItem(level, inputStack)
 
 		setChanged()
 

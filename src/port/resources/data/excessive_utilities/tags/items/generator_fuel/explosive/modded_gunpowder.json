@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "ae2:tiny_tnt",
+      "required": false
+    },
+    {
+      "id": "scguns:gunpowder_dust",
+      "required": false
+    },
+    {
+      "id": "evilcraft:redstone_grenade",
+      "required": false
+    },
+    {
+      "id": "evilcraft:lightning_grenade",
+      "required": false
+    }
+  ]
+}

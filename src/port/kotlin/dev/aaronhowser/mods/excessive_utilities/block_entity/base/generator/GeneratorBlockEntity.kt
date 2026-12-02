@@ -24,6 +24,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu
 import net.minecraft.world.inventory.ContainerData
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraftforge.common.capabilities.Capability
@@ -225,6 +226,23 @@ abstract class GeneratorBlockEntity(
 	}
 
 	protected abstract fun tryStartBurning(level: ServerLevel): Boolean
+
+	/**
+	 * Uses up one input item, keeping what a crafting recipe would leave behind (the empty bucket of a
+	 * lava or dragon's breath bucket, the bowl of a stew). The leftover replaces the input when it was the
+	 * last one; otherwise it pops out on top of the generator.
+	 */
+	protected fun consumeInputItem(level: ServerLevel, inputStack: ItemStack) {
+		val remainder = inputStack.craftingRemainingItem
+		inputStack.shrink(1)
+		if (remainder.isEmpty) return
+
+		if (inputStack.isEmpty) {
+			container.setItem(GeneratorContainer.INPUT_SLOT, remainder)
+		} else {
+			Block.popResource(level, blockPos.above(), remainder)
+		}
+	}
 
 	/**
 	 * @return true if it generated energy
