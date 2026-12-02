@@ -45,7 +45,7 @@
           "offsetY": -1,
           "predicate": {
             "block": {
-              "blocks": "#c:end_stones"
+              "tag": "forge:end_stones"
             }
           }
         }

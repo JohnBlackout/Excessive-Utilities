@@ -111,7 +111,10 @@ class CreativeChestBlockEntity(pos: BlockPos, blockState: BlockState) :
  * comes with the filters.
  */
 class TrashCanBlockEntity(pos: BlockPos, blockState: BlockState) :
-	BlockEntity(ModBlockEntityTypes.TRASH_CAN.get(), pos, blockState), MenuProvider {
+	BlockEntity(ModBlockEntityTypes.TRASH_CAN.get(), pos, blockState), MenuProvider, LidBlockEntity {
+
+	// Only the chest version has a lid (drawn by ChestLidRenderer).
+	override val lid = ChestLid(this)
 
 	var isChest: Boolean = false
 		set(value) {
@@ -144,23 +147,20 @@ class TrashCanBlockEntity(pos: BlockPos, blockState: BlockState) :
 	override fun getDisplayName(): Component = blockState.block.name
 
 	// Items put in the screen are in a temporary container that is thrown away when it closes.
-	// The chest version sounds like a chest when opened and closed (its model has no moving lid to animate).
+	// The chest version opens its lid and sounds like a chest.
 	override fun createMenu(containerId: Int, playerInventory: Inventory, player: Player): AbstractContainerMenu {
 		if (!isChest) return ChestMenu.oneRow(containerId, playerInventory)
 
-		playChestSound(SoundEvents.CHEST_OPEN)
+		lid.onOpen(player)
 		return object : ChestMenu(MenuType.GENERIC_9x3, containerId, playerInventory, SimpleContainer(27), 3) {
 			override fun removed(player: Player) {
 				super.removed(player)
-				if (!player.level().isClientSide) playChestSound(SoundEvents.CHEST_CLOSE)
+				if (!player.level().isClientSide) lid.onClose(player)
 			}
 		}
 	}
 
-	private fun playChestSound(sound: SoundEvent) {
-		val level = level ?: return
-		level.playSound(null, blockPos, sound, SoundSource.BLOCKS, 0.5f, level.random.nextFloat() * 0.1f + 0.9f)
-	}
+	override fun triggerEvent(id: Int, type: Int): Boolean = lid.triggerEvent(id, type) || super.triggerEvent(id, type)
 
 	override fun saveAdditional(tag: CompoundTag) {
 		super.saveAdditional(tag)

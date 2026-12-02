@@ -36,7 +36,7 @@ abstract class BaseMechanicalInteractorMenu(
 
 	override fun addContainerSlots() {
 		for (row in 0 until 3) for (column in 0 until 3) {
-			addSlot(ContainerSlot(machineContainer, column + row * 3, 62 + column * 18, 43 + row * 18))
+			addSlot(ContainerSlot(machineContainer, column + row * 3, 62 + column * 18, 33 + row * 18))
 		}
 		addSlot(ContainerSlot(machineContainer, MechanicalInteractorBlockEntity.UPGRADE_SLOT, 153, 5))
 	}

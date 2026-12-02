@@ -196,6 +196,14 @@ side = "BOTH"
 				!e.file.path.replace('\\', '/').contains('/src/port/resources/')
 	}
 	exclude '.cache/**'
+	// Assets under src/port/resources replace the ones with the same path from src/main and src/generated
+	// (blockstates of the chests with an animated lid).
+	exclude { FileTreeElement e ->
+		def path = e.relativePath.pathString
+		!e.directory && path.startsWith('assets/') &&
+				!e.file.path.replace('\\', '/').contains('/src/port/resources/') &&
+				file("src/port/resources/${path}").exists()
+	}
 
 	// NeoForge's per-face light data key is called forge_data in Forge 1.20.1.
 	// The OBJ model loader is forge:obj, and its material key forge_TintIndex (drums, spikes).

@@ -153,7 +153,7 @@ object ModItems {
 	// Items the original author tags excessive_utilities:not_yet_implemented. They exist but are
 	// hidden from the creative tab. (Hardcoded until tags are ported.)
 	// Block items of blocks the original also leaves unfinished, by id
-	val NOT_YET_IMPLEMENTED_BLOCK_ITEMS: Set<String> = setOf("player_chest")
+	val NOT_YET_IMPLEMENTED_BLOCK_ITEMS: Set<String> = emptySet()
 
 	val NOT_YET_IMPLEMENTED: Set<RegistryObject<Item>> = setOf(
 		PRECISION_SHEARS,

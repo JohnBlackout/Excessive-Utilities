@@ -156,7 +156,7 @@ object ModBlocks {
 
 	val SLIGHTLY_LARGER_CHEST: RegistryObject<SlightlyLargerChestBlock> = registerBlock("slightly_larger_chest") { SlightlyLargerChestBlock() }
 	val MINI_CHEST: RegistryObject<MiniChestBlock> = registerBlock("mini_chest") { MiniChestBlock() }
-	val PLAYER_CHEST: RegistryObject<PlayerChestBlock> = registerBlock("player_chest") { PlayerChestBlock() } // not implemented in the original
+	val PLAYER_CHEST: RegistryObject<PlayerChestBlock> = registerBlock("player_chest") { PlayerChestBlock() }
 	val STONE_DRUM: RegistryObject<DrumBlock> = registerBlock("stone_drum") { DrumBlock() }
 	val IRON_DRUM: RegistryObject<DrumBlock> = registerBlock("iron_drum") { DrumBlock() }
 	val REINFORCED_LARGE_DRUM: RegistryObject<DrumBlock> = registerBlock("reinforced_large_drum") { DrumBlock() }

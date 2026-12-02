@@ -9,6 +9,11 @@ import dev.aaronhowser.mods.excessive_utilities.block_entity.storage.FluidTrashC
 import dev.aaronhowser.mods.excessive_utilities.block_entity.storage.MiniChestBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.storage.SlightlyLargerChestBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.storage.TrashCanBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.storage.LidBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.storage.PlayerChestBlockEntity
+import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.level.block.entity.BlockEntityTicker
+import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.network.chat.Component
@@ -150,7 +155,14 @@ class TrashCanBlock(val type: Type) : FacingStorageBlock(BlockBehaviour.Properti
 	override fun hasAnalogOutputSignal(state: BlockState): Boolean = false
 
 	@Deprecated("Deprecated in Java")
-	override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape = SHAPE
+	override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape =
+		if (type == Type.CHEST) PlayerChestBlock.SHAPE else SHAPE
+
+	// The chest's lid moves on the client.
+	override fun <T : BlockEntity> getTicker(level: Level, state: BlockState, blockEntityType: BlockEntityType<T>): BlockEntityTicker<T>? {
+		if (!level.isClientSide || type != Type.CHEST) return null
+		return BlockEntityTicker { _, _, _, blockEntity -> (blockEntity as? LidBlockEntity)?.lid?.clientTick() }
+	}
 
 	companion object {
 		val SHAPE: VoxelShape = Shapes.or(
@@ -195,15 +207,61 @@ class DrumBlock : Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK).noOccl
 }
 
 /**
- * Not implemented in the 1.21 mod either (tagged not_yet_implemented there): a block with the chest shape only.
- * Kept so that worlds and recipes referring to it still load; hidden from the creative tab.
+ * Linked to the inventory of the player who placed it (see PlayerChestBlockEntity). Does not drop anything when
+ * broken: the items are the owner's.
  */
-class PlayerChestBlock : Block(BlockBehaviour.Properties.copy(Blocks.STONE).noOcclusion()) {
+class PlayerChestBlock : Block(BlockBehaviour.Properties.copy(Blocks.CHEST).noOcclusion()), EntityBlock {
+
+	init {
+		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH))
+	}
+
+	override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) {
+		builder.add(FACING)
+	}
+
+	override fun getStateForPlacement(context: BlockPlaceContext): BlockState? {
+		return defaultBlockState().setValue(FACING, context.horizontalDirection.opposite)
+	}
+
+	override fun newBlockEntity(pos: BlockPos, state: BlockState): BlockEntity = PlayerChestBlockEntity(pos, state)
+
+	override fun setPlacedBy(level: Level, pos: BlockPos, state: BlockState, placer: LivingEntity?, stack: ItemStack) {
+		super.setPlacedBy(level, pos, state, placer, stack)
+		if (placer is Player) (level.getBlockEntity(pos) as? PlayerChestBlockEntity)?.setOwner(placer)
+	}
+
+	@Deprecated("Deprecated in Java")
+	override fun use(
+		state: BlockState,
+		level: Level,
+		pos: BlockPos,
+		player: Player,
+		hand: InteractionHand,
+		hitResult: BlockHitResult
+	): InteractionResult {
+		val blockEntity = level.getBlockEntity(pos) as? PlayerChestBlockEntity ?: return InteractionResult.PASS
+		if (player is ServerPlayer) {
+			if (blockEntity.getOnlineOwner() == null) {
+				val owner = blockEntity.ownerName.ifEmpty { "?" }
+				player.displayClientMessage(Component.literal("$owner is offline"), true)
+			} else {
+				NetworkHooks.openScreen(player, blockEntity, pos)
+			}
+		}
+		return InteractionResult.sidedSuccess(level.isClientSide)
+	}
+
+	override fun <T : BlockEntity> getTicker(level: Level, state: BlockState, blockEntityType: BlockEntityType<T>): BlockEntityTicker<T>? {
+		if (!level.isClientSide) return null
+		return BlockEntityTicker { _, _, _, blockEntity -> (blockEntity as? LidBlockEntity)?.lid?.clientTick() }
+	}
 
 	@Deprecated("Deprecated in Java")
 	override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape = SHAPE
 
 	companion object {
+		val FACING: DirectionProperty = BlockStateProperties.HORIZONTAL_FACING
 		val SHAPE: VoxelShape = box(1.0, 0.0, 1.0, 15.0, 14.0, 15.0)
 	}
 }

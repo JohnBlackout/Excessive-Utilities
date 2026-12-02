@@ -224,3 +224,13 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
     (cancels ItemEntity joins at highest priority while catching). The User has its own FakePlayer subclass (full attack
     strength) and applies the held item's attribute modifiers by hand, since fake players never tick. 1.20.1 `BlockState#use`
     replaces useItemOn/useWithoutItem. Buttons use vanilla `clickMenuButton` (id = button * 2 + shift) and vanilla Buttons.
+- Fixes after 2.5:
+  * Loot tables: 1.21 block predicates (`"blocks": "#c:end_stones"`) made the Ender Lily table invalid (no drops at all);
+    gen_port_data converts them to `{"tag": "forge:end_stones"}`.
+  * Mechanical Miner/User grids moved up 10px (centred between the title and the inventory label / buttons).
+  * Player Chest implemented (Extra Utilities 2 behaviour; unfinished in the original): `PlayerChestBlockEntity` links to the
+    placer's 36 main slots while they are online (pipes + a 4-row chest screen). Shown in the creative tab again.
+  * Animated lids for the Trash Chest and Player Chest: `ChestLid` (opener count sent by block event, vanilla
+    ChestLidController) + `ChestLidRenderer`. Their blockstates are overridden in `src/port/resources/assets` to point at
+    body-only models; the lid models are loaded with ModelEvent.RegisterAdditional. build.gradle drops the src/main or
+    src/generated copy of any asset that src/port/resources also has.

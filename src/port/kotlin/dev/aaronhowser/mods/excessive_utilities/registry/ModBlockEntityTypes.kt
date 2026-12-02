@@ -3,6 +3,7 @@ package dev.aaronhowser.mods.excessive_utilities.registry
 import dev.aaronhowser.mods.excessive_utilities.block_entity.FilingCabinetBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.PeacefulTableBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.QedBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.storage.PlayerChestBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.mechanical.MechanicalMinerBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.mechanical.MechanicalUserBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
@@ -275,6 +276,11 @@ object ModBlockEntityTypes {
 		"mechanical_user",
 		BlockEntityType.BlockEntitySupplier { pos, state -> MechanicalUserBlockEntity(pos, state) },
 		ModBlocks.MECHANICAL_USER
+	)
+	val PLAYER_CHEST: RegistryObject<BlockEntityType<PlayerChestBlockEntity>> = register<PlayerChestBlockEntity>(
+		"player_chest",
+		BlockEntityType.BlockEntitySupplier { pos, state -> PlayerChestBlockEntity(pos, state) },
+		ModBlocks.PLAYER_CHEST
 	)
 
 }

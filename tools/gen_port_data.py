@@ -54,6 +54,17 @@ def convert_loot_functions(node):
             node.update({'function': 'minecraft:copy_nbt', 'source': 'block_entity',
                          'ops': [{'source': 'Tank', 'target': 'BlockEntityTag.Tank', 'op': 'replace'}]})
             return
+        # 1.21 block predicate {"blocks": "#c:x"} -> 1.20.1 {"tag": "forge:x"} (a bad predicate voids the whole table).
+        blocks = node.get('blocks')
+        if isinstance(blocks, str):
+            del node['blocks']
+            if blocks.startswith('#'):
+                tag = blocks[1:]
+                if tag.startswith('c:'):
+                    tag = 'forge:' + tag[2:]
+                node['tag'] = tag
+            else:
+                node['blocks'] = [blocks]
         for v in node.values():
             convert_loot_functions(v)
     elif isinstance(node, list):
