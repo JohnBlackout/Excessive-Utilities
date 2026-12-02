@@ -1,5 +1,9 @@
 package dev.aaronhowser.mods.excessive_utilities.registry
 
+import dev.aaronhowser.mods.excessive_utilities.block.misc.CreativeEnergySourceBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block.misc.CreativeHarvestBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block.misc.MagicalSnowGlobeBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block.misc.ResturbedMobSpawnerBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.FilingCabinetBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.PeacefulTableBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.QedBlockEntity
@@ -343,6 +347,20 @@ object ModBlockEntityTypes {
 	)
 	val ENDER_PORCUPINE: RegistryObject<BlockEntityType<EnderPorcupineBlockEntity>> = register<EnderPorcupineBlockEntity>(
 		"ender_porcupine", BlockEntityType.BlockEntitySupplier { pos, state -> EnderPorcupineBlockEntity(pos, state) }, ModBlocks.ENDER_PORCUPINE
+	)
+
+	// Stage 2.8
+	val CREATIVE_ENERGY_SOURCE: RegistryObject<BlockEntityType<CreativeEnergySourceBlockEntity>> = register<CreativeEnergySourceBlockEntity>(
+		"creative_energy_source", BlockEntityType.BlockEntitySupplier { pos, state -> CreativeEnergySourceBlockEntity(pos, state) }, ModBlocks.CREATIVE_ENERGY_SOURCE
+	)
+	val CREATIVE_HARVEST: RegistryObject<BlockEntityType<CreativeHarvestBlockEntity>> = register<CreativeHarvestBlockEntity>(
+		"creative_harvest", BlockEntityType.BlockEntitySupplier { pos, state -> CreativeHarvestBlockEntity(pos, state) }, ModBlocks.CREATIVE_HARVEST
+	)
+	val RESTURBED_MOB_SPAWNER: RegistryObject<BlockEntityType<ResturbedMobSpawnerBlockEntity>> = register<ResturbedMobSpawnerBlockEntity>(
+		"resturbed_mob_spawner", BlockEntityType.BlockEntitySupplier { pos, state -> ResturbedMobSpawnerBlockEntity(pos, state) }, ModBlocks.RESTURBED_MOB_SPAWNER
+	)
+	val MAGICAL_SNOW_GLOBE: RegistryObject<BlockEntityType<MagicalSnowGlobeBlockEntity>> = register<MagicalSnowGlobeBlockEntity>(
+		"magical_snow_globe", BlockEntityType.BlockEntitySupplier { pos, state -> MagicalSnowGlobeBlockEntity(pos, state) }, ModBlocks.MAGICAL_SNOW_GLOBE
 	)
 
 }

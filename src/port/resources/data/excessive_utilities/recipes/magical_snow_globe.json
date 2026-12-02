@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GSN",
+    "DLA",
+    "EW "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:grass_block"
+    },
+    "D": {
+      "tag": "minecraft:wooden_doors"
+    },
+    "E": {
+      "tag": "forge:ender_pearls"
+    },
+    "G": {
+      "tag": "forge:glass"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "N": {
+      "item": "minecraft:snowball"
+    },
+    "S": {
+      "tag": "minecraft:saplings"
+    },
+    "W": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:magical_snow_globe"
+  }
+}

@@ -260,3 +260,18 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
     book (Efficiency speeds it up).
   * Ender Collector; Ender Porcupine (proxy capabilities per side, offsets clamped to +-64, linked block never itself).
     The porcupine now uses `GpDrainBlock` so its GP cost applies.
+
+## Stage 2.8 — creative blocks, redstone clock, spawner, snow globe
+
+- Creative Energy Source: endless FE, pushes to every neighbour each tick.
+- Creative Harvest: right-click with a block to mimic it; breaking it gives that block's drops and keeps the block
+  (sneak to really break). BER shows the block icon on open horizontal sides.
+- Redstone Clock: while powered, 1-tick pulse every second.
+- Resturbed Mob Spawner: Forge `BaseSpawner` subclass; spawn egg sets the mob; redstone stops it; breaking keeps the
+  spawner data (loot `copy_nbt` into `BlockEntityTag`). Own renderer for the spinning mob.
+- Magical Snow Globe: progress lives in `BlockEntityTag.Progress` (1.21: data component). Checks the biome every
+  200 ticks while in an inventory; needs 7 of 12 biome types. `excessive_utilities:snow_globe` recipe = shaped recipe that
+  only accepts a finished globe (used by the Quantum Quarry).
+- Plain blocks like the original: scanner, ender_thermic_pump (hidden), trading_post, terraformer, climograph_base_unit,
+  antenna, cooler, dehostilifier, dehumidifier, heater, humidifier, magic_absorption, magic_infuser (hidden, unfinished
+  in the original too). Ender Quarry and Quantum Quarry recipes now convert.

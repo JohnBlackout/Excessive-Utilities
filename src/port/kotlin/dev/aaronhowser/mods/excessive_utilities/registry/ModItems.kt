@@ -1,5 +1,6 @@
 package dev.aaronhowser.mods.excessive_utilities.registry
 
+import dev.aaronhowser.mods.excessive_utilities.block.misc.MagicalSnowGlobeBlockItem
 import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
 import dev.aaronhowser.mods.excessive_utilities.item.AngelBlockItem
 import dev.aaronhowser.mods.excessive_utilities.item.BedrockiumIngotItem
@@ -167,10 +168,17 @@ object ModItems {
 	val ENDER_RECEIVER: RegistryObject<Item> =
 		ITEM_REGISTRY.register("ender_receiver") { EnderFrequencyItem(EnderFrequencyItem.Role.RECEIVER, Item.Properties()) }
 
+	val MAGICAL_SNOW_GLOBE: RegistryObject<Item> =
+		ITEM_REGISTRY.register("magical_snow_globe") { MagicalSnowGlobeBlockItem(Item.Properties().stacksTo(1)) }
+
 	// Items the original author tags excessive_utilities:not_yet_implemented. They exist but are
 	// hidden from the creative tab. (Hardcoded until tags are ported.)
 	// Block items of blocks the original also leaves unfinished, by id
-	val NOT_YET_IMPLEMENTED_BLOCK_ITEMS: Set<String> = setOf("transfer_filter", "transfer_pipe_filter", "indexer")
+	val NOT_YET_IMPLEMENTED_BLOCK_ITEMS: Set<String> = setOf(
+		"transfer_filter", "transfer_pipe_filter", "indexer", "ender_thermic_pump", "trading_post", "terraformer",
+		"climograph_base_unit", "antenna", "cooler", "dehostilifier", "dehumidifier", "heater", "humidifier",
+		"magic_absorption", "magic_infuser"
+	)
 
 	val NOT_YET_IMPLEMENTED: Set<RegistryObject<Item>> = setOf(
 		PRECISION_SHEARS,

@@ -21,6 +21,7 @@ object ModBlockTags {
 	val ENDER_QUARRY_PART: TagKey<Block> = create("ender_quarry_part")
 	val ENDER_QUARRY_BLACKLIST: TagKey<Block> = create("ender_quarry_blacklist")
 	val ENDER_QUARRY_WORLD_HOLE_BLACKLIST: TagKey<Block> = create("ender_quarry_world_hole_blacklist")
+	val CREATIVE_HARVEST_BLACKLIST: TagKey<Block> = create("creative_harvest_blacklist")
 	val ENDER_PORCUPINE_BLACKLIST: TagKey<Block> = create("ender_porcupine_blacklist")
 
 	private fun create(path: String): TagKey<Block> =

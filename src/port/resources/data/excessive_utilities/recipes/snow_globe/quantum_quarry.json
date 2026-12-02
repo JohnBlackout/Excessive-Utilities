@@ -1,0 +1,22 @@
+{
+  "type": "excessive_utilities:snow_globe",
+  "pattern": [
+    "ESE",
+    "SGS",
+    "ESE"
+  ],
+  "key": {
+    "E": {
+      "tag": "forge:end_stones"
+    },
+    "G": {
+      "item": "excessive_utilities:magical_snow_globe"
+    },
+    "S": {
+      "item": "excessive_utilities:stoneburnt"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:quantum_quarry"
+  }
+}

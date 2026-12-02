@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "E E",
+    "ISI",
+    " I "
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:end_rod"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "S": {
+      "tag": "minecraft:saplings"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:antenna"
+  }
+}

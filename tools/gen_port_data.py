@@ -33,9 +33,10 @@ def parse_names():
         if 'withItem = false' in rest:
             block_without_item.add(name)
     # plain glass blocks are registered from a list of names
-    m = re.search(r'PLAIN_GLASSES[^=]*=\s*listOf\((.*?)\)\.map', blocks_src, re.S)
-    if m:
-        blocks |= set(re.findall(r'"([a-z_0-9]+)"', m.group(1)))
+    for name in ('PLAIN_GLASSES', 'PLACEHOLDER_MACHINES'):
+        m = re.search(name + r'[^=]*=\s*listOf\((.*?)\)\.map', blocks_src, re.S)
+        if m:
+            blocks |= set(re.findall(r'"([a-z_0-9]+)"', m.group(1)))
     for fam in re.findall(r'colorFamily\("([a-z_0-9]+)"', blocks_src):
         blocks |= {f'{fam}_{c}' for c in COLORS}
     for base in re.findall(r'compressedBlocks\("([a-z_0-9]+)"', blocks_src):
@@ -49,6 +50,16 @@ def parse_names():
 def convert_loot_functions(node):
     """1.21 copy_components of the drum tank -> 1.20.1 copy_nbt into BlockEntityTag (the drum reloads it when placed)."""
     if isinstance(node, dict):
+        # Other copy_components: copy the block entity's NBT keys into BlockEntityTag (placing it loads them back).
+        if node.get('function') == 'minecraft:copy_components' and node.get('include') in (
+                ['minecraft:block_entity_data'], [f'{MOD}:magical_snow_globe_progress']):
+            keys = ['Progress'] if node['include'] == [f'{MOD}:magical_snow_globe_progress'] else [
+                'SpawnData', 'SpawnPotentials', 'Delay', 'MinSpawnDelay', 'MaxSpawnDelay', 'SpawnCount',
+                'MaxNearbyEntities', 'RequiredPlayerRange', 'SpawnRange']
+            node.clear()
+            node.update({'function': 'minecraft:copy_nbt', 'source': 'block_entity',
+                         'ops': [{'source': k, 'target': f'BlockEntityTag.{k}', 'op': 'replace'} for k in keys]})
+            return
         if node.get('function') == 'minecraft:copy_components' and node.get('include') == [f'{MOD}:tank']:
             node.clear()
             node.update({'function': 'minecraft:copy_nbt', 'source': 'block_entity',

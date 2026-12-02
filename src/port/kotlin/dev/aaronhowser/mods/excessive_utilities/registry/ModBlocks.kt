@@ -51,6 +51,11 @@ import dev.aaronhowser.mods.excessive_utilities.block.wireless.WirelessFeTransmi
 import dev.aaronhowser.mods.excessive_utilities.block.MechanicalInteractorBlock
 import dev.aaronhowser.mods.excessive_utilities.block.qed.EnderFluxCrystalBlock
 import dev.aaronhowser.mods.excessive_utilities.block.qed.QedBlock
+import dev.aaronhowser.mods.excessive_utilities.block.misc.CreativeEnergySourceBlock
+import dev.aaronhowser.mods.excessive_utilities.block.misc.CreativeHarvestBlock
+import dev.aaronhowser.mods.excessive_utilities.block.misc.MagicalSnowGlobeBlock
+import dev.aaronhowser.mods.excessive_utilities.block.misc.RedstoneClockBlock
+import dev.aaronhowser.mods.excessive_utilities.block.misc.ResturbedMobSpawnerBlock
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.Item
@@ -251,6 +256,23 @@ object ModBlocks {
 	val QUANTUM_QUARRY_ACTUATOR: RegistryObject<QuantumQuarryActuatorBlock> = registerBlock("quantum_quarry_actuator") { QuantumQuarryActuatorBlock() }
 	val ENDER_COLLECTOR: RegistryObject<EnderCollectorBlock> = registerBlock("ender_collector") { EnderCollectorBlock() }
 	val ENDER_PORCUPINE: RegistryObject<EnderPorcupineBlock> = registerBlock("ender_porcupine") { EnderPorcupineBlock() }
+
+	// Creative blocks, redstone clock, spawner, snow globe (stage 2.8)
+
+	val CREATIVE_ENERGY_SOURCE: RegistryObject<CreativeEnergySourceBlock> = registerBlock("creative_energy_source") { CreativeEnergySourceBlock() }
+	val CREATIVE_HARVEST: RegistryObject<CreativeHarvestBlock> = registerBlock("creative_harvest") { CreativeHarvestBlock() }
+	val REDSTONE_CLOCK: RegistryObject<RedstoneClockBlock> = registerBlock("redstone_clock") { RedstoneClockBlock() }
+	val RESTURBED_MOB_SPAWNER: RegistryObject<ResturbedMobSpawnerBlock> = registerBlock("resturbed_mob_spawner") { ResturbedMobSpawnerBlock() }
+	val MAGICAL_SNOW_GLOBE: RegistryObject<MagicalSnowGlobeBlock> =
+		registerBlock("magical_snow_globe", withItem = false) { MagicalSnowGlobeBlock() } // item: ModItems.MAGICAL_SNOW_GLOBE
+
+	// Plain blocks in the original too (crafting parts or unfinished machines)
+	val SCANNER = registerCopied("scanner", { Blocks.IRON_BLOCK })
+	val ENDER_THERMIC_PUMP = registerCopied("ender_thermic_pump", { Blocks.IRON_BLOCK })
+	val PLACEHOLDER_MACHINES: List<RegistryObject<Block>> = listOf(
+		"trading_post", "terraformer", "climograph_base_unit", "antenna", "cooler", "dehostilifier", "dehumidifier",
+		"heater", "humidifier", "magic_absorption", "magic_infuser"
+	).map { registerCopied(it, { Blocks.IRON_BLOCK }) }
 
 	// Metal and decorative blocks
 

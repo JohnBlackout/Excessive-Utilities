@@ -1,0 +1,69 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_nbt",
+              "source": "block_entity",
+              "ops": [
+                {
+                  "source": "SpawnData",
+                  "target": "BlockEntityTag.SpawnData",
+                  "op": "replace"
+                },
+                {
+                  "source": "SpawnPotentials",
+                  "target": "BlockEntityTag.SpawnPotentials",
+                  "op": "replace"
+                },
+                {
+                  "source": "Delay",
+                  "target": "BlockEntityTag.Delay",
+                  "op": "replace"
+                },
+                {
+                  "source": "MinSpawnDelay",
+                  "target": "BlockEntityTag.MinSpawnDelay",
+                  "op": "replace"
+                },
+                {
+                  "source": "MaxSpawnDelay",
+                  "target": "BlockEntityTag.MaxSpawnDelay",
+                  "op": "replace"
+                },
+                {
+                  "source": "SpawnCount",
+                  "target": "BlockEntityTag.SpawnCount",
+                  "op": "replace"
+                },
+                {
+                  "source": "MaxNearbyEntities",
+                  "target": "BlockEntityTag.MaxNearbyEntities",
+                  "op": "replace"
+                },
+                {
+                  "source": "RequiredPlayerRange",
+                  "target": "BlockEntityTag.RequiredPlayerRange",
+                  "op": "replace"
+                },
+                {
+                  "source": "SpawnRange",
+                  "target": "BlockEntityTag.SpawnRange",
+                  "op": "replace"
+                }
+              ]
+            }
+          ],
+          "name": "excessive_utilities:resturbed_mob_spawner"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "excessive_utilities:blocks/resturbed_mob_spawner"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "excessive_utilities:magical_wood"
+    },
+    {
+      "item": "minecraft:enchanting_table"
+    },
+    {
+      "item": "minecraft:enchanting_table"
+    }
+  ],
+  "result": {
+    "item": "excessive_utilities:magic_infuser"
+  }
+}

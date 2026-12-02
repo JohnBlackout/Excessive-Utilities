@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_nbt",
+              "source": "block_entity",
+              "ops": [
+                {
+                  "source": "Progress",
+                  "target": "BlockEntityTag.Progress",
+                  "op": "replace"
+                }
+              ]
+            }
+          ],
+          "name": "excessive_utilities:magical_snow_globe"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "excessive_utilities:blocks/magical_snow_globe"
+}

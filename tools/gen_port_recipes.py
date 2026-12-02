@@ -207,6 +207,11 @@ def convert(d, items):
             out['output'] = convert_result(d['output'], items)
         else:
             out['output'] = {'fluid': d['output']['id'], 'amount': d['output'].get('amount', 1000)}
+    elif t == f'{MOD}:snow_globe':
+        pat = d['pattern']
+        out['pattern'] = pat['pattern']
+        out['key'] = {k: convert_ingredient(v, items) for k, v in pat['key'].items()}
+        out['result'] = convert_result(d['result'], items)
     elif t == f'{MOD}:qed':
         # The port's QED recipe uses the vanilla shaped fields at the top level.
         pat = d['pattern']

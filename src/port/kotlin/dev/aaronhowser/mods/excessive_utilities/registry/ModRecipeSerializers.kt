@@ -11,6 +11,7 @@ import dev.aaronhowser.mods.excessive_utilities.recipe.machine.WorldInteractionF
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.generator_fuel.ItemAndFluidFuelRecipe
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.generator_fuel.MagmaticFuelRecipe
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.generator_fuel.SingleItemFuelRecipe
+import dev.aaronhowser.mods.excessive_utilities.block.misc.SnowGlobeRecipe
 import net.minecraft.world.item.crafting.RecipeSerializer
 import net.minecraftforge.registries.DeferredRegister
 import net.minecraftforge.registries.ForgeRegistries
@@ -23,6 +24,9 @@ object ModRecipeSerializers {
 
 	val KEEP_PAINTBRUSH: RegistryObject<RecipeSerializer<KeepPaintbrushRecipe>> =
 		SERIALIZER_REGISTRY.register("keep_paintbrush") { KeepPaintbrushRecipe.Serializer() }
+
+	val SNOW_GLOBE: RegistryObject<RecipeSerializer<SnowGlobeRecipe>> =
+		SERIALIZER_REGISTRY.register("snow_globe") { SnowGlobeRecipe.Serializer() }
 
 	// Machines
 	val CRUSHER: RegistryObject<RecipeSerializer<CrusherRecipe>> =

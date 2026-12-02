@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ECE",
+    "RPR"
+  ],
+  "key": {
+    "C": {
+      "item": "excessive_utilities:climograph_base_unit"
+    },
+    "E": {
+      "tag": "forge:ender_pearls"
+    },
+    "P": {
+      "item": "minecraft:repeater"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:terraformer"
+  }
+}
