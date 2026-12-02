@@ -183,3 +183,11 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   * Pink Generator: any item whose id has the word "pink" burns like a pink dye (stand-in for c:dyed/pink).
   * `EXTRA_FUELS` in `tools/gen_port_recipes.py`: optional item tags + recipes for modded explosives and Create Dragons Plus'
     dragon's breath bucket (found by scanning the language files of the user's mods).
+- Stage 2.2: Grid Power producers.
+  * `GpSourceBlockEntity` (adds the generation to the owner's grid each tick) and `block/mill/*`: Manual, Water, Wind, Fire,
+    Lava, Dragon Egg and Creative Mills, Solar and Lunar Panels (one `gp_panel` block entity type; day/night read from the block).
+  * Manual Mill: cranking stops when the player looks away (`Player.pick` replaces Aaron's getPovResult); gear drawn by
+    `ManualMillBER`; the item uses `ManualMillBlockItem` + `ManualMillItemRenderer` (builtin/entity model).
+  * GP HUD: `GridPowerOverlay` (RegisterGuiOverlaysEvent) shows usage/capacity while holding a
+    `render_gp_while_holding` item or looking at a `render_gp_while_looking_at` block (tags with optional entries).
+  * Power Manager item: lists producers and consumers in chat.

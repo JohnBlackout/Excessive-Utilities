@@ -23,6 +23,8 @@ import dev.aaronhowser.mods.excessive_utilities.item.TrowelItem
 import dev.aaronhowser.mods.excessive_utilities.item.TesseractItem
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.Item
+import dev.aaronhowser.mods.excessive_utilities.item.ManualMillBlockItem
+import dev.aaronhowser.mods.excessive_utilities.item.PowerManagerItem
 import net.minecraft.world.item.Tier
 import net.minecraft.world.item.Tiers
 import net.minecraftforge.registries.DeferredRegister
@@ -43,6 +45,12 @@ object ModItems {
 
 	val RED_ORCHID: RegistryObject<Item> =
 		ITEM_REGISTRY.register("red_orchid") { BlockItem(ModBlocks.RED_ORCHID.get(), Item.Properties()) }
+
+	val MANUAL_MILL: RegistryObject<Item> =
+		ITEM_REGISTRY.register("manual_mill") { ManualMillBlockItem(ModBlocks.MANUAL_MILL.get(), Item.Properties()) }
+
+	val POWER_MANAGER: RegistryObject<Item> =
+		ITEM_REGISTRY.register("power_manager") { PowerManagerItem(Item.Properties().stacksTo(1)) }
 
 	val ANGEL_BLOCK: RegistryObject<Item> =
 		ITEM_REGISTRY.register("angel_block") { AngelBlockItem(Item.Properties()) }

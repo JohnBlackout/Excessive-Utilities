@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R",
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "R": {
+      "item": "excessive_utilities:resonating_redstone_crystal"
+    },
+    "S": {
+      "tag": "forge:stone"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:power_manager"
+  }
+}

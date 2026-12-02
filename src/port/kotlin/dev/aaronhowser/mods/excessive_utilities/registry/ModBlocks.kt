@@ -6,6 +6,14 @@ import dev.aaronhowser.mods.excessive_utilities.block.BlackoutCurtainBlock
 import dev.aaronhowser.mods.excessive_utilities.block.ConveyorBeltBlock
 import dev.aaronhowser.mods.excessive_utilities.block.EnderCoreBlock
 import dev.aaronhowser.mods.excessive_utilities.block.GeneratorBlock
+import dev.aaronhowser.mods.excessive_utilities.block.mill.CreativeMillBlock
+import dev.aaronhowser.mods.excessive_utilities.block.mill.DragonEggMillBlock
+import dev.aaronhowser.mods.excessive_utilities.block.mill.FireMillBlock
+import dev.aaronhowser.mods.excessive_utilities.block.mill.GpPanelBlock
+import dev.aaronhowser.mods.excessive_utilities.block.mill.LavaMillBlock
+import dev.aaronhowser.mods.excessive_utilities.block.mill.ManualMillBlock
+import dev.aaronhowser.mods.excessive_utilities.block.mill.WaterMillBlock
+import dev.aaronhowser.mods.excessive_utilities.block.mill.WindMillBlock
 import dev.aaronhowser.mods.excessive_utilities.block.MagicalWoodBlock
 import dev.aaronhowser.mods.excessive_utilities.block.PlainGlassBlock
 import dev.aaronhowser.mods.excessive_utilities.block.SemiPermeableGlassBlock
@@ -79,6 +87,18 @@ object ModBlocks {
 	val HALITOSIS_GENERATOR: RegistryObject<GeneratorBlock> = registerBlock("halitosis_generator") { GeneratorBlock { ModBlockEntityTypes.HALITOSIS_GENERATOR.get() } }
 	val SLIMY_GENERATOR: RegistryObject<GeneratorBlock> = registerBlock("slimy_generator") { GeneratorBlock { ModBlockEntityTypes.SLIMY_GENERATOR.get() } }
 	val DEATH_GENERATOR: RegistryObject<GeneratorBlock> = registerBlock("death_generator") { GeneratorBlock { ModBlockEntityTypes.DEATH_GENERATOR.get() } }
+
+	// Grid Power producers (stage 2.2)
+
+	val MANUAL_MILL: RegistryObject<ManualMillBlock> = registerBlock("manual_mill", withItem = false) { ManualMillBlock() } // item: ModItems.MANUAL_MILL
+	val WATER_MILL: RegistryObject<WaterMillBlock> = registerBlock("water_mill") { WaterMillBlock() }
+	val WIND_MILL: RegistryObject<WindMillBlock> = registerBlock("wind_mill") { WindMillBlock() }
+	val FIRE_MILL: RegistryObject<FireMillBlock> = registerBlock("fire_mill") { FireMillBlock() }
+	val LAVA_MILL: RegistryObject<LavaMillBlock> = registerBlock("lava_mill") { LavaMillBlock() }
+	val SOLAR_PANEL: RegistryObject<GpPanelBlock> = registerBlock("solar_panel") { GpPanelBlock(requiresDay = true) }
+	val LUNAR_PANEL: RegistryObject<GpPanelBlock> = registerBlock("lunar_panel") { GpPanelBlock(requiresDay = false) }
+	val DRAGON_EGG_MILL: RegistryObject<DragonEggMillBlock> = registerBlock("dragon_egg_mill") { DragonEggMillBlock() }
+	val CREATIVE_MILL: RegistryObject<CreativeMillBlock> = registerBlock("creative_mill") { CreativeMillBlock() }
 
 	// Metal and decorative blocks
 

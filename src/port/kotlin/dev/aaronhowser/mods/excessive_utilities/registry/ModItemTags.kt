@@ -9,6 +9,7 @@ object ModItemTags {
 
 	// Contents live in data/excessive_utilities/tags/items/*.json
 	val SPEED_UPGRADES: TagKey<Item> = create("speed_upgrades")
+	val RENDER_GP_WHILE_HOLDING: TagKey<Item> = create("render_gp_while_holding")
 
 	private fun create(path: String): TagKey<Item> =
 		TagKey.create(Registries.ITEM, ExcessiveUtilities.modResource(path))

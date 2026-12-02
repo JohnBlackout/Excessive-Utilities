@@ -14,6 +14,8 @@ object ModBlockTags {
 	val DESTRUCTION_PICKAXE_TARGET: TagKey<Block> = create("destruction_pickaxe_target")
 	val EROSION_SHOVEL_TARGET: TagKey<Block> = create("erosion_shovel_target")
 	val TROWEL_MINEABLE: TagKey<Block> = create("mineable/trowel")
+	val VALID_FOR_DRAGON_EGG_MILL: TagKey<Block> = create("valid_for_dragon_egg_mill")
+	val RENDER_GP_WHILE_LOOKING_AT: TagKey<Block> = create("render_gp_while_looking_at")
 
 	private fun create(path: String): TagKey<Block> =
 		TagKey.create(Registries.BLOCK, ExcessiveUtilities.modResource(path))

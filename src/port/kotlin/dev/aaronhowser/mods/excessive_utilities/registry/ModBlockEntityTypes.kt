@@ -9,6 +9,14 @@ import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.ItemAndFl
 import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.MagmaticGeneratorBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.NetherStarGeneratorBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.SingleInputDataDrivenGeneratorBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.mill.CreativeMillBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.mill.DragonEggMillBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.mill.FireMillBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.mill.GpPanelBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.mill.LavaMillBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.mill.ManualMillBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.mill.WaterMillBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.mill.WindMillBlockEntity
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityType
@@ -108,6 +116,49 @@ object ModBlockEntityTypes {
 		"heated_redstone_generator",
 		BlockEntityType.BlockEntitySupplier { pos, state -> ItemAndFluidInputDataDrivenGeneratorBlockEntity.heatedRedstone(pos, state) },
 		ModBlocks.HEATED_REDSTONE_GENERATOR
+	)
+
+	// Grid Power producers (stage 2.2)
+
+	val MANUAL_MILL: RegistryObject<BlockEntityType<ManualMillBlockEntity>> = register<ManualMillBlockEntity>(
+		"manual_mill",
+		BlockEntityType.BlockEntitySupplier { pos, state -> ManualMillBlockEntity(pos, state) },
+		ModBlocks.MANUAL_MILL
+	)
+	val WIND_MILL: RegistryObject<BlockEntityType<WindMillBlockEntity>> = register<WindMillBlockEntity>(
+		"wind_mill",
+		BlockEntityType.BlockEntitySupplier { pos, state -> WindMillBlockEntity(pos, state) },
+		ModBlocks.WIND_MILL
+	)
+	val GP_PANEL: RegistryObject<BlockEntityType<GpPanelBlockEntity>> = register<GpPanelBlockEntity>(
+		"gp_panel",
+		BlockEntityType.BlockEntitySupplier { pos, state -> GpPanelBlockEntity(pos, state) },
+		ModBlocks.SOLAR_PANEL, ModBlocks.LUNAR_PANEL
+	)
+	val LAVA_MILL: RegistryObject<BlockEntityType<LavaMillBlockEntity>> = register<LavaMillBlockEntity>(
+		"lava_mill",
+		BlockEntityType.BlockEntitySupplier { pos, state -> LavaMillBlockEntity(pos, state) },
+		ModBlocks.LAVA_MILL
+	)
+	val FIRE_MILL: RegistryObject<BlockEntityType<FireMillBlockEntity>> = register<FireMillBlockEntity>(
+		"fire_mill",
+		BlockEntityType.BlockEntitySupplier { pos, state -> FireMillBlockEntity(pos, state) },
+		ModBlocks.FIRE_MILL
+	)
+	val WATER_MILL: RegistryObject<BlockEntityType<WaterMillBlockEntity>> = register<WaterMillBlockEntity>(
+		"water_mill",
+		BlockEntityType.BlockEntitySupplier { pos, state -> WaterMillBlockEntity(pos, state) },
+		ModBlocks.WATER_MILL
+	)
+	val DRAGON_EGG_MILL: RegistryObject<BlockEntityType<DragonEggMillBlockEntity>> = register<DragonEggMillBlockEntity>(
+		"dragon_egg_mill",
+		BlockEntityType.BlockEntitySupplier { pos, state -> DragonEggMillBlockEntity(pos, state) },
+		ModBlocks.DRAGON_EGG_MILL
+	)
+	val CREATIVE_MILL: RegistryObject<BlockEntityType<CreativeMillBlockEntity>> = register<CreativeMillBlockEntity>(
+		"creative_mill",
+		BlockEntityType.BlockEntitySupplier { pos, state -> CreativeMillBlockEntity(pos, state) },
+		ModBlocks.CREATIVE_MILL
 	)
 
 }

@@ -1,0 +1,73 @@
+{
+  "values": [
+    {
+      "id": "excessive_utilities:power_manager",
+      "required": false
+    },
+    {
+      "id": "excessive_utilities:resonating_redstone_crystal",
+      "required": false
+    },
+    {
+      "id": "excessive_utilities:ring_of_the_flying_squid",
+      "required": false
+    },
+    {
+      "id": "excessive_utilities:angel_ring",
+      "required": false
+    },
+    {
+      "id": "excessive_utilities:chicken_wing_ring",
+      "required": false
+    },
+    {
+      "id": "excessive_utilities:red_coal",
+      "required": false
+    },
+    {
+      "id": "excessive_utilities:manual_mill",
+      "required": false
+    },
+    {
+      "id": "excessive_utilities:water_mill",
+      "required": false
+    },
+    {
+      "id": "excessive_utilities:wind_mill",
+      "required": false
+    },
+    {
+      "id": "excessive_utilities:fire_mill",
+      "required": false
+    },
+    {
+      "id": "excessive_utilities:lava_mill",
+      "required": false
+    },
+    {
+      "id": "excessive_utilities:solar_panel",
+      "required": false
+    },
+    {
+      "id": "excessive_utilities:lunar_panel",
+      "required": false
+    },
+    {
+      "id": "excessive_utilities:dragon_egg_mill",
+      "required": false
+    },
+    {
+      "id": "excessive_utilities:creative_mill",
+      "required": false
+    },
+    {
+      "id": "excessive_utilities:resonator",
+      "required": false
+    },
+    {
+      "id": "excessive_utilities:wireless_fe_transmitter",
+      "required": false
+    },
+    "#excessive_utilities:speed_upgrades"
+  ]
+}

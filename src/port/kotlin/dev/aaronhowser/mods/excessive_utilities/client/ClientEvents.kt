@@ -21,6 +21,11 @@ import dev.aaronhowser.mods.excessive_utilities.registry.ModMenuTypes
 import net.minecraft.world.item.DyeColor
 import net.minecraftforge.client.event.RegisterColorHandlersEvent
 import net.minecraftforge.eventbus.api.IEventBus
+import dev.aaronhowser.mods.excessive_utilities.client.render.GridPowerOverlay
+import dev.aaronhowser.mods.excessive_utilities.client.render.ManualMillBER
+import dev.aaronhowser.mods.excessive_utilities.registry.ModBlockEntityTypes
+import net.minecraftforge.client.event.EntityRenderersEvent
+import net.minecraftforge.client.event.RegisterGuiOverlaysEvent
 
 // Client-only. Registered from the entry point through runWhenOn(Dist.CLIENT).
 object ClientEvents {
@@ -30,6 +35,12 @@ object ClientEvents {
 		modBus.addListener { event: RegisterColorHandlersEvent.Item -> registerItemColors(event) }
 		modBus.addListener { event: FMLClientSetupEvent -> event.enqueueWork { clientSetup() } }
 		modBus.addListener { event: FMLClientSetupEvent -> ModMenuTypes.registerScreens(event) }
+		modBus.addListener { event: EntityRenderersEvent.RegisterRenderers ->
+			event.registerBlockEntityRenderer(ModBlockEntityTypes.MANUAL_MILL.get()) { context -> ManualMillBER(context) }
+		}
+		modBus.addListener { event: RegisterGuiOverlaysEvent ->
+			event.registerAboveAll(GridPowerOverlay.ID, GridPowerOverlay.OVERLAY)
+		}
 	}
 
 	fun registerForgeBus(forgeBus: IEventBus) {
