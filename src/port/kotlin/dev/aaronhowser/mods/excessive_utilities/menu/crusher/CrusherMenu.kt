@@ -37,8 +37,8 @@ class CrusherMenu(
 
 	override fun addContainerSlots() {
 		addSlot(ContainerSlot(machineContainer, CrusherBlockEntity.INPUT_SLOT, 47, 41))
-		addSlot(ContainerSlot(machineContainer, CrusherBlockEntity.PRIMARY_OUTPUT_SLOT, 101, 41))
-		addSlot(ContainerSlot(machineContainer, CrusherBlockEntity.SECONDARY_OUTPUT_SLOT, 133, 41))
+		addSlot(ContainerSlot(machineContainer, CrusherBlockEntity.PRIMARY_OUTPUT_SLOT, 105, 41))
+		addSlot(ContainerSlot(machineContainer, CrusherBlockEntity.SECONDARY_OUTPUT_SLOT, 129, 41))
 		addSlot(ContainerSlot(machineContainer, CrusherBlockEntity.UPGRADE_SLOT, 153, 5))
 	}
 
