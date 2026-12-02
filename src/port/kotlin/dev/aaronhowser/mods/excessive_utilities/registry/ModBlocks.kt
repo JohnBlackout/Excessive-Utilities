@@ -12,6 +12,7 @@ import dev.aaronhowser.mods.excessive_utilities.block.ChandelierBlock
 import dev.aaronhowser.mods.excessive_utilities.block.storage.CreativeChestBlock
 import dev.aaronhowser.mods.excessive_utilities.block.storage.DrumBlock
 import dev.aaronhowser.mods.excessive_utilities.block.storage.MiniChestBlock
+import dev.aaronhowser.mods.excessive_utilities.block.storage.PlayerChestBlock
 import dev.aaronhowser.mods.excessive_utilities.block.storage.SlightlyLargerChestBlock
 import dev.aaronhowser.mods.excessive_utilities.block.storage.TrashCanBlock
 import dev.aaronhowser.mods.excessive_utilities.block.machine.CrusherBlock
@@ -150,7 +151,7 @@ object ModBlocks {
 
 	val SLIGHTLY_LARGER_CHEST: RegistryObject<SlightlyLargerChestBlock> = registerBlock("slightly_larger_chest") { SlightlyLargerChestBlock() }
 	val MINI_CHEST: RegistryObject<MiniChestBlock> = registerBlock("mini_chest") { MiniChestBlock() }
-	val PLAYER_CHEST = registerCopied("player_chest", { Blocks.STONE }) // a plain block in the original too
+	val PLAYER_CHEST: RegistryObject<PlayerChestBlock> = registerBlock("player_chest") { PlayerChestBlock() } // not implemented in the original
 	val STONE_DRUM: RegistryObject<DrumBlock> = registerBlock("stone_drum") { DrumBlock() }
 	val IRON_DRUM: RegistryObject<DrumBlock> = registerBlock("iron_drum") { DrumBlock() }
 	val REINFORCED_LARGE_DRUM: RegistryObject<DrumBlock> = registerBlock("reinforced_large_drum") { DrumBlock() }

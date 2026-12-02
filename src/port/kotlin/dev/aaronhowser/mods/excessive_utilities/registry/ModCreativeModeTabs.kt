@@ -20,6 +20,7 @@ object ModCreativeModeTabs {
 			.displayItems { _, output ->
 				for (item in ModItems.ITEM_REGISTRY.entries) {
 					if (item in ModItems.NOT_YET_IMPLEMENTED) continue
+					if (item.id.path in ModItems.NOT_YET_IMPLEMENTED_BLOCK_ITEMS) continue
 					output.accept(item.get())
 				}
 			}

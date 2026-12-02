@@ -1,9 +1,7 @@
 package dev.aaronhowser.mods.excessive_utilities.effect
 
-import dev.aaronhowser.mods.excessive_utilities.datagen.language.ModMessageLang
 import dev.aaronhowser.mods.excessive_utilities.registry.ModDamageTypes
 import dev.aaronhowser.mods.excessive_utilities.registry.ModMobEffects
-import dev.aaronhowser.mods.excessive_utilities.util.AaronShim.toComponent
 import net.minecraft.world.effect.MobEffect
 import net.minecraft.world.effect.MobEffectCategory
 import net.minecraft.world.entity.LivingEntity
@@ -26,12 +24,7 @@ class DoomEffect : MobEffect(
 
 		val remainingDuration = livingEntity.getEffect(ModMobEffects.DOOM.get())?.duration ?: return
 
-		if (remainingDuration % 20 == 0 && livingEntity is Player) {
-			val seconds = remainingDuration / 20
-			if (seconds % 10 == 0 || seconds <= 10) {
-				livingEntity.sendSystemMessage(ModMessageLang.DOOM_EFFECT_TIME.toComponent(seconds))
-			}
-		}
+		// The chat countdown of 1.21 was removed at the user's request; the effect icon still shows the time left.
 
 		if (remainingDuration <= 1) {
 			livingEntity.hurt(ModDamageTypes.source(livingEntity.level(), ModDamageTypes.DOOM), Float.MAX_VALUE)

@@ -91,7 +91,7 @@ abstract class FacingStorageBlock(properties: Properties) : SimpleContainerBlock
 
 }
 
-class MiniChestBlock : FacingStorageBlock(BlockBehaviour.Properties.copy(Blocks.CHEST)) {
+class MiniChestBlock : FacingStorageBlock(BlockBehaviour.Properties.copy(Blocks.CHEST).noOcclusion()) {
 
 	override fun newBlockEntity(pos: BlockPos, state: BlockState): BlockEntity = MiniChestBlockEntity(pos, state)
 
@@ -107,7 +107,7 @@ class SlightlyLargerChestBlock : FacingStorageBlock(BlockBehaviour.Properties.co
 	override fun newBlockEntity(pos: BlockPos, state: BlockState): BlockEntity = SlightlyLargerChestBlockEntity(pos, state)
 }
 
-class CreativeChestBlock : FacingStorageBlock(BlockBehaviour.Properties.copy(Blocks.STONE)) {
+class CreativeChestBlock : FacingStorageBlock(BlockBehaviour.Properties.copy(Blocks.STONE).noOcclusion()) {
 
 	override fun newBlockEntity(pos: BlockPos, state: BlockState): BlockEntity = CreativeChestBlockEntity(pos, state)
 
@@ -119,7 +119,7 @@ class CreativeChestBlock : FacingStorageBlock(BlockBehaviour.Properties.copy(Blo
 	}
 }
 
-class TrashCanBlock(val type: Type) : FacingStorageBlock(BlockBehaviour.Properties.copy(Blocks.STONE)) {
+class TrashCanBlock(val type: Type) : FacingStorageBlock(BlockBehaviour.Properties.copy(Blocks.STONE).noOcclusion()) {
 
 	enum class Type { ITEM, CHEST, FLUID, ENERGY }
 
@@ -161,7 +161,7 @@ class TrashCanBlock(val type: Type) : FacingStorageBlock(BlockBehaviour.Properti
 }
 
 /** Holds one fluid; right-click with a bucket or tank to fill or empty it. Keeps its fluid when broken. */
-class DrumBlock : Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)), EntityBlock {
+class DrumBlock : Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK).noOcclusion()), EntityBlock {
 
 	override fun newBlockEntity(pos: BlockPos, state: BlockState): BlockEntity = DrumBlockEntity(pos, state)
 
@@ -191,5 +191,19 @@ class DrumBlock : Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)), Enti
 
 	companion object {
 		val SHAPE: VoxelShape = box(2.0, 0.0, 2.0, 14.0, 16.0, 14.0)
+	}
+}
+
+/**
+ * Not implemented in the 1.21 mod either (tagged not_yet_implemented there): a block with the chest shape only.
+ * Kept so that worlds and recipes referring to it still load; hidden from the creative tab.
+ */
+class PlayerChestBlock : Block(BlockBehaviour.Properties.copy(Blocks.STONE).noOcclusion()) {
+
+	@Deprecated("Deprecated in Java")
+	override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape = SHAPE
+
+	companion object {
+		val SHAPE: VoxelShape = box(1.0, 0.0, 1.0, 15.0, 14.0, 15.0)
 	}
 }

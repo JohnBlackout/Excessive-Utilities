@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Redraws the big (26px) output slots of the machine GUIs as normal 18px slots, in the same frame style.
+"""Redraws the big (26px) output slots of the machine GUIs as normal 18px slots, framed like the input slots
+(black and white border, the same on all four sides; the 1.21 output frame had a thicker dark bottom).
 
 Run from the repository root: python3 tools/shrink_output_slots.py
 Prints the new item positions for the menus. Works on src/main/resources textures in place (run once).
@@ -51,19 +52,18 @@ def main():
         n = len(items)
         width = 18 * n + GAP * (n - 1)
         sx = round(cx - width / 2)
-        sy = round(cy - 1 - 18 / 2)  # the dark band makes the frame 1px taller at the bottom
-        fl, ft, fr, fb = sx - 3, sy - 3, sx + width - 1 + 3, sy + 17 + 4
+        sy = round(cy - 1 - 18 / 2)
+        fl, ft, fr, fb = sx - 3, sy - 3, sx + width - 1 + 3, sy + 17 + 3
         for x in range(fl, fr + 1):
             px[x, ft] = B
             px[x, fb] = B
-            px[x, fb - 1] = D
-            px[x, fb - 2] = D
         for y in range(ft, fb + 1):
             px[fl, y] = B
             px[fr, y] = B
         for x in range(fl + 1, fr):
             px[x, ft + 1] = C
-        for y in range(ft + 1, fb - 2):
+            px[x, fb - 1] = C
+        for y in range(ft + 1, fb):
             px[fl + 1, y] = C
             px[fr - 1, y] = C
         new_items = []

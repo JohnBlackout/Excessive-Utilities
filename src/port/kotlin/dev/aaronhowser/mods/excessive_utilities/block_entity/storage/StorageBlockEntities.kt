@@ -16,6 +16,11 @@ import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
 import net.minecraft.world.inventory.ChestMenu
+import net.minecraft.world.inventory.MenuType
+import net.minecraft.world.SimpleContainer
+import net.minecraft.sounds.SoundEvent
+import net.minecraft.sounds.SoundEvents
+import net.minecraft.sounds.SoundSource
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityType
@@ -139,8 +144,22 @@ class TrashCanBlockEntity(pos: BlockPos, blockState: BlockState) :
 	override fun getDisplayName(): Component = blockState.block.name
 
 	// Items put in the screen are in a temporary container that is thrown away when it closes.
+	// The chest version sounds like a chest when opened and closed (its model has no moving lid to animate).
 	override fun createMenu(containerId: Int, playerInventory: Inventory, player: Player): AbstractContainerMenu {
-		return if (isChest) ChestMenu.threeRows(containerId, playerInventory) else ChestMenu.oneRow(containerId, playerInventory)
+		if (!isChest) return ChestMenu.oneRow(containerId, playerInventory)
+
+		playChestSound(SoundEvents.CHEST_OPEN)
+		return object : ChestMenu(MenuType.GENERIC_9x3, containerId, playerInventory, SimpleContainer(27), 3) {
+			override fun removed(player: Player) {
+				super.removed(player)
+				if (!player.level().isClientSide) playChestSound(SoundEvents.CHEST_CLOSE)
+			}
+		}
+	}
+
+	private fun playChestSound(sound: SoundEvent) {
+		val level = level ?: return
+		level.playSound(null, blockPos, sound, SoundSource.BLOCKS, 0.5f, level.random.nextFloat() * 0.1f + 0.9f)
 	}
 
 	override fun saveAdditional(tag: CompoundTag) {
