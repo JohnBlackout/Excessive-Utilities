@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DBD",
+    "DRD",
+    "DBD"
+  ],
+  "key": {
+    "B": {
+      "tag": "minecraft:stone_buttons"
+    },
+    "D": {
+      "item": "excessive_utilities:bedrockium_ingot"
+    },
+    "R": {
+      "item": "excessive_utilities:demonically_gargantuan_drum"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:bedrockium_drum"
+  }
+}

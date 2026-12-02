@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CSC",
+    "CBC",
+    "CSC"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bowl"
+    },
+    "C": {
+      "item": "minecraft:cobblestone_slab"
+    },
+    "S": {
+      "tag": "forge:cobblestone/normal"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:stone_drum"
+  }
+}

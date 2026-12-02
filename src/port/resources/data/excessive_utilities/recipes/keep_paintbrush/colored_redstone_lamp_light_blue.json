@@ -1,0 +1,25 @@
+{
+  "type": "excessive_utilities:keep_paintbrush",
+  "pattern": {
+    "key": {
+      "D": {
+        "tag": "forge:dyes/light_blue"
+      },
+      "I": {
+        "item": "minecraft:redstone_lamp"
+      },
+      "P": {
+        "item": "excessive_utilities:paintbrush"
+      }
+    },
+    "pattern": [
+      "III",
+      "IDI",
+      "IPI"
+    ]
+  },
+  "result": {
+    "item": "excessive_utilities:colored_redstone_lamp_light_blue",
+    "count": 7
+  }
+}

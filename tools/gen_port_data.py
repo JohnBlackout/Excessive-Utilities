@@ -46,6 +46,21 @@ def parse_names():
     return blocks, items
 
 
+def convert_loot_functions(node):
+    """1.21 copy_components of the drum tank -> 1.20.1 copy_nbt into BlockEntityTag (the drum reloads it when placed)."""
+    if isinstance(node, dict):
+        if node.get('function') == 'minecraft:copy_components' and node.get('include') == [f'{MOD}:tank']:
+            node.clear()
+            node.update({'function': 'minecraft:copy_nbt', 'source': 'block_entity',
+                         'ops': [{'source': 'Tank', 'target': 'BlockEntityTag.Tank', 'op': 'replace'}]})
+            return
+        for v in node.values():
+            convert_loot_functions(v)
+    elif isinstance(node, list):
+        for v in node:
+            convert_loot_functions(v)
+
+
 def write_tag(path, values):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w') as f:
@@ -66,7 +81,10 @@ def main():
     for name in sorted(blocks):
         f = src + name + '.json'
         if os.path.exists(f):
-            shutil.copy(f, dst + name + '.json')
+            table = json.load(open(f))
+            convert_loot_functions(table)
+            with open(dst + name + '.json', 'w') as out:
+                json.dump(table, out, indent=2)
         else:
             missing.append(name)
     print(f'loot tables: {len(blocks) - len(missing)} copied, {len(missing)} without one: {missing}')

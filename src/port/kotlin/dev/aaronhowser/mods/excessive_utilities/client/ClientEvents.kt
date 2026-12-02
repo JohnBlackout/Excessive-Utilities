@@ -21,6 +21,8 @@ import dev.aaronhowser.mods.excessive_utilities.registry.ModMenuTypes
 import net.minecraft.world.item.DyeColor
 import net.minecraftforge.client.event.RegisterColorHandlersEvent
 import net.minecraftforge.eventbus.api.IEventBus
+import dev.aaronhowser.mods.excessive_utilities.block_entity.storage.DrumBlockEntity
+import net.minecraftforge.fluids.FluidStack
 import dev.aaronhowser.mods.excessive_utilities.client.render.GridPowerOverlay
 import dev.aaronhowser.mods.excessive_utilities.client.render.ManualMillBER
 import dev.aaronhowser.mods.excessive_utilities.registry.ModBlockEntityTypes
@@ -111,6 +113,13 @@ object ClientEvents {
 	}
 
 	private fun registerBlockColors(event: RegisterColorHandlersEvent.Block) {
+		// Drums: the middle band (tint index 1) takes the colour of the stored fluid.
+		event.register({ _, level, pos, tintIndex ->
+			if (tintIndex != 1 || level == null || pos == null) return@register -1
+			val drum = level.getBlockEntity(pos) as? DrumBlockEntity ?: return@register -1
+			val fluid = drum.tank.fluid
+			if (fluid.isEmpty) -1 else FluidColors.get(fluid.fluid)
+		}, *ModBlocks.DRUMS.map { it.get() }.toTypedArray())
 		for (color in DyeColor.entries) {
 			val rgb = diffuseRgb(color)
 			event.register({ _, _, _, _ -> rgb }, ModBlocks.LAPIS_CAELESTI.getValue(color).get())
@@ -118,6 +127,12 @@ object ClientEvents {
 	}
 
 	private fun registerItemColors(event: RegisterColorHandlersEvent.Item) {
+		event.register({ stack, tintIndex ->
+			if (tintIndex != 1) return@register -1
+			val tankTag = stack.getTagElement("BlockEntityTag")?.getCompound(DrumBlockEntity.TANK_NBT) ?: return@register -1
+			val fluid = FluidStack.loadFluidStackFromNBT(tankTag)
+			if (fluid.isEmpty) -1 else FluidColors.get(fluid.fluid)
+		}, *ModBlocks.DRUMS.map { it.get() }.toTypedArray())
 		event.register({ stack, tint -> SunCrystalItem.getItemColor(stack, tint) }, ModItems.SUN_CRYSTAL.get())
 		event.register({ stack, tint -> PaintbrushItem.getItemColor(stack, tint) }, ModItems.PAINTBRUSH.get())
 		for (color in DyeColor.entries) {

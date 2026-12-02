@@ -198,8 +198,12 @@ side = "BOTH"
 	exclude '.cache/**'
 
 	// NeoForge's per-face light data key is called forge_data in Forge 1.20.1.
+	// The OBJ model loader is forge:obj, and its material key forge_TintIndex (drums, spikes).
 	filesMatching('assets/**/models/**/*.json') {
-		filter { String line -> line.replace('"neoforge_data"', '"forge_data"') }
+		filter { String line -> line.replace('"neoforge_data"', '"forge_data"').replace('"neoforge:obj"', '"forge:obj"') }
+	}
+	filesMatching('assets/**/models/**/*.mtl') {
+		filter { String line -> line.replace('neoforge_TintIndex', 'forge_TintIndex') }
 	}
 }
 

@@ -9,6 +9,14 @@ import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.ItemAndFl
 import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.MagmaticGeneratorBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.NetherStarGeneratorBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.SingleInputDataDrivenGeneratorBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block.SpawnBlockerBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.storage.CreativeChestBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.storage.DrumBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.storage.EnergyTrashCanBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.storage.FluidTrashCanBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.storage.MiniChestBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.storage.SlightlyLargerChestBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.storage.TrashCanBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.machine.CrusherBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.machine.EUFurnaceBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.machine.EnchanterBlockEntity
@@ -186,6 +194,54 @@ object ModBlockEntityTypes {
 		"resonator",
 		BlockEntityType.BlockEntitySupplier { pos, state -> ResonatorBlockEntity(pos, state) },
 		ModBlocks.RESONATOR
+	)
+
+	// Storage and spawn blockers (stage 2.4)
+
+	val DRUM: RegistryObject<BlockEntityType<DrumBlockEntity>> = register<DrumBlockEntity>(
+		"drum",
+		BlockEntityType.BlockEntitySupplier { pos, state -> DrumBlockEntity(pos, state) },
+		ModBlocks.STONE_DRUM, ModBlocks.IRON_DRUM, ModBlocks.REINFORCED_LARGE_DRUM, ModBlocks.DEMONICALLY_GARGANTUAN_DRUM, ModBlocks.BEDROCKIUM_DRUM, ModBlocks.CREATIVE_DRUM
+	)
+	val MINI_CHEST: RegistryObject<BlockEntityType<MiniChestBlockEntity>> = register<MiniChestBlockEntity>(
+		"mini_chest",
+		BlockEntityType.BlockEntitySupplier { pos, state -> MiniChestBlockEntity(pos, state) },
+		ModBlocks.MINI_CHEST
+	)
+	val SLIGHTLY_LARGER_CHEST: RegistryObject<BlockEntityType<SlightlyLargerChestBlockEntity>> = register<SlightlyLargerChestBlockEntity>(
+		"slightly_larger_chest",
+		BlockEntityType.BlockEntitySupplier { pos, state -> SlightlyLargerChestBlockEntity(pos, state) },
+		ModBlocks.SLIGHTLY_LARGER_CHEST
+	)
+	val CREATIVE_CHEST: RegistryObject<BlockEntityType<CreativeChestBlockEntity>> = register<CreativeChestBlockEntity>(
+		"creative_chest",
+		BlockEntityType.BlockEntitySupplier { pos, state -> CreativeChestBlockEntity(pos, state) },
+		ModBlocks.CREATIVE_CHEST
+	)
+	val TRASH_CAN: RegistryObject<BlockEntityType<TrashCanBlockEntity>> = register<TrashCanBlockEntity>(
+		"trash_can",
+		BlockEntityType.BlockEntitySupplier { pos, state -> TrashCanBlockEntity(pos, state) },
+		ModBlocks.TRASH_CAN, ModBlocks.TRASH_CAN_CHEST
+	)
+	val FLUID_TRASH_CAN: RegistryObject<BlockEntityType<FluidTrashCanBlockEntity>> = register<FluidTrashCanBlockEntity>(
+		"fluid_trash_can",
+		BlockEntityType.BlockEntitySupplier { pos, state -> FluidTrashCanBlockEntity(pos, state) },
+		ModBlocks.TRASH_CAN_FLUID
+	)
+	val ENERGY_TRASH_CAN: RegistryObject<BlockEntityType<EnergyTrashCanBlockEntity>> = register<EnergyTrashCanBlockEntity>(
+		"energy_trash_can",
+		BlockEntityType.BlockEntitySupplier { pos, state -> EnergyTrashCanBlockEntity(pos, state) },
+		ModBlocks.TRASH_CAN_ENERGY
+	)
+	val MAGNUM_TORCH: RegistryObject<BlockEntityType<SpawnBlockerBlockEntity>> = register<SpawnBlockerBlockEntity>(
+		"magnum_torch",
+		BlockEntityType.BlockEntitySupplier { pos, state -> SpawnBlockerBlockEntity.magnumTorch(pos, state) },
+		ModBlocks.MAGNUM_TORCH
+	)
+	val CHANDELIER: RegistryObject<BlockEntityType<SpawnBlockerBlockEntity>> = register<SpawnBlockerBlockEntity>(
+		"chandelier",
+		BlockEntityType.BlockEntitySupplier { pos, state -> SpawnBlockerBlockEntity.chandelier(pos, state) },
+		ModBlocks.CHANDELIER
 	)
 
 }

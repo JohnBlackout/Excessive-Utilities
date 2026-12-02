@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SIS",
+    "IBI"
+  ],
+  "key": {
+    "B": {
+      "tag": "minecraft:logs"
+    },
+    "I": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "minecraft:wooden_sword"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:wooden_spike",
+    "count": 4
+  }
+}

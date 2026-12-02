@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "excessive_utilities:stone_drum"
+    }
+  ],
+  "result": {
+    "item": "excessive_utilities:stone_drum"
+  }
+}

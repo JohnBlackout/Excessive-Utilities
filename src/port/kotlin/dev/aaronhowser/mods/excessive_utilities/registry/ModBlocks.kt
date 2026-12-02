@@ -6,6 +6,14 @@ import dev.aaronhowser.mods.excessive_utilities.block.BlackoutCurtainBlock
 import dev.aaronhowser.mods.excessive_utilities.block.ConveyorBeltBlock
 import dev.aaronhowser.mods.excessive_utilities.block.EnderCoreBlock
 import dev.aaronhowser.mods.excessive_utilities.block.GeneratorBlock
+import dev.aaronhowser.mods.excessive_utilities.block.SpikeBlock
+import dev.aaronhowser.mods.excessive_utilities.block.MagnumTorchBlock
+import dev.aaronhowser.mods.excessive_utilities.block.ChandelierBlock
+import dev.aaronhowser.mods.excessive_utilities.block.storage.CreativeChestBlock
+import dev.aaronhowser.mods.excessive_utilities.block.storage.DrumBlock
+import dev.aaronhowser.mods.excessive_utilities.block.storage.MiniChestBlock
+import dev.aaronhowser.mods.excessive_utilities.block.storage.SlightlyLargerChestBlock
+import dev.aaronhowser.mods.excessive_utilities.block.storage.TrashCanBlock
 import dev.aaronhowser.mods.excessive_utilities.block.machine.CrusherBlock
 import dev.aaronhowser.mods.excessive_utilities.block.machine.EUFurnaceBlock
 import dev.aaronhowser.mods.excessive_utilities.block.machine.EnchanterBlock
@@ -30,6 +38,9 @@ import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.block.SoulSandBlock
+import net.minecraft.world.level.block.RedstoneLampBlock
+import net.minecraft.world.level.block.PoweredBlock
 import net.minecraft.world.level.block.state.BlockBehaviour
 import net.minecraftforge.registries.DeferredRegister
 import net.minecraftforge.registries.ForgeRegistries
@@ -111,6 +122,55 @@ object ModBlocks {
 	val ENCHANTER: RegistryObject<EnchanterBlock> = registerBlock("enchanter") { EnchanterBlock() }
 	val RESONATOR: RegistryObject<ResonatorBlock> = registerBlock("resonator") { ResonatorBlock() }
 
+	// Spikes (stage 2.4)
+
+	val WOODEN_SPIKE: RegistryObject<SpikeBlock> = registerBlock("wooden_spike") {
+		SpikeBlock(damagePerHit = 1f, canKill = false, properties = BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS))
+	}
+	val STONE_SPIKE: RegistryObject<SpikeBlock> = registerBlock("stone_spike") {
+		SpikeBlock(damagePerHit = 2f, properties = BlockBehaviour.Properties.copy(Blocks.COBBLESTONE))
+	}
+	val IRON_SPIKE: RegistryObject<SpikeBlock> = registerBlock("iron_spike") {
+		SpikeBlock(damagePerHit = 4f, properties = BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK))
+	}
+	val GOLDEN_SPIKE: RegistryObject<SpikeBlock> = registerBlock("golden_spike") {
+		SpikeBlock(damagePerHit = 2f, dropsExperience = true, properties = BlockBehaviour.Properties.copy(Blocks.GOLD_BLOCK))
+	}
+	val DIAMOND_SPIKE: RegistryObject<SpikeBlock> = registerBlock("diamond_spike") {
+		SpikeBlock(damagePerHit = 8f, dropsExperience = true, killsAsPlayer = true, properties = BlockBehaviour.Properties.copy(Blocks.DIAMOND_BLOCK))
+	}
+	val NETHERITE_SPIKE: RegistryObject<SpikeBlock> = registerBlock("netherite_spike") {
+		SpikeBlock(damagePerHit = 10f, dropsExperience = true, killsAsPlayer = true, properties = BlockBehaviour.Properties.copy(Blocks.NETHERITE_BLOCK))
+	}
+	val CREATIVE_SPIKE: RegistryObject<SpikeBlock> = registerBlock("creative_spike") {
+		SpikeBlock(damagePerHit = Float.MAX_VALUE, dropsExperience = true, killsAsPlayer = true, properties = BlockBehaviour.Properties.copy(Blocks.OBSIDIAN))
+	}
+
+	// Storage (stage 2.4)
+
+	val SLIGHTLY_LARGER_CHEST: RegistryObject<SlightlyLargerChestBlock> = registerBlock("slightly_larger_chest") { SlightlyLargerChestBlock() }
+	val MINI_CHEST: RegistryObject<MiniChestBlock> = registerBlock("mini_chest") { MiniChestBlock() }
+	val PLAYER_CHEST = registerCopied("player_chest", { Blocks.STONE }) // a plain block in the original too
+	val STONE_DRUM: RegistryObject<DrumBlock> = registerBlock("stone_drum") { DrumBlock() }
+	val IRON_DRUM: RegistryObject<DrumBlock> = registerBlock("iron_drum") { DrumBlock() }
+	val REINFORCED_LARGE_DRUM: RegistryObject<DrumBlock> = registerBlock("reinforced_large_drum") { DrumBlock() }
+	val DEMONICALLY_GARGANTUAN_DRUM: RegistryObject<DrumBlock> = registerBlock("demonically_gargantuan_drum") { DrumBlock() }
+	val BEDROCKIUM_DRUM: RegistryObject<DrumBlock> = registerBlock("bedrockium_drum") { DrumBlock() }
+	val CREATIVE_DRUM: RegistryObject<DrumBlock> = registerBlock("creative_drum") { DrumBlock() }
+	val CREATIVE_CHEST: RegistryObject<CreativeChestBlock> = registerBlock("creative_chest") { CreativeChestBlock() }
+	val TRASH_CAN: RegistryObject<TrashCanBlock> = registerBlock("trash_can") { TrashCanBlock(TrashCanBlock.Type.ITEM) }
+	val TRASH_CAN_ENERGY: RegistryObject<TrashCanBlock> = registerBlock("trash_can_energy") { TrashCanBlock(TrashCanBlock.Type.ENERGY) }
+	val TRASH_CAN_FLUID: RegistryObject<TrashCanBlock> = registerBlock("trash_can_fluid") { TrashCanBlock(TrashCanBlock.Type.FLUID) }
+	val TRASH_CAN_CHEST: RegistryObject<TrashCanBlock> = registerBlock("trash_can_chest") { TrashCanBlock(TrashCanBlock.Type.CHEST) }
+
+	val DRUMS: List<RegistryObject<DrumBlock>>
+		get() = listOf(STONE_DRUM, IRON_DRUM, REINFORCED_LARGE_DRUM, DEMONICALLY_GARGANTUAN_DRUM, BEDROCKIUM_DRUM, CREATIVE_DRUM)
+
+	// Monster spawn blockers (stage 2.4)
+
+	val MAGNUM_TORCH: RegistryObject<MagnumTorchBlock> = registerBlock("magnum_torch") { MagnumTorchBlock() }
+	val CHANDELIER: RegistryObject<ChandelierBlock> = registerBlock("chandelier") { ChandelierBlock() }
+
 	// Metal and decorative blocks
 
 	val MACHINE_BLOCK = registerCopied("machine_block", { Blocks.STONE })
@@ -170,5 +230,23 @@ object ModBlocks {
 	val COLORED_OBSIDIANS = colorFamily("colored_obsidian") { Blocks.OBSIDIAN }
 	val COLORED_QUARTZES = colorFamily("colored_quartz_block") { Blocks.QUARTZ_BLOCK }
 	val COLORED_GLOWSTONES = colorFamily("colored_glowstone") { Blocks.GLOWSTONE }
+
+	// Families with their own block class (stage 2.4): powered like a redstone block, lit by redstone, slow like soul sand
+
+	private fun <T : Block> colorFamily(
+		name: String,
+		toCopy: () -> Block,
+		factory: (BlockBehaviour.Properties) -> T
+	): Map<DyeColor, RegistryObject<T>> =
+		DyeColor.entries.associateWith { color ->
+			registerBlock("${name}_${color.serializedName}") { factory(BlockBehaviour.Properties.copy(toCopy()).mapColor(color)) }
+		}
+
+	val COLORED_REDSTONE_BLOCKS: Map<DyeColor, RegistryObject<PoweredBlock>> =
+		colorFamily("colored_redstone_block", { Blocks.REDSTONE_BLOCK }) { PoweredBlock(it) }
+	val COLORED_REDSTONE_LAMPS: Map<DyeColor, RegistryObject<RedstoneLampBlock>> =
+		colorFamily("colored_redstone_lamp", { Blocks.REDSTONE_LAMP }) { RedstoneLampBlock(it) }
+	val COLORED_SOUL_SANDS: Map<DyeColor, RegistryObject<SoulSandBlock>> =
+		colorFamily("colored_soul_sand", { Blocks.SOUL_SAND }) { SoulSandBlock(it) }
 
 }

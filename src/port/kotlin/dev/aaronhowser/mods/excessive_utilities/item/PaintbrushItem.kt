@@ -90,7 +90,12 @@ class PaintbrushItem(properties: Properties) : Item(properties) {
 				state.`is`(Tags.Blocks.OBSIDIAN) -> ModBlocks.COLORED_OBSIDIANS[color]?.get()
 				state.`is`(Tags.Blocks.STORAGE_BLOCKS_QUARTZ) -> ModBlocks.COLORED_QUARTZES[color]?.get()
 				state.`is`(Blocks.GLOWSTONE) -> ModBlocks.COLORED_GLOWSTONES[color]?.get()
-				// Colored redstone blocks, redstone lamps and soul sand are not ported yet
+				state.`is`(Blocks.REDSTONE_BLOCK) || ModBlocks.COLORED_REDSTONE_BLOCKS.values.any { state.`is`(it.get()) } ->
+					ModBlocks.COLORED_REDSTONE_BLOCKS[color]?.get()
+				state.`is`(Blocks.REDSTONE_LAMP) || ModBlocks.COLORED_REDSTONE_LAMPS.values.any { state.`is`(it.get()) } ->
+					ModBlocks.COLORED_REDSTONE_LAMPS[color]?.get()
+				state.`is`(Blocks.SOUL_SAND) || ModBlocks.COLORED_SOUL_SANDS.values.any { state.`is`(it.get()) } ->
+					ModBlocks.COLORED_SOUL_SANDS[color]?.get()
 				ModBlocks.LAPIS_CAELESTI.values.any { state.`is`(it.get()) } -> ModBlocks.LAPIS_CAELESTI[color]?.get()
 				else -> null
 			}
@@ -120,7 +125,11 @@ class PaintbrushItem(properties: Properties) : Item(properties) {
 			val replacement = getReplacement(blockState, getColor(brushStack)) ?: return false
 			if (replacement == blockState.block) return false
 
-			level.setBlockAndUpdate(pos, replacement.defaultBlockState())
+			var newState = replacement.defaultBlockState()
+			// A lit redstone lamp stays lit when repainted.
+			val lit = net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT
+			if (blockState.hasProperty(lit) && newState.hasProperty(lit)) newState = newState.setValue(lit, blockState.getValue(lit))
+			level.setBlockAndUpdate(pos, newState)
 			return true
 		}
 	}

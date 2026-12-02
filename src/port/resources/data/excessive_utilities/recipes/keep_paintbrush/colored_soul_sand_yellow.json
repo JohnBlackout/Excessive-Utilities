@@ -1,0 +1,25 @@
+{
+  "type": "excessive_utilities:keep_paintbrush",
+  "pattern": {
+    "key": {
+      "D": {
+        "tag": "forge:dyes/yellow"
+      },
+      "I": {
+        "item": "minecraft:soul_sand"
+      },
+      "P": {
+        "item": "excessive_utilities:paintbrush"
+      }
+    },
+    "pattern": [
+      "III",
+      "IDI",
+      "IPI"
+    ]
+  },
+  "result": {
+    "item": "excessive_utilities:colored_soul_sand_yellow",
+    "count": 7
+  }
+}

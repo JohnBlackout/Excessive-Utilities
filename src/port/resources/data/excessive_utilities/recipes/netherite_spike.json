@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SIS",
+    "IBI"
+  ],
+  "key": {
+    "B": {
+      "tag": "forge:storage_blocks/netherite"
+    },
+    "I": {
+      "tag": "forge:ingots/netherite"
+    },
+    "S": {
+      "item": "minecraft:netherite_sword"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:netherite_spike",
+    "count": 4
+  }
+}

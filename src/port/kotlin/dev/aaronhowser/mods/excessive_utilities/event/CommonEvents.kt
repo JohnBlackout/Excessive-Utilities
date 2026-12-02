@@ -11,6 +11,8 @@ import net.minecraftforge.event.entity.EntityJoinLevelEvent
 import net.minecraftforge.event.level.BlockEvent
 import net.minecraftforge.eventbus.api.IEventBus
 import net.minecraftforge.event.TagsUpdatedEvent
+import net.minecraftforge.event.entity.living.MobSpawnEvent
+import dev.aaronhowser.mods.excessive_utilities.block.SpawnBlockerRegistry
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.CrusherRecipe
 import net.minecraftforge.fml.event.config.ModConfigEvent
 
@@ -26,6 +28,7 @@ object CommonEvents {
 		forgeBus.addListener(::onEntityJoinLevel)
 		forgeBus.addListener(::afterServerTick)
 		forgeBus.addListener { _: TagsUpdatedEvent -> CrusherRecipe.clearOreCache() }
+		forgeBus.addListener { event: MobSpawnEvent.SpawnPlacementCheck -> SpawnBlockerRegistry.handleSpawnEvent(event) }
 		forgeBus.addListener { event: BlockEvent.BreakEvent -> DestructionWandItem.handleBreakBlockEvent(event) }
 	}
 

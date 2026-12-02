@@ -201,3 +201,14 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   * `ProgressArrow` draws the arrow sprites as plain textures.
   * `util/IntSyncedData`: 1.20.1 sends menu data slots as shorts, so energy above 32767 arrived wrong. Every menu
     (generators included) now sends each int as two 16-bit slots.
+- Crusher fallbacks: any `forge:ores/<name>` item gives 2 of `forge:raw_materials|gems|dusts/<name>`; any item whose single-item
+  shapeless crafting recipe makes a dye gives double the dye (mod flowers). Results cached (cleared on TagsUpdatedEvent).
+  Enchanter bookshelf ingredient -> `forge:bookshelves`. Machine GUI output slots redrawn at 18px (`tools/shrink_output_slots.py`).
+- Stage 2.4: colored redstone blocks / lamps / soul sand (paintbrush too), spikes, storage, spawn blockers.
+  * Spikes: `setLastHurtByPlayer(fakePlayer)` replaces the protected lastHurtByPlayerTime.
+  * Storage: Mini Chest, Slightly Larger Chest, Creative Chest (endless copies to pipes), Trash Cans (item/chest/fluid/energy;
+    no filter slot until filters exist), Drums (`ConfigurableFluidTank`; fluid kept on the item via copy_nbt -> BlockEntityTag.Tank,
+    converted in gen_port_data; tinted by fluid colour; tooltip shows the fluid). Player Chest is a plain block in the original.
+  * Magnum Torch / Chandelier: `SpawnBlockerRegistry` (positions per level, filled from block entity load/unload) instead of the
+    Level mixin; denies monster SpawnPlacementCheck in range. The range wireframe renderer is not ported.
+  * OBJ models: build.gradle rewrites `neoforge:obj` -> `forge:obj` and `neoforge_TintIndex` -> `forge_TintIndex`.
