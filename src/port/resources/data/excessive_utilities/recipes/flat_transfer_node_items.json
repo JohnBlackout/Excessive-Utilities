@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "A",
+    " ",
+    "N"
+  ],
+  "key": {
+    "A": {
+      "tag": "minecraft:anvil"
+    },
+    "N": {
+      "item": "excessive_utilities:item_transfer_node"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:flat_transfer_node_items",
+    "count": 8
+  }
+}

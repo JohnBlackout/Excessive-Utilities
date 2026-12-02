@@ -5,6 +5,8 @@ import dev.aaronhowser.mods.excessive_utilities.recipe.machine.CrusherRecipe
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.EnchanterRecipe
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.ResonatorRecipe
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.QedRecipe
+import dev.aaronhowser.mods.excessive_utilities.recipe.machine.WorldInteractionItemRecipe
+import dev.aaronhowser.mods.excessive_utilities.recipe.machine.WorldInteractionFluidRecipe
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.generator_fuel.ItemAndFluidFuelRecipe
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.generator_fuel.MagmaticFuelRecipe
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.generator_fuel.SingleItemFuelRecipe
@@ -24,6 +26,8 @@ object ModRecipeTypes {
 	val ENCHANTER: RegistryObject<RecipeType<EnchanterRecipe>> = registerRecipeType("enchanter")
 	val RESONATOR: RegistryObject<RecipeType<ResonatorRecipe>> = registerRecipeType("resonator")
 	val QED: RegistryObject<RecipeType<QedRecipe>> = registerRecipeType("qed")
+	val WORLD_INTERACTION_ITEM: RegistryObject<RecipeType<WorldInteractionItemRecipe>> = registerRecipeType("world_interaction_item")
+	val WORLD_INTERACTION_FLUID: RegistryObject<RecipeType<WorldInteractionFluidRecipe>> = registerRecipeType("world_interaction_fluid")
 
 	// Generator fuels
 	val SINGLE_ITEM_FUEL: RegistryObject<RecipeType<SingleItemFuelRecipe>> =

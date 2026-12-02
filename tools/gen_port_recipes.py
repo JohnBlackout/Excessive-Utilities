@@ -185,6 +185,28 @@ def convert(d, items):
         out['ticks'] = d['ticks']
         if 'enchanting_power' in d:
             out['enchanting_power'] = d['enchanting_power']
+    elif t in (f'{MOD}:world_interaction_item', f'{MOD}:world_interaction_fluid'):
+        # Block ingredients: a block id, or a tag written "#namespace:path" in the port's format.
+        def block_ingredient(text):
+            if text.startswith('#'):
+                text = text[1:]
+            elif ':' in text and text.split(':')[0] == 'c':
+                pass
+            else:
+                return text
+            mapped = TAGS.get(text, text) if text.startswith('c:') else text
+            if not isinstance(mapped, str):
+                raise Skip('tag not supported')
+            return '#' + mapped
+        for key in ('on', 'behind'):
+            if key in d:
+                out[key] = block_ingredient(d[key])
+        if 'adjacent' in d:
+            out['adjacent'] = [block_ingredient(b) for b in d['adjacent']]
+        if t.endswith('_item'):
+            out['output'] = convert_result(d['output'], items)
+        else:
+            out['output'] = {'fluid': d['output']['id'], 'amount': d['output'].get('amount', 1000)}
     elif t == f'{MOD}:qed':
         # The port's QED recipe uses the vanilla shaped fields at the top level.
         pat = d['pattern']

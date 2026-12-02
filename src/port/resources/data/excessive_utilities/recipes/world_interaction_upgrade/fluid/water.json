@@ -1,0 +1,12 @@
+{
+  "type": "excessive_utilities:world_interaction_fluid",
+  "on": "minecraft:water",
+  "adjacent": [
+    "minecraft:water",
+    "minecraft:water"
+  ],
+  "output": {
+    "fluid": "minecraft:water",
+    "amount": 1
+  }
+}

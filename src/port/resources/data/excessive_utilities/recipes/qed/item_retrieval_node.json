@@ -1,0 +1,23 @@
+{
+  "type": "excessive_utilities:qed",
+  "pattern": [
+    " E ",
+    "NMN",
+    " E "
+  ],
+  "key": {
+    "E": {
+      "tag": "forge:ender_pearls"
+    },
+    "M": {
+      "tag": "forge:gems/emerald"
+    },
+    "N": {
+      "item": "excessive_utilities:item_transfer_node"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:item_retrieval_node"
+  },
+  "crystal_ticks": 300
+}

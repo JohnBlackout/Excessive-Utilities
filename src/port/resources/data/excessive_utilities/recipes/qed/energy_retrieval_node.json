@@ -1,0 +1,23 @@
+{
+  "type": "excessive_utilities:qed",
+  "pattern": [
+    " E ",
+    "NRN",
+    " E "
+  ],
+  "key": {
+    "E": {
+      "tag": "forge:ender_pearls"
+    },
+    "N": {
+      "item": "excessive_utilities:energy_transfer_node"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:energy_retrieval_node"
+  },
+  "crystal_ticks": 300
+}

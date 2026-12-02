@@ -15,7 +15,8 @@ object ModRegistries {
 			ModLootModifiers.LOOT_MODIFIER_REGISTRY,
 			ModRecipeSerializers.SERIALIZER_REGISTRY,
 			ModRecipeTypes.RECIPE_TYPE_REGISTRY,
-			ModMobEffects.EFFECT_REGISTRY
+			ModMobEffects.EFFECT_REGISTRY,
+			ModEntityTypes.ENTITY_TYPE_REGISTRY
 		)
 
 		for (registry in registries) {

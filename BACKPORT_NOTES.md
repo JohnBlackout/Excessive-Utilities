@@ -234,3 +234,19 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
     ChestLidController) + `ChestLidRenderer`. Their blockstates are overridden in `src/port/resources/assets` to point at
     body-only models; the lid models are loaded with ModelEvent.RegisterAdditional. build.gradle drops the src/main or
     src/generated copy of any asset that src/port/resources also has.
+- Stage 2.6: logistics.
+  * Transfer Pipe (wrench toggles a side: Pipe Wrench, `forge:tools/wrench`, `forge:wrenches`), Item/Fluid/Energy Transfer and
+    Retrieval Nodes (`block_entity/transfer_node`): ping search (random, depth-first, breadth-first), upgrades (speed, stack,
+    creative, world interaction, search, pseudo round robin, Ender Transmitter/Receiver). Capabilities through `util/Caps`.
+    Node particles are sent by the server (`sendParticles`) instead of a packet. Node screens show the ping position; the fluid
+    node shows its buffer (fluid id + amount synced as data).
+  * World Interaction Upgrade recipes: `WorldInteractionItemRecipe` / `WorldInteractionFluidRecipe` (JSON `on`, `adjacent`,
+    `behind`: block id or `#tag`); converter maps `c:` tags.
+  * Item and Fluid Filters: data in the stack NBT (`Filter.Items`, `Filter.Flags`); `menu/filter` with vanilla menu buttons.
+  * Ender Transmitter/Receiver: frequency in the stack NBT; name set through `ConfigureEnderFrequencyPacket` (c2s);
+    `EnderFrequencyNetwork` rebuilt in memory as receivers load (the original saved nothing either).
+  * Wireless FE Battery/Transmitter: network per owner, in memory, filled as batteries load. The transmitter caches positions,
+    not handlers.
+  * Flat Transfer Nodes: `FlatTransferNodeEntity` (+ renderer, menu); right-click with a wrench/flat node opens the filter,
+    left-click removes it. Unlike the original, the filter in its slot is applied.
+  * Transfer Filter, Transfer Pipe Filter and Indexer are unfinished in the original: plain blocks, hidden.

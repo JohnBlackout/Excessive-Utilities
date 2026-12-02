@@ -6,6 +6,9 @@ import dev.aaronhowser.mods.excessive_utilities.item.BedrockiumIngotItem
 import dev.aaronhowser.mods.excessive_utilities.item.CompoundBowItem
 import dev.aaronhowser.mods.excessive_utilities.item.MagicalAppleItem
 import dev.aaronhowser.mods.excessive_utilities.item.SpeedUpgradeItem
+import dev.aaronhowser.mods.excessive_utilities.item.EnderFrequencyItem
+import dev.aaronhowser.mods.excessive_utilities.item.FlatTransferNodeItem
+import dev.aaronhowser.mods.excessive_utilities.item.filter.FilterItem
 import dev.aaronhowser.mods.excessive_utilities.item.PaintbrushItem
 import dev.aaronhowser.mods.excessive_utilities.item.DestructionWandItem
 import dev.aaronhowser.mods.excessive_utilities.item.BuildersWandItem
@@ -150,10 +153,24 @@ object ModItems {
 	val PSEUDO_ROUND_ROBIN_UPGRADE = basic("pseudo_round_robin_upgrade")
 	val CREATIVE_UPGRADE = basic("creative_upgrade")
 
+	// Logistics (stage 2.6)
+	val ITEM_FILTER: RegistryObject<Item> =
+		ITEM_REGISTRY.register("item_filter") { FilterItem(isFluidFilter = false, Item.Properties().stacksTo(1)) }
+	val FLUID_FILTER: RegistryObject<Item> =
+		ITEM_REGISTRY.register("fluid_filter") { FilterItem(isFluidFilter = true, Item.Properties().stacksTo(1)) }
+	val FLAT_TRANSFER_NODE_ITEMS: RegistryObject<Item> =
+		ITEM_REGISTRY.register("flat_transfer_node_items") { FlatTransferNodeItem(Item.Properties().stacksTo(16), isItemNode = true) }
+	val FLAT_TRANSFER_NODE_FLUIDS: RegistryObject<Item> =
+		ITEM_REGISTRY.register("flat_transfer_node_fluids") { FlatTransferNodeItem(Item.Properties().stacksTo(16), isItemNode = false) }
+	val ENDER_TRANSMITTER: RegistryObject<Item> =
+		ITEM_REGISTRY.register("ender_transmitter") { EnderFrequencyItem(EnderFrequencyItem.Role.TRANSMITTER, Item.Properties()) }
+	val ENDER_RECEIVER: RegistryObject<Item> =
+		ITEM_REGISTRY.register("ender_receiver") { EnderFrequencyItem(EnderFrequencyItem.Role.RECEIVER, Item.Properties()) }
+
 	// Items the original author tags excessive_utilities:not_yet_implemented. They exist but are
 	// hidden from the creative tab. (Hardcoded until tags are ported.)
 	// Block items of blocks the original also leaves unfinished, by id
-	val NOT_YET_IMPLEMENTED_BLOCK_ITEMS: Set<String> = emptySet()
+	val NOT_YET_IMPLEMENTED_BLOCK_ITEMS: Set<String> = setOf("transfer_filter", "transfer_pipe_filter", "indexer")
 
 	val NOT_YET_IMPLEMENTED: Set<RegistryObject<Item>> = setOf(
 		PRECISION_SHEARS,

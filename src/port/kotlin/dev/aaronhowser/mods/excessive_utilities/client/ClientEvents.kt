@@ -26,6 +26,8 @@ import net.minecraftforge.fluids.FluidStack
 import dev.aaronhowser.mods.excessive_utilities.client.render.GridPowerOverlay
 import dev.aaronhowser.mods.excessive_utilities.client.render.ManualMillBER
 import dev.aaronhowser.mods.excessive_utilities.client.render.ChestLidRenderer
+import dev.aaronhowser.mods.excessive_utilities.client.render.FlatTransferNodeRenderer
+import dev.aaronhowser.mods.excessive_utilities.registry.ModEntityTypes
 import net.minecraftforge.client.event.ModelEvent
 import dev.aaronhowser.mods.excessive_utilities.registry.ModBlockEntityTypes
 import net.minecraftforge.client.event.EntityRenderersEvent
@@ -43,6 +45,7 @@ object ClientEvents {
 			event.registerBlockEntityRenderer(ModBlockEntityTypes.MANUAL_MILL.get()) { context -> ManualMillBER(context) }
 			event.registerBlockEntityRenderer(ModBlockEntityTypes.TRASH_CAN.get()) { context -> ChestLidRenderer(context) }
 			event.registerBlockEntityRenderer(ModBlockEntityTypes.PLAYER_CHEST.get()) { context -> ChestLidRenderer(context) }
+			event.registerEntityRenderer(ModEntityTypes.FLAT_TRANSFER_NODE.get()) { context -> FlatTransferNodeRenderer(context) }
 		}
 		modBus.addListener { event: ModelEvent.RegisterAdditional ->
 			ChestLidRenderer.LID_MODELS.forEach { event.register(it) }

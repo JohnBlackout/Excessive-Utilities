@@ -1,0 +1,23 @@
+{
+  "type": "excessive_utilities:qed",
+  "pattern": [
+    "ETE",
+    "QEQ",
+    "ETE"
+  ],
+  "key": {
+    "E": {
+      "tag": "forge:ender_pearls"
+    },
+    "Q": {
+      "tag": "forge:gems/quartz"
+    },
+    "T": {
+      "item": "minecraft:redstone_torch"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:ender_transmitter"
+  },
+  "crystal_ticks": 300
+}

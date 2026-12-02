@@ -3,6 +3,11 @@ package dev.aaronhowser.mods.excessive_utilities.registry
 import dev.aaronhowser.mods.excessive_utilities.block_entity.FilingCabinetBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.PeacefulTableBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.QedBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.transfer_node.EnergyTransferNodeBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.transfer_node.FluidTransferNodeBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.transfer_node.ItemTransferNodeBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.wireless.WirelessFeBatteryBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.wireless.WirelessFeTransmitterBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.storage.PlayerChestBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.mechanical.MechanicalMinerBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.mechanical.MechanicalUserBlockEntity
@@ -281,6 +286,33 @@ object ModBlockEntityTypes {
 		"player_chest",
 		BlockEntityType.BlockEntitySupplier { pos, state -> PlayerChestBlockEntity(pos, state) },
 		ModBlocks.PLAYER_CHEST
+	)
+
+	// Logistics (stage 2.6)
+	val ITEM_TRANSFER_NODE: RegistryObject<BlockEntityType<ItemTransferNodeBlockEntity>> = register<ItemTransferNodeBlockEntity>(
+		"item_transfer_node",
+		BlockEntityType.BlockEntitySupplier { pos, state -> ItemTransferNodeBlockEntity(pos, state) },
+		ModBlocks.ITEM_TRANSFER_NODE, ModBlocks.ITEM_RETRIEVAL_NODE
+	)
+	val FLUID_TRANSFER_NODE: RegistryObject<BlockEntityType<FluidTransferNodeBlockEntity>> = register<FluidTransferNodeBlockEntity>(
+		"fluid_transfer_node",
+		BlockEntityType.BlockEntitySupplier { pos, state -> FluidTransferNodeBlockEntity(pos, state) },
+		ModBlocks.FLUID_TRANSFER_NODE, ModBlocks.FLUID_RETRIEVAL_NODE
+	)
+	val ENERGY_TRANSFER_NODE: RegistryObject<BlockEntityType<EnergyTransferNodeBlockEntity>> = register<EnergyTransferNodeBlockEntity>(
+		"energy_transfer_node",
+		BlockEntityType.BlockEntitySupplier { pos, state -> EnergyTransferNodeBlockEntity(pos, state) },
+		ModBlocks.ENERGY_TRANSFER_NODE, ModBlocks.ENERGY_RETRIEVAL_NODE
+	)
+	val WIRELESS_FE_BATTERY: RegistryObject<BlockEntityType<WirelessFeBatteryBlockEntity>> = register<WirelessFeBatteryBlockEntity>(
+		"wireless_fe_battery",
+		BlockEntityType.BlockEntitySupplier { pos, state -> WirelessFeBatteryBlockEntity(pos, state) },
+		ModBlocks.WIRELESS_FE_BATTERY
+	)
+	val WIRELESS_FE_TRANSMITTER: RegistryObject<BlockEntityType<WirelessFeTransmitterBlockEntity>> = register<WirelessFeTransmitterBlockEntity>(
+		"wireless_fe_transmitter",
+		BlockEntityType.BlockEntitySupplier { pos, state -> WirelessFeTransmitterBlockEntity(pos, state) },
+		ModBlocks.WIRELESS_FE_TRANSMITTER
 	)
 
 }

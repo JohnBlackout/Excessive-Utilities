@@ -3,6 +3,7 @@ package dev.aaronhowser.mods.excessive_utilities.packet
 import dev.aaronhowser.mods.aaron.packet.AaronPacketRegistrar
 import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
 import dev.aaronhowser.mods.excessive_utilities.packet.server_to_client.UpdateGridPowerPacket
+import dev.aaronhowser.mods.excessive_utilities.packet.client_to_server.ConfigureEnderFrequencyPacket
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent
 import net.minecraftforge.network.NetworkRegistry
 import net.minecraftforge.network.simple.SimpleChannel
@@ -31,6 +32,14 @@ object ModPacketHandler : AaronPacketRegistrar() {
 			{ packet, buffer -> packet.encode(buffer) },
 			{ buffer -> UpdateGridPowerPacket.decode(buffer) },
 			{ packet, context -> packet.receiveOnClient(context) }
+		)
+
+		CHANNEL.registerMessage(
+			++i,
+			ConfigureEnderFrequencyPacket::class.java,
+			{ packet, buffer -> packet.encode(buffer) },
+			{ buffer -> ConfigureEnderFrequencyPacket.decode(buffer) },
+			{ packet, context -> packet.receiveOnServer(context) }
 		)
 	}
 

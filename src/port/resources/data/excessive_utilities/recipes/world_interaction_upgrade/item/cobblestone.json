@@ -1,0 +1,11 @@
+{
+  "type": "excessive_utilities:world_interaction_item",
+  "on": "#forge:cobblestone",
+  "adjacent": [
+    "minecraft:water",
+    "minecraft:lava"
+  ],
+  "output": {
+    "item": "minecraft:cobblestone"
+  }
+}

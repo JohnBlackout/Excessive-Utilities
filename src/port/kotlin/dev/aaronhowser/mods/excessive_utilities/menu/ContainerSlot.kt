@@ -5,7 +5,7 @@ import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.ItemStack
 
 /** Slot that asks its container whether an item may be placed (1.20.1's Slot#mayPlace always says yes). */
-class ContainerSlot(
+open class ContainerSlot(
 	private val slotContainer: Container,
 	private val slotIndex: Int,
 	x: Int,

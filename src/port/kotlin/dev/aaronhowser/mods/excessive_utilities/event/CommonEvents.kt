@@ -12,6 +12,8 @@ import net.minecraftforge.event.level.BlockEvent
 import net.minecraftforge.eventbus.api.IEventBus
 import net.minecraftforge.eventbus.api.EventPriority
 import dev.aaronhowser.mods.excessive_utilities.util.ItemCatcher
+import dev.aaronhowser.mods.excessive_utilities.entity.FlatTransferNodeEntity
+import net.minecraftforge.event.entity.player.PlayerInteractEvent
 import net.minecraftforge.event.TagsUpdatedEvent
 import net.minecraftforge.event.entity.living.MobSpawnEvent
 import dev.aaronhowser.mods.excessive_utilities.block.SpawnBlockerRegistry
@@ -29,6 +31,8 @@ object CommonEvents {
 	fun registerForgeBus(forgeBus: IEventBus) {
 		forgeBus.addListener(::onEntityJoinLevel)
 		forgeBus.addListener(EventPriority.HIGHEST, false, EntityJoinLevelEvent::class.java) { ItemCatcher.onEntityJoin(it) }
+		forgeBus.addListener(EventPriority.NORMAL, false, PlayerInteractEvent.RightClickBlock::class.java) { FlatTransferNodeEntity.handleRightClickBlock(it) }
+		forgeBus.addListener(EventPriority.NORMAL, false, PlayerInteractEvent.LeftClickBlock::class.java) { FlatTransferNodeEntity.handleLeftClickBlock(it) }
 		forgeBus.addListener(::afterServerTick)
 		forgeBus.addListener { _: TagsUpdatedEvent -> CrusherRecipe.clearOreCache() }
 		forgeBus.addListener { event: MobSpawnEvent.SpawnPlacementCheck -> SpawnBlockerRegistry.handleSpawnEvent(event) }

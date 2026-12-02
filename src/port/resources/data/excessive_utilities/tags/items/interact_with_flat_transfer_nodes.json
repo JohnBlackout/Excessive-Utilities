@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "excessive_utilities:pipe_wrench",
+    "excessive_utilities:flat_transfer_node_items",
+    "excessive_utilities:flat_transfer_node_fluids",
+    {
+      "id": "#forge:tools/wrench",
+      "required": false
+    },
+    {
+      "id": "#forge:wrenches",
+      "required": false
+    }
+  ]
+}

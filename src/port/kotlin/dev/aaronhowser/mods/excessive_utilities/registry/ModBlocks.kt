@@ -36,6 +36,10 @@ import dev.aaronhowser.mods.excessive_utilities.block.RedOrchidBlock
 import dev.aaronhowser.mods.excessive_utilities.block.RedstoneLanternBlock
 import dev.aaronhowser.mods.excessive_utilities.block.FilingCabinetBlock
 import dev.aaronhowser.mods.excessive_utilities.block.PeacefulTableBlock
+import dev.aaronhowser.mods.excessive_utilities.block.transfer.TransferNodeBlock
+import dev.aaronhowser.mods.excessive_utilities.block.transfer.TransferPipeBlock
+import dev.aaronhowser.mods.excessive_utilities.block.wireless.WirelessFeBatteryBlock
+import dev.aaronhowser.mods.excessive_utilities.block.wireless.WirelessFeTransmitterBlock
 import dev.aaronhowser.mods.excessive_utilities.block.MechanicalInteractorBlock
 import dev.aaronhowser.mods.excessive_utilities.block.qed.EnderFluxCrystalBlock
 import dev.aaronhowser.mods.excessive_utilities.block.qed.QedBlock
@@ -188,6 +192,30 @@ object ModBlocks {
 		registerBlock("mechanical_miner") { MechanicalInteractorBlock { ModBlockEntityTypes.MECHANICAL_MINER.get() } }
 	val MECHANICAL_USER: RegistryObject<MechanicalInteractorBlock> =
 		registerBlock("mechanical_user") { MechanicalInteractorBlock { ModBlockEntityTypes.MECHANICAL_USER.get() } }
+
+	// Logistics (stage 2.6)
+
+	val TRANSFER_PIPE: RegistryObject<TransferPipeBlock> = registerBlock("transfer_pipe") { TransferPipeBlock() }
+	val ITEM_TRANSFER_NODE: RegistryObject<TransferNodeBlock> =
+		registerBlock("item_transfer_node") { TransferNodeBlock(TransferNodeBlock.Type.ITEM, isRetrieval = false) }
+	val FLUID_TRANSFER_NODE: RegistryObject<TransferNodeBlock> =
+		registerBlock("fluid_transfer_node") { TransferNodeBlock(TransferNodeBlock.Type.FLUID, isRetrieval = false) }
+	val ENERGY_TRANSFER_NODE: RegistryObject<TransferNodeBlock> =
+		registerBlock("energy_transfer_node") { TransferNodeBlock(TransferNodeBlock.Type.ENERGY, isRetrieval = false) }
+	val ITEM_RETRIEVAL_NODE: RegistryObject<TransferNodeBlock> =
+		registerBlock("item_retrieval_node") { TransferNodeBlock(TransferNodeBlock.Type.ITEM, isRetrieval = true) }
+	val FLUID_RETRIEVAL_NODE: RegistryObject<TransferNodeBlock> =
+		registerBlock("fluid_retrieval_node") { TransferNodeBlock(TransferNodeBlock.Type.FLUID, isRetrieval = true) }
+	val ENERGY_RETRIEVAL_NODE: RegistryObject<TransferNodeBlock> =
+		registerBlock("energy_retrieval_node") { TransferNodeBlock(TransferNodeBlock.Type.ENERGY, isRetrieval = true) }
+
+	// Unfinished in the original too (not_yet_implemented): plain blocks, hidden from the creative tab
+	val TRANSFER_FILTER: RegistryObject<Block> = registerBlock("transfer_filter") { Block(BlockBehaviour.Properties.of().strength(1.5f)) }
+	val TRANSFER_PIPE_FILTER: RegistryObject<Block> = registerBlock("transfer_pipe_filter") { Block(BlockBehaviour.Properties.of().strength(0.5f).noOcclusion()) }
+	val INDEXER: RegistryObject<Block> = registerBlock("indexer") { Block(BlockBehaviour.Properties.of().strength(1.5f)) }
+
+	val WIRELESS_FE_BATTERY: RegistryObject<WirelessFeBatteryBlock> = registerBlock("wireless_fe_battery") { WirelessFeBatteryBlock() }
+	val WIRELESS_FE_TRANSMITTER: RegistryObject<WirelessFeTransmitterBlock> = registerBlock("wireless_fe_transmitter") { WirelessFeTransmitterBlock() }
 
 	// Metal and decorative blocks
 

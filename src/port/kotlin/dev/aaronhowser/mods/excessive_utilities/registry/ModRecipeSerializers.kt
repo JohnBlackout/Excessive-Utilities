@@ -6,6 +6,8 @@ import dev.aaronhowser.mods.excessive_utilities.recipe.machine.CrusherRecipe
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.EnchanterRecipe
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.ResonatorRecipe
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.QedRecipe
+import dev.aaronhowser.mods.excessive_utilities.recipe.machine.WorldInteractionItemRecipe
+import dev.aaronhowser.mods.excessive_utilities.recipe.machine.WorldInteractionFluidRecipe
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.generator_fuel.ItemAndFluidFuelRecipe
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.generator_fuel.MagmaticFuelRecipe
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.generator_fuel.SingleItemFuelRecipe
@@ -31,6 +33,10 @@ object ModRecipeSerializers {
 		SERIALIZER_REGISTRY.register("resonator") { ResonatorRecipe.Serializer() }
 	val QED: RegistryObject<RecipeSerializer<QedRecipe>> =
 		SERIALIZER_REGISTRY.register("qed") { QedRecipe.Serializer() }
+	val WORLD_INTERACTION_ITEM: RegistryObject<RecipeSerializer<WorldInteractionItemRecipe>> =
+		SERIALIZER_REGISTRY.register("world_interaction_item") { WorldInteractionItemRecipe.Serializer() }
+	val WORLD_INTERACTION_FLUID: RegistryObject<RecipeSerializer<WorldInteractionFluidRecipe>> =
+		SERIALIZER_REGISTRY.register("world_interaction_fluid") { WorldInteractionFluidRecipe.Serializer() }
 
 	// Generator fuels
 	val SINGLE_ITEM_FUEL: RegistryObject<RecipeSerializer<SingleItemFuelRecipe>> =

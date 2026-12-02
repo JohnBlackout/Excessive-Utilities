@@ -1,0 +1,11 @@
+{
+  "type": "excessive_utilities:world_interaction_item",
+  "on": "#forge:stone",
+  "behind": "minecraft:water",
+  "adjacent": [
+    "minecraft:lava"
+  ],
+  "output": {
+    "item": "minecraft:stone"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "excessive_utilities:world_interaction_item",
+  "on": "minecraft:soul_soil",
+  "adjacent": [
+    "minecraft:blue_ice",
+    "minecraft:lava"
+  ],
+  "output": {
+    "item": "minecraft:basalt"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "excessive_utilities:qed",
+  "pattern": [
+    " E ",
+    "NDN",
+    " E "
+  ],
+  "key": {
+    "D": {
+      "tag": "forge:gems/diamond"
+    },
+    "E": {
+      "tag": "forge:ender_pearls"
+    },
+    "N": {
+      "item": "excessive_utilities:fluid_transfer_node"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:fluid_retrieval_node"
+  },
+  "crystal_ticks": 300
+}

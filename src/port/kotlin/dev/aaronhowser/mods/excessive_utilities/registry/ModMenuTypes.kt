@@ -25,6 +25,14 @@ import dev.aaronhowser.mods.excessive_utilities.menu.single_fluid_generator.Sing
 import dev.aaronhowser.mods.excessive_utilities.menu.single_item_generator.SingleItemGeneratorMenu
 import dev.aaronhowser.mods.excessive_utilities.menu.single_item_generator.SingleItemGeneratorScreen
 import net.minecraft.client.gui.screens.MenuScreens
+import dev.aaronhowser.mods.excessive_utilities.menu.FlatTransferNodeMenu
+import dev.aaronhowser.mods.excessive_utilities.menu.FlatTransferNodeScreen
+import dev.aaronhowser.mods.excessive_utilities.menu.ender_frequency.EnderFrequencyMenu
+import dev.aaronhowser.mods.excessive_utilities.menu.ender_frequency.EnderFrequencyScreen
+import dev.aaronhowser.mods.excessive_utilities.menu.filter.FilterMenu
+import dev.aaronhowser.mods.excessive_utilities.menu.filter.FilterScreen
+import dev.aaronhowser.mods.excessive_utilities.menu.transfer_node.TransferNodeMenu
+import dev.aaronhowser.mods.excessive_utilities.menu.transfer_node.TransferNodeScreen
 import net.minecraft.world.inventory.MenuType
 import net.minecraftforge.common.extensions.IForgeMenuType
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent
@@ -51,6 +59,29 @@ object ModMenuTypes : AaronMenuTypesRegistry() {
 	val QED: RegistryObject<MenuType<QedMenu>> = register("qed") { id, inventory -> QedMenu(id, inventory) }
 	val MECHANICAL_MINER: RegistryObject<MenuType<MechanicalMinerMenu>> = register("mechanical_miner") { id, inventory -> MechanicalMinerMenu(id, inventory) }
 	val MECHANICAL_USER: RegistryObject<MenuType<MechanicalUserMenu>> = register("mechanical_user") { id, inventory -> MechanicalUserMenu(id, inventory) }
+
+	// Logistics (stage 2.6)
+	val ITEM_TRANSFER_NODE: RegistryObject<MenuType<TransferNodeMenu>> = MENU_TYPE_REGISTRY.register("item_transfer_node") {
+		IForgeMenuType.create<TransferNodeMenu> { id, inventory, _ -> TransferNodeMenu.client(TransferNodeMenu.Kind.ITEM, id, inventory) }
+	}
+	val FLUID_TRANSFER_NODE: RegistryObject<MenuType<TransferNodeMenu>> = MENU_TYPE_REGISTRY.register("fluid_transfer_node") {
+		IForgeMenuType.create<TransferNodeMenu> { id, inventory, _ -> TransferNodeMenu.client(TransferNodeMenu.Kind.FLUID, id, inventory) }
+	}
+	val ENERGY_TRANSFER_NODE: RegistryObject<MenuType<TransferNodeMenu>> = MENU_TYPE_REGISTRY.register("energy_transfer_node") {
+		IForgeMenuType.create<TransferNodeMenu> { id, inventory, _ -> TransferNodeMenu.client(TransferNodeMenu.Kind.ENERGY, id, inventory) }
+	}
+	val ITEM_FILTER: RegistryObject<MenuType<FilterMenu>> = MENU_TYPE_REGISTRY.register("item_filter") {
+		IForgeMenuType.create<FilterMenu> { id, inventory, data -> FilterMenu.fromNetwork(id, inventory, data) }
+	}
+	val FLUID_FILTER: RegistryObject<MenuType<FilterMenu>> = MENU_TYPE_REGISTRY.register("fluid_filter") {
+		IForgeMenuType.create<FilterMenu> { id, inventory, data -> FilterMenu.fromNetwork(id, inventory, data) }
+	}
+	val ENDER_FREQUENCY: RegistryObject<MenuType<EnderFrequencyMenu>> = MENU_TYPE_REGISTRY.register("ender_frequency") {
+		IForgeMenuType.create<EnderFrequencyMenu> { id, inventory, data -> EnderFrequencyMenu.fromNetwork(id, inventory, data) }
+	}
+	val FLAT_TRANSFER_NODE: RegistryObject<MenuType<FlatTransferNodeMenu>> = MENU_TYPE_REGISTRY.register("flat_transfer_node") {
+		IForgeMenuType.create<FlatTransferNodeMenu> { id, inventory, data -> FlatTransferNodeMenu.fromNetwork(id, inventory, data) }
+	}
 
 	val SINGLE_SLOT: RegistryObject<MenuType<SingleSlotMenu>> = register("single_slot") { id, inventory -> SingleSlotMenu(id, inventory) }
 
@@ -83,6 +114,13 @@ object ModMenuTypes : AaronMenuTypesRegistry() {
 			MenuScreens.register(QED.get()) { menu, inventory, title -> QedScreen(menu, inventory, title) }
 			MenuScreens.register(MECHANICAL_MINER.get()) { menu, inventory, title -> MechanicalMinerScreen(menu, inventory, title) }
 			MenuScreens.register(MECHANICAL_USER.get()) { menu, inventory, title -> MechanicalUserScreen(menu, inventory, title) }
+			MenuScreens.register(ITEM_TRANSFER_NODE.get()) { menu, inventory, title -> TransferNodeScreen(menu, inventory, title) }
+			MenuScreens.register(FLUID_TRANSFER_NODE.get()) { menu, inventory, title -> TransferNodeScreen(menu, inventory, title) }
+			MenuScreens.register(ENERGY_TRANSFER_NODE.get()) { menu, inventory, title -> TransferNodeScreen(menu, inventory, title) }
+			MenuScreens.register(ITEM_FILTER.get()) { menu, inventory, title -> FilterScreen(menu, inventory, title) }
+			MenuScreens.register(FLUID_FILTER.get()) { menu, inventory, title -> FilterScreen(menu, inventory, title) }
+			MenuScreens.register(ENDER_FREQUENCY.get()) { menu, inventory, title -> EnderFrequencyScreen(menu, inventory, title) }
+			MenuScreens.register(FLAT_TRANSFER_NODE.get()) { menu, inventory, title -> FlatTransferNodeScreen(menu, inventory, title) }
 		}
 	}
 

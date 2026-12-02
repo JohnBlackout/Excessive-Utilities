@@ -1,0 +1,23 @@
+{
+  "type": "excessive_utilities:qed",
+  "pattern": [
+    "ERE",
+    "QEQ",
+    "EQE"
+  ],
+  "key": {
+    "E": {
+      "tag": "forge:ender_pearls"
+    },
+    "Q": {
+      "tag": "forge:gems/quartz"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:ender_receiver"
+  },
+  "crystal_ticks": 300
+}
