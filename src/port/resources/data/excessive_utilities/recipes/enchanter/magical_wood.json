@@ -2,7 +2,7 @@
   "type": "excessive_utilities:enchanter",
   "left": {
     "ingredient": {
-      "item": "minecraft:bookshelf"
+      "tag": "forge:bookshelves"
     },
     "count": 1
   },

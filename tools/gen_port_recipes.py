@@ -48,7 +48,7 @@ TAGS = {
     'c:soul_sands': {'item': 'minecraft:soul_sand'}, 'c:glowstones': {'item': 'minecraft:glowstone'},
     'c:pistons': {'item': 'minecraft:piston'}, 'c:fences/nether_brick': {'item': 'minecraft:nether_brick_fence'},
     'c:bricks': {'item': 'minecraft:brick'}, 'c:player_workstations/crafting_tables': {'item': 'minecraft:crafting_table'},
-    'c:bookshelves': {'item': 'minecraft:bookshelf'}, 'c:storage_blocks/bone_meal': {'item': 'minecraft:bone_block'},
+    'c:bookshelves': 'forge:bookshelves', 'c:storage_blocks/bone_meal': {'item': 'minecraft:bone_block'},
 }
 # Pink things for the Pink Generator (Forge 1.20.1 has no "dyed" tags)
 PINK_ITEMS = [f'minecraft:pink_{t}' for t in (
