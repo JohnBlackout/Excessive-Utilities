@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 
 /** Throw it; it comes back. Only one in the air per boomerang (NBT: Thrown = the entity's UUID). */
-class MagicalBoomerangItem(properties: Properties = Properties().stacksTo(1)) : Item(properties) {
+class MagicalBoomerangItem(properties: Item.Properties = Item.Properties().stacksTo(1)) : Item(properties) {
 
 	override fun use(level: Level, player: Player, usedHand: InteractionHand): InteractionResultHolder<ItemStack> {
 		val stack = player.getItemInHand(usedHand)

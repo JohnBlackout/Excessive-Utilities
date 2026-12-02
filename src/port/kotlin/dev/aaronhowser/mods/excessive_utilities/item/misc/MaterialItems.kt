@@ -46,7 +46,7 @@ import net.minecraftforge.server.ServerLifecycleHooks
 import java.util.UUID
 
 /** Furnace fuel that burns 8x longer while its owner's Grid Power can spare 4 GP. */
-class RedCoalItem(properties: Properties = Properties()) : Item(properties) {
+class RedCoalItem(properties: Item.Properties = Item.Properties()) : Item(properties) {
 
 	override fun inventoryTick(stack: ItemStack, level: Level, entity: Entity, slotId: Int, isSelected: Boolean) {
 		if (!level.isClientSide && stack.tag?.hasUUID(OWNER_NBT) != true) stack.orCreateTag.putUUID(OWNER_NBT, entity.uuid)
@@ -89,7 +89,7 @@ class RedCoalItem(properties: Properties = Properties()) : Item(properties) {
 }
 
 /** Right-click to take in a soul fragment: more max health. */
-class SoulFragmentItem(properties: Properties = Properties()) : Item(properties) {
+class SoulFragmentItem(properties: Item.Properties = Item.Properties()) : Item(properties) {
 
 	override fun use(level: Level, player: Player, usedHand: InteractionHand): InteractionResultHolder<ItemStack> {
 		val stack = player.getItemInHand(usedHand)
@@ -121,7 +121,7 @@ class SoulFragmentItem(properties: Properties = Properties()) : Item(properties)
 }
 
 /** Turns dirt into Cursed Earth, and a vanilla spawner into a Resturbed Mob Spawner item. */
-class DropOfEvilItem(properties: Properties = Properties()) : Item(properties) {
+class DropOfEvilItem(properties: Item.Properties = Item.Properties()) : Item(properties) {
 
 	override fun useOn(context: UseOnContext): InteractionResult {
 		val level = context.level as? ServerLevel ?: return InteractionResult.SUCCESS
@@ -149,7 +149,7 @@ class DropOfEvilItem(properties: Properties = Properties()) : Item(properties) {
 }
 
 /** Each Opinium Core tier is crafted from the one before; the Kikoku needs the last. NBT: OpiniumTier. */
-class OpiniumCoreItem(properties: Properties = Properties()) : Item(properties) {
+class OpiniumCoreItem(properties: Item.Properties = Item.Properties()) : Item(properties) {
 
 	enum class Tier(val id: String, val center: () -> ItemStack, val outer: () -> ItemStack) {
 		PATHETIC("pathetic", { ItemStack(Items.IRON_BLOCK) }, { ItemStack(ModItems.RED_COAL.get()) }),
@@ -190,7 +190,7 @@ class OpiniumCoreItem(properties: Properties = Properties()) : Item(properties) 
 }
 
 /** Right-click to tear a soul fragment out of yourself (lowers your max health). */
-class EthericSwordItem(properties: Properties = Properties().stacksTo(1).setNoRepair()) :
+class EthericSwordItem(properties: Item.Properties = Item.Properties().stacksTo(1).setNoRepair()) :
 	SwordItem(UnstableTier, 3, -2.4f, properties) {
 
 	override fun use(level: Level, player: Player, usedHand: InteractionHand): InteractionResultHolder<ItemStack> {
@@ -210,11 +210,11 @@ class EthericSwordItem(properties: Properties = Properties().stacksTo(1).setNoRe
 }
 
 /** Rends the souls of what it hits (see SoulRendHandler). */
-class KikokuItem(properties: Properties = Properties().stacksTo(1).setNoRepair()) :
+class KikokuItem(properties: Item.Properties = Item.Properties().stacksTo(1).setNoRepair()) :
 	SwordItem(OpiniumTier, -1, -2.4f, properties)
 
 /** Dropped by a Warden when it digs back down. */
-class WardensWakeItem(properties: Properties = Properties()) : Item(properties) {
+class WardensWakeItem(properties: Item.Properties = Item.Properties()) : Item(properties) {
 	override fun appendHoverText(stack: ItemStack, level: Level?, tooltip: MutableList<Component>, flag: TooltipFlag) {
 		tooltip += Component.translatable("tooltip.excessive_utilities.wardens_wake").withStyle { it.withColor(0x00D7D8) }
 	}
@@ -236,7 +236,7 @@ class WardensWakeItem(properties: Properties = Properties()) : Item(properties) 
  * Furnace fuel powered by FE: each burn costs heatingCoilBurnCost FE instead of the item. The furnace keeps the coil as
  * its "remaining item" (1.21 uses a mixin on the furnace).
  */
-class HeatingCoilItem(properties: Properties = Properties().stacksTo(1)) : Item(properties) {
+class HeatingCoilItem(properties: Item.Properties = Item.Properties().stacksTo(1)) : Item(properties) {
 
 	override fun getBurnTime(stack: ItemStack, recipeType: RecipeType<*>?): Int {
 		if (recipeType != null && recipeType != RecipeType.SMELTING) return 0

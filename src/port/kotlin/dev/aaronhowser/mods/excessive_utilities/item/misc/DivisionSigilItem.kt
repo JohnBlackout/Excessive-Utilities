@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.Blocks
  * Right-click an Enchanting Table (activation) or a Beacon (inversion) to check the ritual setup.
  * NBT: RemainingUses (absent = full, 256), Inverted (the Pseudo-Inversion Sigil, endless uses).
  */
-class DivisionSigilItem(properties: Properties = Properties().stacksTo(1).fireResistant()) : Item(properties) {
+class DivisionSigilItem(properties: Item.Properties = Item.Properties().stacksTo(1).fireResistant()) : Item(properties) {
 
 	override fun useOn(context: UseOnContext): InteractionResult {
 		val level = context.level as? ServerLevel ?: return InteractionResult.PASS

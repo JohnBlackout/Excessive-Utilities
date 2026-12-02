@@ -324,3 +324,13 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   DataVersion 1.20.1). The Last Millennium uses the overworld sky effects (the 1.21 data names its own, never registered).
 - Overworld worldgen added via Forge biome modifiers: Red Orchids next to redstone ore, Ender Lilies on outer End islands.
 - Not ported: /tlm command, dimension advancements, the Anvil "infinite enchant stacking" mixin, cursed mob tint.
+
+## Stage 2.10b — JEI and area preview
+
+- JEI plugin: Crusher, Enchanter, Resonator, QED, item / fluid / item+fluid generator fuels (catalysts = the machines and
+  generators). The crafting-table recipe types (unstable, division, snow globe, glass cutter) are ShapedRecipe subclasses
+  and show up as normal crafting. Subtypes by NBT: Opinium Core, Angel Ring, Unstable Ingot, Division Sigil.
+- Magnum Torch / Chandelier: holding one shows the protected area of placed ones (plain line box; 1.21 draws it through
+  walls).
+- Visuals not ported: Angel Ring wings on the player, ring recharge bar, builder/destruction wand preview, the QED /
+  Ender Quarry / Ender Collector / Ender Porcupine block entity renderers.

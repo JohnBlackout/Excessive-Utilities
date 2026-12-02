@@ -62,6 +62,12 @@ object ClientEvents {
 			event.registerBlockEntityRenderer(ModBlockEntityTypes.RAINBOW_GENERATOR.get()) { context ->
 				dev.aaronhowser.mods.excessive_utilities.block_entity.generator.RainbowGeneratorRenderer(context)
 			}
+			event.registerBlockEntityRenderer(ModBlockEntityTypes.MAGNUM_TORCH.get()) { context ->
+				dev.aaronhowser.mods.excessive_utilities.client.render.SpawnBlockerRenderer(context)
+			}
+			event.registerBlockEntityRenderer(ModBlockEntityTypes.CHANDELIER.get()) { context ->
+				dev.aaronhowser.mods.excessive_utilities.client.render.SpawnBlockerRenderer(context)
+			}
 			event.registerEntityRenderer(ModEntityTypes.MAGICAL_BOOMERANG.get()) { context -> MagicalBoomerangRenderer(context) }
 			event.registerEntityRenderer(ModEntityTypes.FLAT_TRANSFER_NODE.get()) { context -> FlatTransferNodeRenderer(context) }
 		}

@@ -23,6 +23,7 @@ import net.minecraft.tags.TagKey
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.inventory.CraftingContainer
 import net.minecraft.world.item.BlockItem
+import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.item.crafting.RecipeSerializer
@@ -148,7 +149,7 @@ class MagicalSnowGlobeBlockEntity(pos: BlockPos, state: BlockState) :
 }
 
 /** Carried around, it checks off the biome types it is taken to (every 10 seconds). */
-class MagicalSnowGlobeBlockItem(properties: Properties) : BlockItem(ModBlocks.MAGICAL_SNOW_GLOBE.get(), properties) {
+class MagicalSnowGlobeBlockItem(properties: Item.Properties) : BlockItem(ModBlocks.MAGICAL_SNOW_GLOBE.get(), properties) {
 
 	override fun inventoryTick(stack: ItemStack, level: Level, entity: Entity, slotId: Int, isSelected: Boolean) {
 		if (level.isClientSide || level.gameTime % 200 != 0L) return

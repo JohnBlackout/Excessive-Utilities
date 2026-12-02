@@ -61,7 +61,7 @@ abstract class HeldRingConsumer(stack: ItemStack, player: Player) : GridPowerCon
 }
 
 /** Charge-based rings (NBT: Charge): they drain while used and recharge otherwise. Work worn or carried. */
-abstract class ChargedRingItem(properties: Properties) : Item(properties), ICurioItem {
+abstract class ChargedRingItem(properties: Item.Properties) : Item(properties), ICurioItem {
 
 	protected abstract fun maxCharge(): Int
 	protected abstract fun rechargeTicks(): Int
@@ -102,7 +102,7 @@ abstract class ChargedRingItem(properties: Properties) : Item(properties), ICuri
 }
 
 /** Hold jump while falling to glide down slowly (10 s, recharges in 5 s). */
-class ChickenWingRingItem(properties: Properties = Properties().stacksTo(1)) : ChargedRingItem(properties) {
+class ChickenWingRingItem(properties: Item.Properties = Item.Properties().stacksTo(1)) : ChargedRingItem(properties) {
 
 	override fun maxCharge(): Int = ServerConfig.CONFIG.chickenWingRingDurationTicks.get()
 	override fun rechargeTicks(): Int = ServerConfig.CONFIG.chickenWingRingRechargeTicks.get()
@@ -123,7 +123,7 @@ class ChickenWingRingItem(properties: Properties = Properties().stacksTo(1)) : C
 }
 
 /** Hold jump in the air to fly upwards for a short while. */
-class FlyingSquidRingItem(properties: Properties = Properties().stacksTo(1)) : ChargedRingItem(properties) {
+class FlyingSquidRingItem(properties: Item.Properties = Item.Properties().stacksTo(1)) : ChargedRingItem(properties) {
 
 	override fun maxCharge(): Int = ServerConfig.CONFIG.flyingSquidRingDurationTicks.get()
 	override fun rechargeTicks(): Int = ServerConfig.CONFIG.flyingSquidRingRechargeTicks.get()
@@ -150,7 +150,7 @@ class FlyingSquidRingItem(properties: Properties = Properties().stacksTo(1)) : C
  * Creative flight while worn in a Curios ring slot and the Grid Power holds. NBT: RingType (the wing style; the wings
  * themselves are not drawn in this port, only the item texture changes).
  */
-class AngelRingItem(properties: Properties = Properties().stacksTo(1)) : Item(properties), ICurioItem {
+class AngelRingItem(properties: Item.Properties = Item.Properties().stacksTo(1)) : Item(properties), ICurioItem {
 
 	enum class Type(val id: String) {
 		INVISIBLE("invisible"), FEATHER("feather"), BUTTERFLY("butterfly"), DEMON("demon"), GOLD("gold"), BAT("bat");

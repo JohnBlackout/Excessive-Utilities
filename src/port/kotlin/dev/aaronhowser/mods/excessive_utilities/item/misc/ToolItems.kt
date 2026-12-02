@@ -39,7 +39,7 @@ import net.minecraftforge.common.util.FakePlayer
  * Hold right-click to water (random-tick) the blocks around where you look. Fill it by right-clicking water.
  * A non-reinforced can used by a fake player breaks. NBT: Water (mB), Broken.
  */
-class WateringCanItem(val isReinforced: Boolean, properties: Properties = Properties().stacksTo(1)) : Item(properties) {
+class WateringCanItem(val isReinforced: Boolean, properties: Item.Properties = Item.Properties().stacksTo(1)) : Item(properties) {
 
 	override fun getUseDuration(stack: ItemStack): Int = Int.MAX_VALUE
 	override fun getUseAnimation(stack: ItemStack): UseAnim = UseAnim.BOW
@@ -158,7 +158,7 @@ class WateringCanItem(val isReinforced: Boolean, properties: Properties = Proper
  * Right-click a mob to carry it, right-click a block to let it out. Golden: passive mobs; Cursed: hostile mobs at half
  * health or less. NBT: Entity (the mob), EntityType (its id; the recipes check it).
  */
-class EntityLassoItem(val canHoldHostileMobs: Boolean, properties: Properties = Properties().stacksTo(1)) : Item(properties) {
+class EntityLassoItem(val canHoldHostileMobs: Boolean, properties: Item.Properties = Item.Properties().stacksTo(1)) : Item(properties) {
 
 	override fun interactLivingEntity(stack: ItemStack, player: Player, target: LivingEntity, usedHand: InteractionHand): InteractionResult {
 		if (player.level().isClientSide || hasEntity(stack) || target !is Mob) return InteractionResult.PASS

@@ -21,7 +21,7 @@ import net.minecraft.world.level.Level
 import java.util.UUID
 
 /** A double chest in your pocket. The items are stored in the world, keyed by the bag's id (NBT: BagId). */
-class BagOfHoldingItem(properties: Properties = Properties().stacksTo(1)) : Item(properties) {
+class BagOfHoldingItem(properties: Item.Properties = Item.Properties().stacksTo(1)) : Item(properties) {
 
 	override fun use(level: Level, player: Player, usedHand: InteractionHand): InteractionResultHolder<ItemStack> {
 		val stack = player.getItemInHand(usedHand)

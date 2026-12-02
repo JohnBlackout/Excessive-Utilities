@@ -21,7 +21,7 @@ import net.minecraftforge.event.entity.player.PlayerEvent
  * Crafted with a Division Sigil it is unstable: it must be used within 10 seconds without leaving the crafting table,
  * or it explodes. Without a countdown it is the stable "Mobius" ingot. NBT: Countdown, CraftedInMenu.
  */
-class UnstableIngotItem(properties: Properties = Properties()) : Item(properties) {
+class UnstableIngotItem(properties: Item.Properties = Item.Properties()) : Item(properties) {
 
 	override fun getMaxStackSize(stack: ItemStack): Int = if (isStable(stack)) super.getMaxStackSize(stack) else 1
 
