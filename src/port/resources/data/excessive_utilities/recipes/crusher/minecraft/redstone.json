@@ -1,0 +1,10 @@
+{
+  "type": "excessive_utilities:crusher",
+  "ingredient": {
+    "tag": "forge:ores/redstone"
+  },
+  "primary_output": {
+    "item": "minecraft:redstone",
+    "count": 8
+  }
+}

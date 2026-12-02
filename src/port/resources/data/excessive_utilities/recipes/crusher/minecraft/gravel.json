@@ -1,0 +1,13 @@
+{
+  "type": "excessive_utilities:crusher",
+  "ingredient": {
+    "tag": "forge:cobblestone"
+  },
+  "primary_output": {
+    "item": "minecraft:gravel"
+  },
+  "secondary_output": {
+    "item": "minecraft:sand"
+  },
+  "secondary_chance": 0.1
+}

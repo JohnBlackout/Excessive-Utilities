@@ -9,6 +9,10 @@ import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.ItemAndFl
 import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.MagmaticGeneratorBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.NetherStarGeneratorBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.generator.SingleInputDataDrivenGeneratorBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.machine.CrusherBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.machine.EUFurnaceBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.machine.EnchanterBlockEntity
+import dev.aaronhowser.mods.excessive_utilities.block_entity.machine.ResonatorBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.mill.CreativeMillBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.mill.DragonEggMillBlockEntity
 import dev.aaronhowser.mods.excessive_utilities.block_entity.mill.FireMillBlockEntity
@@ -159,6 +163,29 @@ object ModBlockEntityTypes {
 		"creative_mill",
 		BlockEntityType.BlockEntitySupplier { pos, state -> CreativeMillBlockEntity(pos, state) },
 		ModBlocks.CREATIVE_MILL
+	)
+
+	// Machines (stage 2.3)
+
+	val CRUSHER: RegistryObject<BlockEntityType<CrusherBlockEntity>> = register<CrusherBlockEntity>(
+		"crusher",
+		BlockEntityType.BlockEntitySupplier { pos, state -> CrusherBlockEntity(pos, state) },
+		ModBlocks.CRUSHER
+	)
+	val FURNACE: RegistryObject<BlockEntityType<EUFurnaceBlockEntity>> = register<EUFurnaceBlockEntity>(
+		"furnace",
+		BlockEntityType.BlockEntitySupplier { pos, state -> EUFurnaceBlockEntity(pos, state) },
+		ModBlocks.FURNACE
+	)
+	val ENCHANTER: RegistryObject<BlockEntityType<EnchanterBlockEntity>> = register<EnchanterBlockEntity>(
+		"enchanter",
+		BlockEntityType.BlockEntitySupplier { pos, state -> EnchanterBlockEntity(pos, state) },
+		ModBlocks.ENCHANTER
+	)
+	val RESONATOR: RegistryObject<BlockEntityType<ResonatorBlockEntity>> = register<ResonatorBlockEntity>(
+		"resonator",
+		BlockEntityType.BlockEntitySupplier { pos, state -> ResonatorBlockEntity(pos, state) },
+		ModBlocks.RESONATOR
 	)
 
 }

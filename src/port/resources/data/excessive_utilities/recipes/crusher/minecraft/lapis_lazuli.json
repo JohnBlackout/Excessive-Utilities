@@ -1,0 +1,10 @@
+{
+  "type": "excessive_utilities:crusher",
+  "ingredient": {
+    "tag": "forge:ores/lapis"
+  },
+  "primary_output": {
+    "item": "minecraft:lapis_lazuli",
+    "count": 8
+  }
+}

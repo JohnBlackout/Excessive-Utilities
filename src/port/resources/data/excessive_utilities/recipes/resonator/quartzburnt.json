@@ -1,0 +1,10 @@
+{
+  "type": "excessive_utilities:resonator",
+  "ingredient": {
+    "item": "minecraft:quartz_block"
+  },
+  "output": {
+    "item": "excessive_utilities:quartzburnt"
+  },
+  "gp_cost": 8.0
+}

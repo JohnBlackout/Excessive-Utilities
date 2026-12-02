@@ -1,0 +1,14 @@
+{
+  "type": "excessive_utilities:crusher",
+  "ingredient": {
+    "tag": "forge:rods/blaze"
+  },
+  "primary_output": {
+    "item": "minecraft:blaze_powder",
+    "count": 2
+  },
+  "secondary_output": {
+    "item": "minecraft:blaze_rod"
+  },
+  "secondary_chance": 0.4
+}

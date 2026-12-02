@@ -191,3 +191,13 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   * GP HUD: `GridPowerOverlay` (RegisterGuiOverlaysEvent) shows usage/capacity while holding a
     `render_gp_while_holding` item or looking at a `render_gp_while_looking_at` block (tags with optional entries).
   * Power Manager item: lists producers and consumers in chat.
+- Stage 2.3: machines (Crusher, Furnace, Enchanter, Resonator).
+  * `block/machine`: `GpDrainBlock` (owner, ticker, drops, opens the screen) and `FacingMachineBlock` (facing + lit/enabled;
+    the property comes from a function because createBlockStateDefinition runs inside the Block constructor).
+  * `block_entity/machine`: `MachineBlockEntity` (energy/item capabilities, output-only item handler), `SimpleMachineBlockEntity`
+    + `EUFurnaceBlockEntity`, `CrusherBlockEntity`, `EnchanterBlockEntity`, `ResonatorBlockEntity`.
+  * Recipes with JSON serializers: `CrusherRecipe`, `EnchanterRecipe` (`CountedIngredient` stands in for SizedIngredient),
+    `ResonatorRecipe`; converter handles them (1.21 `{"id","count"}` stacks -> `{"item","count"}`).
+  * `ProgressArrow` draws the arrow sprites as plain textures.
+  * `util/IntSyncedData`: 1.20.1 sends menu data slots as shorts, so energy above 32767 arrived wrong. Every menu
+    (generators included) now sends each int as two 16-bit slots.

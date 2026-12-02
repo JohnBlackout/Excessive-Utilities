@@ -2,6 +2,9 @@ package dev.aaronhowser.mods.excessive_utilities.registry
 
 import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
 import dev.aaronhowser.mods.excessive_utilities.recipe.KeepPaintbrushRecipe
+import dev.aaronhowser.mods.excessive_utilities.recipe.machine.CrusherRecipe
+import dev.aaronhowser.mods.excessive_utilities.recipe.machine.EnchanterRecipe
+import dev.aaronhowser.mods.excessive_utilities.recipe.machine.ResonatorRecipe
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.generator_fuel.ItemAndFluidFuelRecipe
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.generator_fuel.MagmaticFuelRecipe
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.generator_fuel.SingleItemFuelRecipe
@@ -17,6 +20,14 @@ object ModRecipeSerializers {
 
 	val KEEP_PAINTBRUSH: RegistryObject<RecipeSerializer<KeepPaintbrushRecipe>> =
 		SERIALIZER_REGISTRY.register("keep_paintbrush") { KeepPaintbrushRecipe.Serializer() }
+
+	// Machines
+	val CRUSHER: RegistryObject<RecipeSerializer<CrusherRecipe>> =
+		SERIALIZER_REGISTRY.register("crusher") { CrusherRecipe.Serializer() }
+	val ENCHANTER: RegistryObject<RecipeSerializer<EnchanterRecipe>> =
+		SERIALIZER_REGISTRY.register("enchanter") { EnchanterRecipe.Serializer() }
+	val RESONATOR: RegistryObject<RecipeSerializer<ResonatorRecipe>> =
+		SERIALIZER_REGISTRY.register("resonator") { ResonatorRecipe.Serializer() }
 
 	// Generator fuels
 	val SINGLE_ITEM_FUEL: RegistryObject<RecipeSerializer<SingleItemFuelRecipe>> =

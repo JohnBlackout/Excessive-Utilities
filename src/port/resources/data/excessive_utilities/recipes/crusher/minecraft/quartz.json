@@ -1,0 +1,14 @@
+{
+  "type": "excessive_utilities:crusher",
+  "ingredient": {
+    "tag": "forge:ores/quartz"
+  },
+  "primary_output": {
+    "item": "minecraft:quartz"
+  },
+  "secondary_output": {
+    "item": "minecraft:quartz",
+    "count": 3
+  },
+  "secondary_chance": 0.2
+}

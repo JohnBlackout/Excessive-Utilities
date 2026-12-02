@@ -1,0 +1,20 @@
+{
+  "type": "excessive_utilities:enchanter",
+  "left": {
+    "ingredient": {
+      "tag": "forge:ingots/gold"
+    },
+    "count": 1
+  },
+  "right": {
+    "ingredient": {
+      "tag": "forge:gems/lapis"
+    },
+    "count": 1
+  },
+  "output": {
+    "item": "excessive_utilities:enchanted_ingot"
+  },
+  "fe_per_tick": 40,
+  "ticks": 200
+}

@@ -1,0 +1,10 @@
+{
+  "type": "excessive_utilities:crusher",
+  "ingredient": {
+    "tag": "forge:ores/coal"
+  },
+  "primary_output": {
+    "item": "minecraft:coal",
+    "count": 4
+  }
+}

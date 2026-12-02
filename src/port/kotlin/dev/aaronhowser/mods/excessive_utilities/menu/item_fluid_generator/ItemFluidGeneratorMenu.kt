@@ -12,7 +12,7 @@ import net.minecraft.world.SimpleContainer
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.ContainerData
-import net.minecraft.world.inventory.SimpleContainerData
+import dev.aaronhowser.mods.excessive_utilities.util.IntSyncedData
 import net.minecraftforge.fluids.FluidUtil
 import net.minecraftforge.items.wrapper.PlayerMainInvWrapper
 
@@ -26,15 +26,15 @@ class ItemFluidGeneratorMenu(
 
 	init {
 		checkContainerSize(generatorContainer, CONTAINER_SIZE)
-		checkContainerDataCount(generatorContainerData, GeneratorBlockEntity.DEFAULT_GENERATOR_CONTAINER_DATA_SIZE)
+		checkContainerDataCount(generatorContainerData, IntSyncedData.slotCount(GeneratorBlockEntity.DEFAULT_GENERATOR_CONTAINER_DATA_SIZE))
 
 		addSlots(96)
 		addDataSlots(generatorContainerData)
 	}
 
-	fun getMaxEnergy(): Int = generatorContainerData.get(GeneratorBlockEntity.MAX_ENERGY_DATA_INDEX)
-	fun getCurrentEnergy(): Int = generatorContainerData.get(GeneratorBlockEntity.CURRENT_ENERGY_DATA_INDEX)
-	fun getBurnTimeRemaining(): Int = generatorContainerData.get(GeneratorBlockEntity.BURN_TIME_REMAINING_DATA_INDEX)
+	fun getMaxEnergy(): Int = IntSyncedData.read(generatorContainerData, GeneratorBlockEntity.MAX_ENERGY_DATA_INDEX)
+	fun getCurrentEnergy(): Int = IntSyncedData.read(generatorContainerData, GeneratorBlockEntity.CURRENT_ENERGY_DATA_INDEX)
+	fun getBurnTimeRemaining(): Int = IntSyncedData.read(generatorContainerData, GeneratorBlockEntity.BURN_TIME_REMAINING_DATA_INDEX)
 
 	override fun addContainerSlots() {
 		this.addSlot(ContainerSlot(generatorContainer, GeneratorContainer.INPUT_SLOT, 47, 46))
@@ -72,7 +72,7 @@ class ItemFluidGeneratorMenu(
 				containerId,
 				playerInventory,
 				SimpleContainer(CONTAINER_SIZE),
-				SimpleContainerData(GeneratorBlockEntity.DEFAULT_GENERATOR_CONTAINER_DATA_SIZE),
+				IntSyncedData.client(GeneratorBlockEntity.DEFAULT_GENERATOR_CONTAINER_DATA_SIZE),
 				be
 			)
 		}

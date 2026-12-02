@@ -5,6 +5,7 @@ import dev.aaronhowser.mods.excessive_utilities.block_entity.base.generator.Gene
 import dev.aaronhowser.mods.excessive_utilities.menu.single_fluid_generator.SingleFluidGeneratorMenu
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.generator_fuel.MagmaticFuelRecipe
 import dev.aaronhowser.mods.excessive_utilities.registry.ModBlockEntityTypes
+import dev.aaronhowser.mods.excessive_utilities.util.IntSyncedData
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.nbt.CompoundTag
@@ -72,7 +73,7 @@ class MagmaticGeneratorBlockEntity(
 	}
 
 	override fun createMenu(containerId: Int, playerInventory: Inventory, player: Player): AbstractContainerMenu {
-		return SingleFluidGeneratorMenu(containerId, playerInventory, container, containerData, this)
+		return SingleFluidGeneratorMenu(containerId, playerInventory, container, IntSyncedData.wrap(containerData), this)
 	}
 
 	override fun saveAdditional(tag: CompoundTag) {

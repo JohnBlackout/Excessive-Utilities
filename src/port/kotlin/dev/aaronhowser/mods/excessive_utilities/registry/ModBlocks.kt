@@ -6,6 +6,10 @@ import dev.aaronhowser.mods.excessive_utilities.block.BlackoutCurtainBlock
 import dev.aaronhowser.mods.excessive_utilities.block.ConveyorBeltBlock
 import dev.aaronhowser.mods.excessive_utilities.block.EnderCoreBlock
 import dev.aaronhowser.mods.excessive_utilities.block.GeneratorBlock
+import dev.aaronhowser.mods.excessive_utilities.block.machine.CrusherBlock
+import dev.aaronhowser.mods.excessive_utilities.block.machine.EUFurnaceBlock
+import dev.aaronhowser.mods.excessive_utilities.block.machine.EnchanterBlock
+import dev.aaronhowser.mods.excessive_utilities.block.machine.ResonatorBlock
 import dev.aaronhowser.mods.excessive_utilities.block.mill.CreativeMillBlock
 import dev.aaronhowser.mods.excessive_utilities.block.mill.DragonEggMillBlock
 import dev.aaronhowser.mods.excessive_utilities.block.mill.FireMillBlock
@@ -99,6 +103,13 @@ object ModBlocks {
 	val LUNAR_PANEL: RegistryObject<GpPanelBlock> = registerBlock("lunar_panel") { GpPanelBlock(requiresDay = false) }
 	val DRAGON_EGG_MILL: RegistryObject<DragonEggMillBlock> = registerBlock("dragon_egg_mill") { DragonEggMillBlock() }
 	val CREATIVE_MILL: RegistryObject<CreativeMillBlock> = registerBlock("creative_mill") { CreativeMillBlock() }
+
+	// Machines (stage 2.3)
+
+	val CRUSHER: RegistryObject<CrusherBlock> = registerBlock("crusher") { CrusherBlock() }
+	val FURNACE: RegistryObject<EUFurnaceBlock> = registerBlock("furnace") { EUFurnaceBlock() }
+	val ENCHANTER: RegistryObject<EnchanterBlock> = registerBlock("enchanter") { EnchanterBlock() }
+	val RESONATOR: RegistryObject<ResonatorBlock> = registerBlock("resonator") { ResonatorBlock() }
 
 	// Metal and decorative blocks
 

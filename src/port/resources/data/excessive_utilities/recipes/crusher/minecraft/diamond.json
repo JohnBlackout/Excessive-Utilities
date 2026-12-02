@@ -1,0 +1,14 @@
+{
+  "type": "excessive_utilities:crusher",
+  "ingredient": {
+    "tag": "forge:ores/diamond"
+  },
+  "primary_output": {
+    "item": "minecraft:diamond"
+  },
+  "secondary_output": {
+    "item": "minecraft:diamond",
+    "count": 3
+  },
+  "secondary_chance": 0.2
+}

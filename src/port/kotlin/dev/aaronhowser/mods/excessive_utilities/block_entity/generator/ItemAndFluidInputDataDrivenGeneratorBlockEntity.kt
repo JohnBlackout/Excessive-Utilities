@@ -7,6 +7,7 @@ import dev.aaronhowser.mods.excessive_utilities.block_entity.base.generator.Item
 import dev.aaronhowser.mods.excessive_utilities.menu.item_fluid_generator.ItemFluidGeneratorMenu
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.generator_fuel.ItemAndFluidFuelRecipe
 import dev.aaronhowser.mods.excessive_utilities.registry.ModBlockEntityTypes
+import dev.aaronhowser.mods.excessive_utilities.util.IntSyncedData
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.nbt.CompoundTag
@@ -85,7 +86,7 @@ open class ItemAndFluidInputDataDrivenGeneratorBlockEntity(
 	}
 
 	override fun createMenu(containerId: Int, playerInventory: Inventory, player: Player): AbstractContainerMenu {
-		return ItemFluidGeneratorMenu(containerId, playerInventory, container, containerData, this)
+		return ItemFluidGeneratorMenu(containerId, playerInventory, container, IntSyncedData.wrap(containerData), this)
 	}
 
 	override fun saveAdditional(tag: CompoundTag) {

@@ -1,0 +1,10 @@
+{
+  "type": "excessive_utilities:crusher",
+  "ingredient": {
+    "item": "minecraft:pitcher_plant"
+  },
+  "primary_output": {
+    "item": "minecraft:cyan_dye",
+    "count": 4
+  }
+}

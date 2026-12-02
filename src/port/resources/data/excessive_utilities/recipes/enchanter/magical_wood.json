@@ -1,0 +1,20 @@
+{
+  "type": "excessive_utilities:enchanter",
+  "left": {
+    "ingredient": {
+      "item": "minecraft:bookshelf"
+    },
+    "count": 1
+  },
+  "right": {
+    "ingredient": {
+      "tag": "forge:gems/lapis"
+    },
+    "count": 1
+  },
+  "output": {
+    "item": "excessive_utilities:magical_wood"
+  },
+  "fe_per_tick": 4,
+  "ticks": 1600
+}

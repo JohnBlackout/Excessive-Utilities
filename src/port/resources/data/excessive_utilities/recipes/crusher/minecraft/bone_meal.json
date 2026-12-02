@@ -1,0 +1,14 @@
+{
+  "type": "excessive_utilities:crusher",
+  "ingredient": {
+    "tag": "forge:bones"
+  },
+  "primary_output": {
+    "item": "minecraft:bone_meal",
+    "count": 3
+  },
+  "secondary_output": {
+    "item": "minecraft:bone"
+  },
+  "secondary_chance": 0.5
+}

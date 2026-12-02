@@ -1,0 +1,10 @@
+{
+  "type": "excessive_utilities:resonator",
+  "ingredient": {
+    "item": "excessive_utilities:thickened_glass"
+  },
+  "output": {
+    "item": "excessive_utilities:redstone_glass"
+  },
+  "gp_cost": 1.0
+}

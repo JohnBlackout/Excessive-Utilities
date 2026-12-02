@@ -165,6 +165,26 @@ def convert(d, items):
         pat = d['pattern']
         out['pattern'] = {'key': {k: convert_ingredient(v, items) for k, v in pat['key'].items()}, 'pattern': pat['pattern']}
         out['result'] = convert_result(d['result'], items)
+    elif t == f'{MOD}:crusher':
+        out['ingredient'] = convert_ingredient(d['ingredient'], items)
+        out['primary_output'] = convert_result(d['primary_output'], items)
+        if 'secondary_output' in d:
+            out['secondary_output'] = convert_result(d['secondary_output'], items)
+        for k in ('secondary_chance', 'ticks', 'fe_per_tick'):
+            if k in d:
+                out[k] = d[k]
+    elif t == f'{MOD}:enchanter':
+        for side in ('left', 'right'):
+            out[side] = {'ingredient': convert_ingredient(d[side]['ingredient'], items), 'count': d[side].get('count', 1)}
+        out['output'] = convert_result(d['output'], items)
+        out['fe_per_tick'] = d['fe_per_tick']
+        out['ticks'] = d['ticks']
+        if 'enchanting_power' in d:
+            out['enchanting_power'] = d['enchanting_power']
+    elif t == f'{MOD}:resonator':
+        out['ingredient'] = convert_ingredient(d['ingredient'], items)
+        out['output'] = convert_result(d['output'], items)
+        out['gp_cost'] = d['gp_cost']
     elif t == f'{MOD}:single_item_fuel':
         out.update(generator_type=d['generator_type'], ingredient=convert_ingredient(d['ingredient'], items),
                    fe_per_tick=d['fe_per_tick'], duration=d['duration'])

@@ -1,0 +1,10 @@
+{
+  "type": "excessive_utilities:resonator",
+  "ingredient": {
+    "item": "minecraft:light_weighted_pressure_plate"
+  },
+  "output": {
+    "item": "excessive_utilities:upgrade_base"
+  },
+  "gp_cost": 8.0
+}

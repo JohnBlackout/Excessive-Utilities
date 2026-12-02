@@ -1,0 +1,21 @@
+{
+  "type": "excessive_utilities:enchanter",
+  "left": {
+    "ingredient": {
+      "tag": "forge:ingots/iron"
+    },
+    "count": 8
+  },
+  "right": {
+    "ingredient": {
+      "item": "minecraft:nether_star"
+    },
+    "count": 1
+  },
+  "output": {
+    "item": "excessive_utilities:evil_infused_iron_ingot",
+    "count": 8
+  },
+  "fe_per_tick": 160,
+  "ticks": 400
+}

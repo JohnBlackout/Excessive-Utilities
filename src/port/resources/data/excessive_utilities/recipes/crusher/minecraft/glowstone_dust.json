@@ -1,0 +1,10 @@
+{
+  "type": "excessive_utilities:crusher",
+  "ingredient": {
+    "item": "minecraft:glowstone"
+  },
+  "primary_output": {
+    "item": "minecraft:glowstone_dust",
+    "count": 4
+  }
+}

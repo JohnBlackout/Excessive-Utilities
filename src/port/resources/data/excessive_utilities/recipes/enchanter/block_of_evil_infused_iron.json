@@ -1,0 +1,21 @@
+{
+  "type": "excessive_utilities:enchanter",
+  "left": {
+    "ingredient": {
+      "tag": "forge:storage_blocks/iron"
+    },
+    "count": 8
+  },
+  "right": {
+    "ingredient": {
+      "item": "minecraft:nether_star"
+    },
+    "count": 1
+  },
+  "output": {
+    "item": "excessive_utilities:block_of_evil_infused_iron",
+    "count": 8
+  },
+  "fe_per_tick": 40,
+  "ticks": 4800
+}

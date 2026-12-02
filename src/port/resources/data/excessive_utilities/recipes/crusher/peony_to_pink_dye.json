@@ -1,0 +1,10 @@
+{
+  "type": "excessive_utilities:crusher",
+  "ingredient": {
+    "item": "minecraft:peony"
+  },
+  "primary_output": {
+    "item": "minecraft:pink_dye",
+    "count": 4
+  }
+}

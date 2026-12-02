@@ -1,0 +1,9 @@
+{
+  "type": "excessive_utilities:crusher",
+  "ingredient": {
+    "tag": "forge:gravel"
+  },
+  "primary_output": {
+    "item": "minecraft:sand"
+  }
+}

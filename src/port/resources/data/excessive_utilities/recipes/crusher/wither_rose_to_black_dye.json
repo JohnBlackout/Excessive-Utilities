@@ -1,0 +1,10 @@
+{
+  "type": "excessive_utilities:crusher",
+  "ingredient": {
+    "item": "minecraft:wither_rose"
+  },
+  "primary_output": {
+    "item": "minecraft:black_dye",
+    "count": 2
+  }
+}

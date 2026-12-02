@@ -1,0 +1,10 @@
+{
+  "type": "excessive_utilities:resonator",
+  "ingredient": {
+    "item": "excessive_utilities:polished_stone"
+  },
+  "output": {
+    "item": "excessive_utilities:stoneburnt"
+  },
+  "gp_cost": 8.0
+}

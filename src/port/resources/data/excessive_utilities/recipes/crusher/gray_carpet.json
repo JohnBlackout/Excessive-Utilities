@@ -1,0 +1,14 @@
+{
+  "type": "excessive_utilities:crusher",
+  "ingredient": {
+    "item": "minecraft:gray_carpet"
+  },
+  "primary_output": {
+    "item": "minecraft:string",
+    "count": 3
+  },
+  "secondary_output": {
+    "item": "minecraft:gray_dye"
+  },
+  "secondary_chance": 0.1
+}

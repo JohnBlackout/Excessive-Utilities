@@ -1,0 +1,10 @@
+{
+  "type": "excessive_utilities:resonator",
+  "ingredient": {
+    "tag": "forge:gems/lapis"
+  },
+  "output": {
+    "item": "excessive_utilities:lunar_reactive_dust"
+  },
+  "gp_cost": 16.0
+}

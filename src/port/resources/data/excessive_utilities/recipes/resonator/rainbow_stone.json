@@ -1,0 +1,10 @@
+{
+  "type": "excessive_utilities:resonator",
+  "ingredient": {
+    "item": "excessive_utilities:stoneburnt"
+  },
+  "output": {
+    "item": "excessive_utilities:rainbow_stone"
+  },
+  "gp_cost": 64.0
+}

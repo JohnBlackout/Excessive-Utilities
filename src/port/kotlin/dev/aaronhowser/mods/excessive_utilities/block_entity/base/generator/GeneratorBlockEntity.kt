@@ -11,6 +11,7 @@ import dev.aaronhowser.mods.excessive_utilities.util.BlockEntityShim.loadEnergy
 import dev.aaronhowser.mods.excessive_utilities.util.BlockEntityShim.loadItems
 import dev.aaronhowser.mods.excessive_utilities.util.BlockEntityShim.saveEnergy
 import dev.aaronhowser.mods.excessive_utilities.util.BlockEntityShim.saveItems
+import dev.aaronhowser.mods.excessive_utilities.util.IntSyncedData
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.nbt.CompoundTag
@@ -264,7 +265,7 @@ abstract class GeneratorBlockEntity(
 	override fun getDisplayName(): Component = blockState.block.name
 
 	override fun createMenu(containerId: Int, playerInventory: Inventory, player: Player): AbstractContainerMenu? {
-		return SingleItemGeneratorMenu(containerId, playerInventory, container, containerData)
+		return SingleItemGeneratorMenu(containerId, playerInventory, container, IntSyncedData.wrap(containerData))
 	}
 
 	override fun saveAdditional(tag: CompoundTag) {

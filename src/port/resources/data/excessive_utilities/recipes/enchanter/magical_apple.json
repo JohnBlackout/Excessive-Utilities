@@ -1,0 +1,21 @@
+{
+  "type": "excessive_utilities:enchanter",
+  "left": {
+    "ingredient": {
+      "item": "minecraft:apple"
+    },
+    "count": 16
+  },
+  "right": {
+    "ingredient": {
+      "tag": "forge:gems/lapis"
+    },
+    "count": 1
+  },
+  "output": {
+    "item": "excessive_utilities:magical_apple",
+    "count": 16
+  },
+  "fe_per_tick": 10,
+  "ticks": 1600
+}

@@ -1,0 +1,10 @@
+{
+  "type": "excessive_utilities:crusher",
+  "ingredient": {
+    "item": "minecraft:allium"
+  },
+  "primary_output": {
+    "item": "minecraft:magenta_dye",
+    "count": 2
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "excessive_utilities:crusher",
+  "ingredient": {
+    "tag": "forge:ores/iron"
+  },
+  "primary_output": {
+    "item": "minecraft:raw_iron",
+    "count": 2
+  },
+  "secondary_output": {
+    "item": "minecraft:raw_gold"
+  },
+  "secondary_chance": 0.1
+}

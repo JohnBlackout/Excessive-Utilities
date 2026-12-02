@@ -1,0 +1,10 @@
+{
+  "type": "excessive_utilities:crusher",
+  "ingredient": {
+    "item": "minecraft:blue_orchid"
+  },
+  "primary_output": {
+    "item": "minecraft:blue_dye",
+    "count": 2
+  }
+}

@@ -2,6 +2,14 @@ package dev.aaronhowser.mods.excessive_utilities.registry
 
 import dev.aaronhowser.mods.aaron.registry.AaronMenuTypesRegistry
 import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
+import dev.aaronhowser.mods.excessive_utilities.menu.crusher.CrusherMenu
+import dev.aaronhowser.mods.excessive_utilities.menu.crusher.CrusherScreen
+import dev.aaronhowser.mods.excessive_utilities.menu.enchanter.EnchanterMenu
+import dev.aaronhowser.mods.excessive_utilities.menu.enchanter.EnchanterScreen
+import dev.aaronhowser.mods.excessive_utilities.menu.resonator.ResonatorMenu
+import dev.aaronhowser.mods.excessive_utilities.menu.resonator.ResonatorScreen
+import dev.aaronhowser.mods.excessive_utilities.menu.simple_machine.SimpleMachineMenu
+import dev.aaronhowser.mods.excessive_utilities.menu.simple_machine.SimpleMachineScreen
 import dev.aaronhowser.mods.excessive_utilities.menu.item_fluid_generator.ItemFluidGeneratorMenu
 import dev.aaronhowser.mods.excessive_utilities.menu.item_fluid_generator.ItemFluidGeneratorScreen
 import dev.aaronhowser.mods.excessive_utilities.menu.single_fluid_generator.SingleFluidGeneratorMenu
@@ -27,6 +35,12 @@ object ModMenuTypes : AaronMenuTypesRegistry() {
 		SingleItemGeneratorMenu(id, inventory)
 	}
 
+	// Machines (stage 2.3)
+	val SIMPLE_MACHINE: RegistryObject<MenuType<SimpleMachineMenu>> = register("simple_machine") { id, inventory -> SimpleMachineMenu(id, inventory) }
+	val CRUSHER: RegistryObject<MenuType<CrusherMenu>> = register("crusher") { id, inventory -> CrusherMenu(id, inventory) }
+	val ENCHANTER: RegistryObject<MenuType<EnchanterMenu>> = register("enchanter") { id, inventory -> EnchanterMenu(id, inventory) }
+	val RESONATOR: RegistryObject<MenuType<ResonatorMenu>> = register("resonator") { id, inventory -> ResonatorMenu(id, inventory) }
+
 	// These read the block position sent by the server, to show the tank of the block entity.
 	val SINGLE_FLUID_GENERATOR: RegistryObject<MenuType<SingleFluidGeneratorMenu>> =
 		MENU_TYPE_REGISTRY.register("single_fluid_generator") {
@@ -48,6 +62,10 @@ object ModMenuTypes : AaronMenuTypesRegistry() {
 			MenuScreens.register(ITEM_FLUID_GENERATOR.get()) { menu, inventory, title ->
 				ItemFluidGeneratorScreen(menu, inventory, title)
 			}
+			MenuScreens.register(SIMPLE_MACHINE.get()) { menu, inventory, title -> SimpleMachineScreen(menu, inventory, title) }
+			MenuScreens.register(CRUSHER.get()) { menu, inventory, title -> CrusherScreen(menu, inventory, title) }
+			MenuScreens.register(ENCHANTER.get()) { menu, inventory, title -> EnchanterScreen(menu, inventory, title) }
+			MenuScreens.register(RESONATOR.get()) { menu, inventory, title -> ResonatorScreen(menu, inventory, title) }
 		}
 	}
 
