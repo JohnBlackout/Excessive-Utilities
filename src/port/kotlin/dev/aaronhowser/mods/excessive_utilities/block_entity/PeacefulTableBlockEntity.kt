@@ -17,6 +17,10 @@ import net.minecraft.world.entity.MobSpawnType
 import net.minecraft.world.entity.ai.attributes.AttributeModifier
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.item.ItemEntity
+import net.minecraft.resources.ResourceLocation
+import net.minecraft.tags.ItemTags
+import net.minecraft.tags.TagKey
+import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.SwordItem
 import net.minecraft.world.item.enchantment.EnchantmentHelper
@@ -28,7 +32,6 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams
 import net.minecraft.world.phys.Vec3
 import net.minecraftforge.common.ForgeHooks
-import net.minecraftforge.common.Tags
 import net.minecraftforge.common.capabilities.ForgeCapabilities
 import net.minecraftforge.common.util.FakePlayer
 import net.minecraftforge.common.util.FakePlayerFactory
@@ -149,13 +152,16 @@ class PeacefulTableBlockEntity(
 	companion object {
 		const val UUID_NBT = "UUID"
 
+		// Forge 1.20.1's Tags.Items has no swords tag; this is the common tag mods use.
+		private val FORGE_SWORDS: TagKey<Item> = ItemTags.create(ResourceLocation("forge", "tools/swords"))
+
 		fun tick(level: Level, blockPos: BlockPos, blockState: BlockState, blockEntity: PeacefulTableBlockEntity) {
 			if (level is ServerLevel) blockEntity.serverTick(level)
 		}
 
 		/** Vanilla and modded swords (SwordItem, or tagged forge:tools/swords like the Tinkers' ones). */
 		fun isSword(stack: ItemStack): Boolean =
-			!stack.isEmpty && (stack.item is SwordItem || stack.`is`(Tags.Items.TOOLS_SWORDS))
+			!stack.isEmpty && (stack.item is SwordItem || stack.`is`(FORGE_SWORDS))
 
 		/** The attack damage the sword gives a player: base 1, plus the sword's main hand modifiers. */
 		private fun getAttackDamage(sword: ItemStack): Double {
