@@ -1,1 +1,15 @@
-{"replace":false,"entries":["excessive_utilities:tool_drops"]}
+{
+  "replace": false,
+  "entries": [
+    "excessive_utilities:tool_drops",
+    "excessive_utilities:division_sigil_desert_temple",
+    "excessive_utilities:division_sigil_dungeon",
+    "excessive_utilities:division_sigil_mineshaft",
+    "excessive_utilities:division_sigil_stronghold_corridor",
+    "excessive_utilities:division_sigil_stronghold_crossing",
+    "excessive_utilities:drop_of_evil_from_wither_skeleton",
+    "excessive_utilities:resonating_crystal_from_redstone_ore",
+    "excessive_utilities:soul_fragment",
+    "excessive_utilities:soul_fragment_kikoku_bonus"
+  ]
+}

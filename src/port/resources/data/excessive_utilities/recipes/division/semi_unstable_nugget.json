@@ -1,0 +1,23 @@
+{
+  "type": "excessive_utilities:shaped_division",
+  "pattern": [
+    "N",
+    "S",
+    "D"
+  ],
+  "key": {
+    "D": {
+      "tag": "forge:gems/diamond"
+    },
+    "N": {
+      "tag": "forge:nuggets/iron"
+    },
+    "S": {
+      "item": "excessive_utilities:division_sigil"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:semi_unstable_nugget"
+  },
+  "inversion": "inverted"
+}

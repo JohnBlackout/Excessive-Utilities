@@ -1,0 +1,23 @@
+{
+  "type": "excessive_utilities:shaped_division",
+  "pattern": [
+    "I",
+    "S",
+    "D"
+  ],
+  "key": {
+    "D": {
+      "tag": "forge:gems/diamond"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "S": {
+      "item": "excessive_utilities:division_sigil"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:unstable_ingot",
+    "nbt": "{Countdown:200}"
+  }
+}

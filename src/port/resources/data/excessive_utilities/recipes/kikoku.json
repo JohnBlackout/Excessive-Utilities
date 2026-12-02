@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "O",
+    "O",
+    "S"
+  ],
+  "key": {
+    "O": {
+      "type": "forge:partial_nbt",
+      "item": "excessive_utilities:opinium_core",
+      "nbt": "{OpiniumTier:\"perfected\"}"
+    },
+    "S": {
+      "tag": "forge:rods/wooden"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:kikoku"
+  }
+}

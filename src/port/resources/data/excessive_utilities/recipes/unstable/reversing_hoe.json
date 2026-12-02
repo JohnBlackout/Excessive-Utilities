@@ -1,0 +1,19 @@
+{
+  "type": "excessive_utilities:shaped_unstable",
+  "pattern": [
+    "II",
+    "O ",
+    "O "
+  ],
+  "key": {
+    "I": {
+      "item": "excessive_utilities:unstable_ingot"
+    },
+    "O": {
+      "tag": "forge:obsidian"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:reversing_hoe"
+  }
+}

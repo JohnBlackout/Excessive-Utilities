@@ -1,5 +1,8 @@
 package dev.aaronhowser.mods.excessive_utilities.client
 
+import dev.aaronhowser.mods.excessive_utilities.item.misc.HeatingCoilItem
+import dev.aaronhowser.mods.excessive_utilities.item.misc.UnstableIngotItem
+import net.minecraftforge.event.entity.player.ItemTooltipEvent
 import dev.aaronhowser.mods.excessive_utilities.registry.ModBlocks
 import dev.aaronhowser.mods.excessive_utilities.registry.ModItems
 import com.mojang.blaze3d.systems.RenderSystem
@@ -61,6 +64,7 @@ object ClientEvents {
 
 	fun registerForgeBus(forgeBus: IEventBus) {
 		forgeBus.addListener { event: RenderBlockScreenEffectEvent -> onBlockScreenEffect(event) }
+		forgeBus.addListener { event: ItemTooltipEvent -> UnstableIngotItem.handleTooltip(event) }
 	}
 
 	// Inside Dark Ineffable Glass vanilla would paint the block texture opaque (a black screen).
@@ -148,6 +152,8 @@ object ClientEvents {
 			if (fluid.isEmpty) -1 else FluidColors.get(fluid.fluid)
 		}, *ModBlocks.DRUMS.map { it.get() }.toTypedArray())
 		event.register({ stack, tint -> SunCrystalItem.getItemColor(stack, tint) }, ModItems.SUN_CRYSTAL.get())
+		event.register({ stack, tint -> HeatingCoilItem.getItemColor(stack, tint) }, ModItems.HEATING_COIL.get())
+		event.register({ stack, tint -> UnstableIngotItem.getColor(stack, tint) }, ModItems.UNSTABLE_INGOT.get())
 		event.register({ stack, tint -> PaintbrushItem.getItemColor(stack, tint) }, ModItems.PAINTBRUSH.get())
 		for (color in DyeColor.entries) {
 			val rgb = diffuseRgb(color)

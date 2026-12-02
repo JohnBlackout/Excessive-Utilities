@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:empty",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 9870
+        },
+        {
+          "type": "minecraft:item",
+          "name": "excessive_utilities:division_sigil",
+          "weight": 130
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "excessive_utilities:structure/division_sigils/stronghold_crossing"
+}

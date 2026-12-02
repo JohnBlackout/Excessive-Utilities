@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:empty",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 7000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "excessive_utilities:resonating_redstone_crystal",
+          "weight": 3000
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "excessive_utilities:block/resonating_redstone_crystal"
+}

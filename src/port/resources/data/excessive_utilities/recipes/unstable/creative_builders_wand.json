@@ -1,0 +1,20 @@
+{
+  "type": "excessive_utilities:shaped_unstable",
+  "pattern": [
+    "I",
+    "W",
+    "W"
+  ],
+  "key": {
+    "I": {
+      "item": "excessive_utilities:unstable_ingot"
+    },
+    "W": {
+      "item": "excessive_utilities:magical_wood"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:creative_builders_wand"
+  },
+  "stability": "stable"
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " O ",
+    "ABA",
+    " O "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:diamond_block"
+    },
+    "B": {
+      "item": "minecraft:emerald_block"
+    },
+    "O": {
+      "type": "forge:partial_nbt",
+      "item": "excessive_utilities:opinium_core",
+      "nbt": "{OpiniumTier:\"passable\"}"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:opinium_core",
+    "nbt": "{OpiniumTier:\"decent\"}"
+  }
+}

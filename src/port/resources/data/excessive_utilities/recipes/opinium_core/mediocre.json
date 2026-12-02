@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " O ",
+    "ABA",
+    " O "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:iron_block"
+    },
+    "B": {
+      "item": "minecraft:gold_block"
+    },
+    "O": {
+      "type": "forge:partial_nbt",
+      "item": "excessive_utilities:opinium_core",
+      "nbt": "{OpiniumTier:\"pathetic\"}"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:opinium_core",
+    "nbt": "{OpiniumTier:\"mediocre\"}"
+  }
+}

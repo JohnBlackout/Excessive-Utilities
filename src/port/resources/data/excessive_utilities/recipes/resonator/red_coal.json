@@ -1,0 +1,10 @@
+{
+  "type": "excessive_utilities:resonator",
+  "ingredient": {
+    "tag": "minecraft:coals"
+  },
+  "output": {
+    "item": "excessive_utilities:red_coal"
+  },
+  "gp_cost": 8.0
+}

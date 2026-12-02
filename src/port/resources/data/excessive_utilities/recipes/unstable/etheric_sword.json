@@ -1,0 +1,19 @@
+{
+  "type": "excessive_utilities:shaped_unstable",
+  "pattern": [
+    "I",
+    "I",
+    "O"
+  ],
+  "key": {
+    "I": {
+      "item": "excessive_utilities:unstable_ingot"
+    },
+    "O": {
+      "tag": "forge:obsidian"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:etheric_sword"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " O ",
+    "ABA",
+    " O "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:emerald_block"
+    },
+    "B": {
+      "item": "minecraft:chorus_flower"
+    },
+    "O": {
+      "type": "forge:partial_nbt",
+      "item": "excessive_utilities:opinium_core",
+      "nbt": "{OpiniumTier:\"decent\"}"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:opinium_core",
+    "nbt": "{OpiniumTier:\"good\"}"
+  }
+}

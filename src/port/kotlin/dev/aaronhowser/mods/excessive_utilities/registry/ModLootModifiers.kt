@@ -1,5 +1,6 @@
 package dev.aaronhowser.mods.excessive_utilities.registry
 
+import dev.aaronhowser.mods.excessive_utilities.loot.AddTableModifier
 import com.mojang.serialization.Codec
 import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
 import dev.aaronhowser.mods.excessive_utilities.loot.ToolDropsModifier
@@ -15,5 +16,8 @@ object ModLootModifiers {
 
 	val TOOL_DROPS: RegistryObject<Codec<ToolDropsModifier>> =
 		LOOT_MODIFIER_REGISTRY.register("tool_drops") { ToolDropsModifier.CODEC }
+
+	val ADD_TABLE: RegistryObject<Codec<AddTableModifier>> =
+		LOOT_MODIFIER_REGISTRY.register("add_table") { AddTableModifier.CODEC }
 
 }

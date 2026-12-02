@@ -1,0 +1,18 @@
+{
+  "type": "excessive_utilities:shaped_unstable",
+  "pattern": [
+    "III",
+    "EIE"
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "I": {
+      "item": "excessive_utilities:unstable_ingot"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:sonar_goggles"
+  }
+}

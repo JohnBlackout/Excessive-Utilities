@@ -1,0 +1,20 @@
+{
+  "type": "excessive_utilities:shaped_unstable",
+  "pattern": [
+    "LLL",
+    "LIL",
+    "LLL"
+  ],
+  "key": {
+    "I": {
+      "item": "excessive_utilities:unstable_ingot"
+    },
+    "L": {
+      "item": "excessive_utilities:colored_bricks_brown"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:lapis_caelestis_brown",
+    "count": 4
+  }
+}

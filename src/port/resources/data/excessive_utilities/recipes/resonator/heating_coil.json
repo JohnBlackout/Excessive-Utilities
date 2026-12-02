@@ -1,0 +1,10 @@
+{
+  "type": "excessive_utilities:resonator",
+  "ingredient": {
+    "item": "minecraft:iron_bars"
+  },
+  "output": {
+    "item": "excessive_utilities:heating_coil"
+  },
+  "gp_cost": 16.0
+}

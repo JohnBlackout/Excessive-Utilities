@@ -1,0 +1,17 @@
+{
+  "type": "excessive_utilities:shaped_unstable",
+  "pattern": [
+    "III",
+    "III",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "excessive_utilities:unstable_ingot"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:block_of_unstable_ingot"
+  },
+  "stability": "stable"
+}

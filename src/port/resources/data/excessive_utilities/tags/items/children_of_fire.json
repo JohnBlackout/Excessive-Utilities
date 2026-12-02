@@ -1,0 +1,29 @@
+{
+  "values": [
+    "#forge:stone",
+    "#forge:glass",
+    "#minecraft:terracotta",
+    "#minecraft:coals",
+    "#forge:ingots/iron",
+    "#forge:ingots/gold",
+    "minecraft:cooked_cod",
+    "minecraft:cooked_salmon",
+    "minecraft:cooked_beef",
+    "minecraft:cooked_porkchop",
+    "minecraft:cooked_chicken",
+    "minecraft:cooked_mutton",
+    "minecraft:cooked_rabbit",
+    "minecraft:brick",
+    "minecraft:nether_brick",
+    "minecraft:bread",
+    "minecraft:green_dye",
+    {
+      "id": "#forge:cooked_fishes",
+      "required": false
+    },
+    {
+      "id": "#forge:cooked_meats",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "excessive_utilities:add_table",
+  "conditions": [
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {}
+    }
+  ],
+  "table": "excessive_utilities:entity/soul_fragment"
+}

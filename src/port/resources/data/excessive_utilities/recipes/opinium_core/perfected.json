@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " O ",
+    "ABA",
+    " O "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:nether_star"
+    },
+    "B": {
+      "item": "minecraft:iron_ingot"
+    },
+    "O": {
+      "type": "forge:partial_nbt",
+      "item": "excessive_utilities:opinium_core",
+      "nbt": "{OpiniumTier:\"inspiring\"}"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:opinium_core",
+    "nbt": "{OpiniumTier:\"perfected\"}"
+  }
+}

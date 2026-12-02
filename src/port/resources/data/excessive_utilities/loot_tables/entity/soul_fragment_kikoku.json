@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:empty",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 43046721
+        },
+        {
+          "type": "minecraft:item",
+          "name": "excessive_utilities:soul_fragment",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_lore",
+              "lore": [
+                "{\"translate\":\"tooltip.excessive_utilities.soul_of_a_forgotten_deity\"}"
+              ],
+              "replace": true
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "excessive_utilities:entity/soul_fragment_kikoku"
+}

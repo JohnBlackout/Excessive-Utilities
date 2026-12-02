@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "RIR",
+    " R "
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:storage_blocks/iron"
+    },
+    "R": {
+      "item": "excessive_utilities:red_coal"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:opinium_core",
+    "nbt": "{OpiniumTier:\"pathetic\"}"
+  }
+}

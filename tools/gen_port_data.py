@@ -65,6 +65,12 @@ def convert_loot_functions(node):
             node.update({'function': 'minecraft:copy_nbt', 'source': 'block_entity',
                          'ops': [{'source': 'Tank', 'target': 'BlockEntityTag.Tank', 'op': 'replace'}]})
             return
+        # 1.21 item sub-predicate {"predicates": {"minecraft:enchantments": [...]}} -> 1.20.1 {"enchantments": [...]}
+        preds = node.get('predicates')
+        if isinstance(preds, dict) and set(preds) == {'minecraft:enchantments'}:
+            del node['predicates']
+            node['enchantments'] = [{'enchantment': e['enchantments'], 'levels': e.get('levels', {})}
+                                    for e in preds['minecraft:enchantments']]
         # 1.21 block predicate {"blocks": "#c:x"} -> 1.20.1 {"tag": "forge:x"} (a bad predicate voids the whole table).
         blocks = node.get('blocks')
         if isinstance(blocks, str):
@@ -113,7 +119,8 @@ def main():
 
     # Tags
     jobs = [
-        ('block', 'blocks', blocks, ['mineable/pickaxe', 'mineable/axe', 'mineable/shovel', 'planks', 'stone_bricks']),
+        ('block', 'blocks', blocks, ['mineable/pickaxe', 'mineable/axe', 'mineable/shovel', 'planks', 'stone_bricks', 'dirt',
+                                    'infiniburn_overworld', 'soul_fire_base_blocks']),
         ('item', 'items', items, ['planks', 'stone_bricks']),
     ]
     for src_dir, dst_dir, known, tags in jobs:

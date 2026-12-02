@@ -1,0 +1,10 @@
+{
+  "type": "excessive_utilities:add_table",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:chests/stronghold_corridor"
+    }
+  ],
+  "table": "excessive_utilities:structure/division_sigils/stronghold_crossing"
+}

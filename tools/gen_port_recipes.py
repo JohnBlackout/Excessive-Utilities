@@ -101,6 +101,11 @@ def convert_ingredient(ing, items):
         if potion and isinstance(ing.get('items'), str):
             # A potion item: the datagen also wrote the item's default components, which 1.20.1 has no NBT for.
             return {'type': 'forge:partial_nbt', 'item': ing['items'], 'nbt': '{Potion:"' + potion + '"}'}
+        own = components_to_snbt(comps)
+        if own is not None and isinstance(ing.get('items'), str):
+            if ing['items'].startswith(MOD + ':') and ing['items'].split(':')[1] not in items:
+                raise Skip(f"item {ing['items']} not ported")
+            return {'type': 'forge:partial_nbt', 'item': ing['items'], 'nbt': own}
         ench = comps.get('minecraft:enchantments', {}).get('levels')
         if set(comps) != {'minecraft:enchantments'} or not ench or not isinstance(ing.get('items'), str):
             raise Skip('unsupported component ingredient')
@@ -134,7 +139,34 @@ def convert_ingredient(ing, items):
     return out
 
 
+def components_to_snbt(comps):
+    """The mod's own data components -> the port's NBT keys (SNBT), or None if any component has no NBT form."""
+    parts = []
+    for key, value in comps.items():
+        if key == f'{MOD}:opinium_core_contents':
+            parts.append('OpiniumTier:"' + value['name']['translate'].rsplit('.', 1)[1] + '"')
+        elif key == f'{MOD}:entity_type':
+            parts.append(f'EntityType:"{value}"')
+        elif key == f'{MOD}:angel_ring_type':
+            parts.append(f'RingType:"{value}"')
+        elif key == f'{MOD}:countdown':
+            parts.append(f'Countdown:{value}')
+        elif key == f'{MOD}:is_broken':
+            parts.append('Broken:1b')
+        elif key == 'minecraft:max_stack_size':
+            pass  # the item decides its own stack size
+        else:
+            return None
+    return '{' + ','.join(parts) + '}'
+
+
 def convert_result(res, items):
+    nbt = None
+    if 'components' in res:
+        nbt = components_to_snbt(res['components'])
+        if nbt is None:
+            raise Skip('result with components')
+        res = {k: v for k, v in res.items() if k != 'components'}
     if set(res) - {'id', 'count'}:
         raise Skip('result with components')
     rid = res['id']
@@ -143,6 +175,10 @@ def convert_result(res, items):
     out = {'item': rid}
     if res.get('count', 1) != 1:
         out['count'] = res['count']
+    if rid == f'{MOD}:opinium_core' and not nbt:
+        nbt = '{OpiniumTier:"pathetic"}'  # the 1.21 default component; the next tier's recipe asks for it
+    if nbt and nbt != '{}':
+        out['nbt'] = nbt
     return out
 
 
@@ -207,6 +243,14 @@ def convert(d, items):
             out['output'] = convert_result(d['output'], items)
         else:
             out['output'] = {'fluid': d['output']['id'], 'amount': d['output'].get('amount', 1000)}
+    elif t in (f'{MOD}:shaped_unstable', f'{MOD}:shaped_division'):
+        pat = d['pattern']
+        out['pattern'] = pat['pattern']
+        out['key'] = {k: convert_ingredient(v, items) for k, v in pat['key'].items()}
+        out['result'] = convert_result(d['result'], items)
+        for k in ('stability', 'inversion'):
+            if k in d:
+                out[k] = d[k]
     elif t == f'{MOD}:snow_globe':
         pat = d['pattern']
         out['pattern'] = pat['pattern']

@@ -14,6 +14,11 @@ object ModItemTags {
 	val RETRIEVAL_NODE_UPGRADES: TagKey<Item> = create("retrieval_node_upgrades")
 	val INTERACT_WITH_FLAT_TRANSFER_NODES: TagKey<Item> = create("interact_with_flat_transfer_nodes")
 
+	val CHILDREN_OF_FIRE: TagKey<Item> = create("children_of_fire")
+	val GIFTS_OF_EARTH: TagKey<Item> = create("gifts_of_earth")
+	val DESCENDANTS_OF_WATER: TagKey<Item> = create("descendants_of_water")
+	val SPICES_OF_AIR: TagKey<Item> = create("spices_of_air")
+
 	private fun create(path: String): TagKey<Item> =
 		TagKey.create(Registries.ITEM, ExcessiveUtilities.modResource(path))
 

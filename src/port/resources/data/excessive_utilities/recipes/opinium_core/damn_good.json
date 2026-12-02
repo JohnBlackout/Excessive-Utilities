@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " O ",
+    "ABA",
+    " O "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:chorus_flower"
+    },
+    "B": {
+      "item": "minecraft:experience_bottle"
+    },
+    "O": {
+      "type": "forge:partial_nbt",
+      "item": "excessive_utilities:opinium_core",
+      "nbt": "{OpiniumTier:\"good\"}"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:opinium_core",
+    "nbt": "{OpiniumTier:\"damn_good\"}"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "excessive_utilities:block_of_demon_metal"
+    }
+  ],
+  "result": {
+    "item": "excessive_utilities:demon_ingot",
+    "count": 9
+  }
+}

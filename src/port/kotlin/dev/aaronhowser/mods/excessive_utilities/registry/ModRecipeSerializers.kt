@@ -12,6 +12,8 @@ import dev.aaronhowser.mods.excessive_utilities.recipe.machine.generator_fuel.It
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.generator_fuel.MagmaticFuelRecipe
 import dev.aaronhowser.mods.excessive_utilities.recipe.machine.generator_fuel.SingleItemFuelRecipe
 import dev.aaronhowser.mods.excessive_utilities.block.misc.SnowGlobeRecipe
+import dev.aaronhowser.mods.excessive_utilities.recipe.crafting.ShapedDivisionRecipe
+import dev.aaronhowser.mods.excessive_utilities.recipe.crafting.ShapedUnstableRecipe
 import net.minecraft.world.item.crafting.RecipeSerializer
 import net.minecraftforge.registries.DeferredRegister
 import net.minecraftforge.registries.ForgeRegistries
@@ -27,6 +29,11 @@ object ModRecipeSerializers {
 
 	val SNOW_GLOBE: RegistryObject<RecipeSerializer<SnowGlobeRecipe>> =
 		SERIALIZER_REGISTRY.register("snow_globe") { SnowGlobeRecipe.Serializer() }
+
+	val SHAPED_UNSTABLE: RegistryObject<RecipeSerializer<ShapedUnstableRecipe>> =
+		SERIALIZER_REGISTRY.register("shaped_unstable") { ShapedUnstableRecipe.Serializer() }
+	val SHAPED_DIVISION: RegistryObject<RecipeSerializer<ShapedDivisionRecipe>> =
+		SERIALIZER_REGISTRY.register("shaped_division") { ShapedDivisionRecipe.Serializer() }
 
 	// Machines
 	val CRUSHER: RegistryObject<RecipeSerializer<CrusherRecipe>> =

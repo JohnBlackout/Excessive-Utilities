@@ -52,6 +52,7 @@ import dev.aaronhowser.mods.excessive_utilities.block.MechanicalInteractorBlock
 import dev.aaronhowser.mods.excessive_utilities.block.qed.EnderFluxCrystalBlock
 import dev.aaronhowser.mods.excessive_utilities.block.qed.QedBlock
 import dev.aaronhowser.mods.excessive_utilities.block.misc.CreativeEnergySourceBlock
+import dev.aaronhowser.mods.excessive_utilities.handler.curse.CursedEarthBlock
 import dev.aaronhowser.mods.excessive_utilities.block.misc.CreativeHarvestBlock
 import dev.aaronhowser.mods.excessive_utilities.block.misc.MagicalSnowGlobeBlock
 import dev.aaronhowser.mods.excessive_utilities.block.misc.RedstoneClockBlock
@@ -263,6 +264,7 @@ object ModBlocks {
 	val CREATIVE_HARVEST: RegistryObject<CreativeHarvestBlock> = registerBlock("creative_harvest") { CreativeHarvestBlock() }
 	val REDSTONE_CLOCK: RegistryObject<RedstoneClockBlock> = registerBlock("redstone_clock") { RedstoneClockBlock() }
 	val RESTURBED_MOB_SPAWNER: RegistryObject<ResturbedMobSpawnerBlock> = registerBlock("resturbed_mob_spawner") { ResturbedMobSpawnerBlock() }
+	val CURSED_EARTH: RegistryObject<CursedEarthBlock> = registerBlock("cursed_earth") { CursedEarthBlock() }
 	val MAGICAL_SNOW_GLOBE: RegistryObject<MagicalSnowGlobeBlock> =
 		registerBlock("magical_snow_globe", withItem = false) { MagicalSnowGlobeBlock() } // item: ModItems.MAGICAL_SNOW_GLOBE
 

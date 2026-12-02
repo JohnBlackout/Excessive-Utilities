@@ -103,6 +103,4 @@ class ResturbedMobSpawnerBlockEntity(pos: BlockPos, state: BlockState) :
 
 	override fun getUpdatePacket(): Packet<ClientGamePacketListener> = ClientboundBlockEntityDataPacket.create(this)
 
-	override fun onlyOpCanSetNbt(): Boolean = true
-
 }

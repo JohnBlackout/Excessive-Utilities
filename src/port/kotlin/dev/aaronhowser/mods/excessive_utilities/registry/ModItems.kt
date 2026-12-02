@@ -1,5 +1,15 @@
 package dev.aaronhowser.mods.excessive_utilities.registry
 
+import dev.aaronhowser.mods.excessive_utilities.item.misc.RedCoalItem
+import dev.aaronhowser.mods.excessive_utilities.item.misc.WardensWakeItem
+import dev.aaronhowser.mods.excessive_utilities.item.misc.SoulFragmentItem
+import dev.aaronhowser.mods.excessive_utilities.item.misc.DropOfEvilItem
+import dev.aaronhowser.mods.excessive_utilities.item.misc.DivisionSigilItem
+import dev.aaronhowser.mods.excessive_utilities.item.misc.UnstableIngotItem
+import dev.aaronhowser.mods.excessive_utilities.item.misc.OpiniumCoreItem
+import dev.aaronhowser.mods.excessive_utilities.item.misc.EthericSwordItem
+import dev.aaronhowser.mods.excessive_utilities.item.misc.KikokuItem
+import dev.aaronhowser.mods.excessive_utilities.item.misc.HeatingCoilItem
 import dev.aaronhowser.mods.excessive_utilities.block.misc.MagicalSnowGlobeBlockItem
 import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
 import dev.aaronhowser.mods.excessive_utilities.item.AngelBlockItem
@@ -136,6 +146,21 @@ object ModItems {
 	val UPGRADE_BASE = basic("upgrade_base")
 	val SEMI_UNSTABLE_NUGGET = basic("semi_unstable_nugget")
 	val TESSERACT: RegistryObject<Item> = ITEM_REGISTRY.register("tesseract") { TesseractItem() }
+
+	// Materials and weapons with their own behaviour (stage 2.9)
+
+	val RED_COAL: RegistryObject<Item> = ITEM_REGISTRY.register("red_coal") { RedCoalItem() }
+	val WARDENS_WAKE: RegistryObject<Item> = ITEM_REGISTRY.register("wardens_wake") { WardensWakeItem() }
+	val SOUL_FRAGMENT: RegistryObject<Item> = ITEM_REGISTRY.register("soul_fragment") { SoulFragmentItem() }
+	val DROP_OF_EVIL: RegistryObject<Item> = ITEM_REGISTRY.register("drop_of_evil") { DropOfEvilItem() }
+	val DIVISION_SIGIL: RegistryObject<Item> = ITEM_REGISTRY.register("division_sigil") { DivisionSigilItem() }
+	val UNSTABLE_INGOT: RegistryObject<Item> = ITEM_REGISTRY.register("unstable_ingot") { UnstableIngotItem() }
+	val OPINIUM_CORE: RegistryObject<Item> = ITEM_REGISTRY.register("opinium_core") { OpiniumCoreItem() }
+	val ETHERIC_SWORD: RegistryObject<Item> = ITEM_REGISTRY.register("etheric_sword") { EthericSwordItem() }
+	val KIKOKU: RegistryObject<Item> = ITEM_REGISTRY.register("kikoku") { KikokuItem() }
+	val HEATING_COIL: RegistryObject<Item> = ITEM_REGISTRY.register("heating_coil") { HeatingCoilItem() }
+	val BLOCK_OF_DEMON_METAL: RegistryObject<Item> =
+		ITEM_REGISTRY.register("block_of_demon_metal") { BlockItem(ModBlocks.BLOCK_OF_DEMON_METAL.get(), Item.Properties().fireResistant()) }
 
 	// Tools and gadgets that are still plain placeholders in the original
 

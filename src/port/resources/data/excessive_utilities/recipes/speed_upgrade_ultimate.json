@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EIE",
+    "IUI",
+    "EIE"
+  ],
+  "key": {
+    "E": {
+      "item": "excessive_utilities:drop_of_evil"
+    },
+    "I": {
+      "item": "excessive_utilities:evil_infused_iron_ingot"
+    },
+    "U": {
+      "item": "excessive_utilities:speed_upgrade_magical"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:speed_upgrade_ultimate"
+  }
+}

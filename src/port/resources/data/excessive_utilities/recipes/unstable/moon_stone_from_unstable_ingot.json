@@ -1,0 +1,20 @@
+{
+  "type": "excessive_utilities:shaped_unstable",
+  "pattern": [
+    "LLL",
+    "LIL",
+    "LLL"
+  ],
+  "key": {
+    "I": {
+      "item": "excessive_utilities:unstable_ingot"
+    },
+    "L": {
+      "item": "excessive_utilities:lunar_reactive_dust"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:moon_stone",
+    "count": 9
+  }
+}

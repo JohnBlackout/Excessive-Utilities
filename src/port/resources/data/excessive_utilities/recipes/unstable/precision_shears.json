@@ -1,0 +1,18 @@
+{
+  "type": "excessive_utilities:shaped_unstable",
+  "pattern": [
+    "AI",
+    "IA"
+  ],
+  "key": {
+    "A": {
+      "item": "excessive_utilities:angel_block"
+    },
+    "I": {
+      "item": "excessive_utilities:unstable_ingot"
+    }
+  },
+  "result": {
+    "item": "excessive_utilities:precision_shears"
+  }
+}

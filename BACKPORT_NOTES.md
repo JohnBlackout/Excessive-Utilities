@@ -275,3 +275,24 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
 - Plain blocks like the original: scanner, ender_thermic_pump (hidden), trading_post, terraformer, climograph_base_unit,
   antenna, cooler, dehostilifier, dehumidifier, heater, humidifier, magic_absorption, magic_infuser (hidden, unfinished
   in the original too). Ender Quarry and Quantum Quarry recipes now convert.
+
+## Stage 2.9a — curses, soul fragments, unstable ingot, division sigil, materials
+
+- NBT instead of data components: Countdown/CraftedInMenu (Unstable Ingot), RemainingUses/Inverted (Division Sigil; no
+  RemainingUses = full 256), OpiniumTier (Opinium Core), Energy (Heating Coil), Owner (Red Coal). The recipe converter
+  turns the component ingredients/results into `forge:partial_nbt` / result `nbt` (also EntityType, RingType, Broken
+  for the lassos, angel rings and watering can of the next part).
+- `shaped_unstable` and `shaped_division` recipe types ported (all `unstable/` and `division/` recipes now load).
+- Cursed Earth + curse: the cursed flag is in the entity's persistent NBT; smoke particles are sent from the server (the
+  flag is not synced); deeper sounds via PlaySoundAtEntityEvent. The 1.21 dark tint of cursed mobs (mixin) is not ported.
+- Soul debt: kept in the player's persisted NBT; the max-health modifier is re-applied on respawn/login.
+- Kikoku: soul rending is tied to the item (1.21: an attribute). LivingHurtEvent instead of LivingIncomingDamageEvent.
+- Red Coal / Heating Coil without mixins: Red Coal uses Forge's getBurnTime (the furnace asks with its recipe type only
+  when it really burns the fuel); the Heating Coil is its own "crafting remaining item" with less FE.
+- Warden's Wake: dropped when a digging Warden is discarded (EntityLeaveLevelEvent) instead of a mixin.
+- Inversion ritual: in-memory manager ticked by LevelTickEvent (1.21: Aaron's level actors). Enemy weights hardcoded
+  (no data maps in 1.20.1; bogged left out).
+- Loot modifiers: own `excessive_utilities:add_table` (Forge 1.20.1 has none) for sigils in structures, Drop of Evil from
+  wither skeletons, soul fragments, resonating crystals. The resonating crystal modifier now uses any_of for the two ores
+  (the 1.21 data AND-ed them, so it never fired) and skips Silk Touch.
+- Loot converter: 1.21 enchantment tool predicates converted (Cursed Earth's silk touch drop).

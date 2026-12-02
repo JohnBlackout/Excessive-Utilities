@@ -1,5 +1,20 @@
 package dev.aaronhowser.mods.excessive_utilities.event
 
+import dev.aaronhowser.mods.excessive_utilities.attachment.SoulDebt
+import dev.aaronhowser.mods.excessive_utilities.handler.SoulRendHandler
+import dev.aaronhowser.mods.excessive_utilities.handler.curse.CurseHandler
+import dev.aaronhowser.mods.excessive_utilities.handler.division_sigil.DivisionSigilActivation
+import dev.aaronhowser.mods.excessive_utilities.handler.division_sigil.DivisionSigilInversion
+import dev.aaronhowser.mods.excessive_utilities.handler.division_sigil.InversionRitual
+import dev.aaronhowser.mods.excessive_utilities.item.misc.UnstableIngotItem
+import dev.aaronhowser.mods.excessive_utilities.item.misc.WardensWakeItem
+import net.minecraftforge.event.PlaySoundAtEntityEvent
+import net.minecraftforge.event.entity.EntityLeaveLevelEvent
+import net.minecraftforge.event.entity.living.LivingDeathEvent
+import net.minecraftforge.event.entity.living.LivingEvent
+import net.minecraftforge.event.entity.living.LivingHurtEvent
+import net.minecraftforge.event.entity.player.PlayerEvent
+import net.minecraftforge.event.server.ServerStoppedEvent
 import dev.aaronhowser.mods.excessive_utilities.config.ServerConfig
 import dev.aaronhowser.mods.excessive_utilities.handler.grid_power.GridPowerHandler
 import dev.aaronhowser.mods.excessive_utilities.item.CompoundBowItem
@@ -37,6 +52,28 @@ object CommonEvents {
 		forgeBus.addListener { _: TagsUpdatedEvent -> CrusherRecipe.clearOreCache() }
 		forgeBus.addListener { event: MobSpawnEvent.SpawnPlacementCheck -> SpawnBlockerRegistry.handleSpawnEvent(event) }
 		forgeBus.addListener { event: BlockEvent.BreakEvent -> DestructionWandItem.handleBreakBlockEvent(event) }
+
+		// Stage 2.9
+		forgeBus.addListener { event: PlayerEvent.PlayerRespawnEvent -> SoulDebt.onRespawn(event) }
+		forgeBus.addListener { event: PlayerEvent.PlayerLoggedInEvent -> SoulDebt.onLogin(event) }
+		forgeBus.addListener { event: PlayerEvent.ItemCraftedEvent -> UnstableIngotItem.handleCraftEvent(event) }
+		forgeBus.addListener { event: LivingHurtEvent -> SoulRendHandler.onLivingHurt(event) }
+		forgeBus.addListener { event: LivingEvent.LivingTickEvent ->
+			SoulRendHandler.onLivingTick(event)
+			CurseHandler.onLivingTick(event)
+		}
+		forgeBus.addListener { event: PlaySoundAtEntityEvent -> CurseHandler.onPlaySound(event) }
+		forgeBus.addListener { event: MobSpawnEvent.FinalizeSpawn -> CurseHandler.onFinalizeSpawn(event) }
+		forgeBus.addListener { event: LivingDeathEvent ->
+			if (!event.isCanceled) {
+				DivisionSigilActivation.handleEntityDeath(event)
+				DivisionSigilInversion.handleEntityDeath(event)
+				InversionRitual.onDeath(event)
+			}
+		}
+		forgeBus.addListener { event: TickEvent.LevelTickEvent -> InversionRitual.onLevelTick(event) }
+		forgeBus.addListener { _: ServerStoppedEvent -> InversionRitual.onServerStopped() }
+		forgeBus.addListener { event: EntityLeaveLevelEvent -> WardensWakeItem.onEntityLeave(event) }
 	}
 
 	private fun afterServerTick(event: TickEvent.ServerTickEvent) {

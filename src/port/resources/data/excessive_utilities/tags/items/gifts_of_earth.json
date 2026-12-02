@@ -1,0 +1,17 @@
+{
+  "values": [
+    "#minecraft:dirt",
+    "#minecraft:sand",
+    "#forge:gravel",
+    "#forge:ores/gold",
+    "#forge:ores/iron",
+    "#forge:ores/coal",
+    "#forge:ores/lapis",
+    "#forge:obsidian",
+    "#forge:ores/diamond",
+    "#forge:ores/redstone",
+    "#forge:ores/emerald",
+    "minecraft:grass_block",
+    "minecraft:clay"
+  ]
+}
