@@ -3,7 +3,7 @@
   "conditions": [
     {
       "condition": "minecraft:entity_properties",
-      "entity": "attacker",
+      "entity": "killer",
       "predicate": {
         "equipment": {
           "mainhand": {
