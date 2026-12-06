@@ -90,7 +90,12 @@ class SlightlyLargerChestBlockEntity(pos: BlockPos, blockState: BlockState) :
 
 /** Holds one item and gives out endless copies of it to pipes and hoppers. */
 class CreativeChestBlockEntity(pos: BlockPos, blockState: BlockState) :
-	ContainerBlockEntity(ModBlockEntityTypes.CREATIVE_CHEST.get(), pos, blockState, 1) {
+	ContainerBlockEntity(ModBlockEntityTypes.CREATIVE_CHEST.get(), pos, blockState, 1), LidBlockEntity {
+
+	// Lid animation and chest sounds (the 1.21 original has none)
+	override val lid = ChestLid(this)
+
+	override fun triggerEvent(id: Int, type: Int): Boolean = lid.triggerEvent(id, type) || super.triggerEvent(id, type)
 
 	override val itemHandler: IItemHandler by lazy {
 		object : InvWrapper(container) {
@@ -102,8 +107,15 @@ class CreativeChestBlockEntity(pos: BlockPos, blockState: BlockState) :
 		}
 	}
 
-	override fun createMenu(containerId: Int, playerInventory: Inventory, player: Player): AbstractContainerMenu =
-		SingleSlotMenu(containerId, playerInventory, container)
+	override fun createMenu(containerId: Int, playerInventory: Inventory, player: Player): AbstractContainerMenu {
+		lid.onOpen(player)
+		return object : SingleSlotMenu(containerId, playerInventory, container) {
+			override fun removed(player: Player) {
+				super.removed(player)
+				if (!player.level().isClientSide) lid.onClose(player)
+			}
+		}
+	}
 }
 
 /**

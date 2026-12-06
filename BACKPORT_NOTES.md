@@ -336,3 +336,14 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   Ender Quarry / Ender Collector / Ender Porcupine block entity renderers.
 - Worldgen fix: 1.20.1 int/float providers need the "value" wrapper (`{"type": "minecraft:uniform", "value": {...}}`);
   tools/port_worldgen.py adds it (the Depths carver and gold ore placement failed to load and blocked worlds).
+
+## Test feedback round 1
+
+- Creative Chest: lid animation and chest sounds (body/lid models split like the Player Chest).
+- Creative Harvest: breaking it no longer removes it on the client (it showed stone until reloaded).
+- Compressed blocks removed (the modpack uses All The Compressed).
+- Resturbed Mob Spawner: no jitter of the mob inside while switched off by redstone.
+- Magical Snow Globe: biome kinds match vanilla, Forge and "c" tags plus id keywords and climate, so modded
+  biomes count. Old progress keys still load.
+- Unstable Ingot: if the crafted event missed it, it takes the first open screen; with none open it explodes.
+- Chicken Wing / Flying Squid rings only work worn in a Curios ring slot.

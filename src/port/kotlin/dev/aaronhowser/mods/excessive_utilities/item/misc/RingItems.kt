@@ -61,7 +61,7 @@ abstract class HeldRingConsumer(stack: ItemStack, player: Player) : GridPowerCon
 
 }
 
-/** Charge-based rings (NBT: Charge): they drain while used and recharge otherwise. Work worn or carried. */
+/** Charge-based rings (NBT: Charge): they drain while used and recharge otherwise. Only work worn in a ring slot. */
 abstract class ChargedRingItem(properties: Item.Properties) : Item(properties), ICurioItem {
 
 	protected abstract fun maxCharge(): Int
@@ -71,8 +71,6 @@ abstract class ChargedRingItem(properties: Item.Properties) : Item(properties), 
 	protected abstract fun consumer(stack: ItemStack, player: ServerPlayer): HeldRingConsumer
 
 	override fun shouldCauseReequipAnimation(oldStack: ItemStack, newStack: ItemStack, slotChanged: Boolean): Boolean = slotChanged
-
-	override fun inventoryTick(stack: ItemStack, level: Level, entity: Entity, slotId: Int, isSelected: Boolean) = tick(entity, stack)
 
 	override fun curioTick(slotContext: SlotContext, stack: ItemStack) = tick(slotContext.entity(), stack)
 

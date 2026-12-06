@@ -54,7 +54,6 @@ import dev.aaronhowser.mods.excessive_utilities.block.qed.QedBlock
 import dev.aaronhowser.mods.excessive_utilities.block.misc.CreativeEnergySourceBlock
 import dev.aaronhowser.mods.excessive_utilities.handler.dimension.DepthsPortalBlock
 import dev.aaronhowser.mods.excessive_utilities.handler.dimension.LastMillenniumPortalBlock
-import dev.aaronhowser.mods.excessive_utilities.block.misc.CompressedBlock
 import dev.aaronhowser.mods.excessive_utilities.block.misc.RainbowGeneratorSlabBlock
 import dev.aaronhowser.mods.excessive_utilities.block.misc.SoundMufflerBlock
 import dev.aaronhowser.mods.excessive_utilities.handler.curse.CursedEarthBlock
@@ -283,24 +282,7 @@ object ModBlocks {
 	val DEPTHS_PORTAL: RegistryObject<DepthsPortalBlock> = registerBlock("depths_portal") { DepthsPortalBlock() }
 	val LAST_MILLENNIUM_PORTAL: RegistryObject<LastMillenniumPortalBlock> = registerBlock("last_millennium_portal") { LastMillenniumPortalBlock() }
 
-	/** compressed_<base>_1 .. _16: 9^n blocks each, n times as hard. */
-	private fun compressedBlocks(baseName: String, baseBlock: () -> Block): List<RegistryObject<CompressedBlock>> =
-		List(16) { i ->
-			val level = i + 1
-			registerBlock("compressed_${baseName}_$level") {
-				val base = baseBlock()
-				CompressedBlock(
-					level,
-					BlockBehaviour.Properties.copy(base).strength(base.defaultDestroyTime() * level, base.explosionResistance * level)
-				)
-			}
-		}
-
-	val COMPRESSED_COBBLESTONE = compressedBlocks("cobblestone") { Blocks.COBBLESTONE }
-	val COMPRESSED_COBBLED_DEEPSLATE = compressedBlocks("cobbled_deepslate") { Blocks.COBBLED_DEEPSLATE }
-	val COMPRESSED_DIRT = compressedBlocks("dirt") { Blocks.DIRT }
-	val COMPRESSED_SAND = compressedBlocks("sand") { Blocks.SAND }
-	val COMPRESSED_GRAVEL = compressedBlocks("gravel") { Blocks.GRAVEL }
+	// Compressed blocks are left out on purpose (the modpack has All The Compressed)
 
 	// Plain blocks in the original too (crafting parts or unfinished machines)
 	val SCANNER = registerCopied("scanner", { Blocks.IRON_BLOCK })

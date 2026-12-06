@@ -116,6 +116,11 @@ class CreativeChestBlock : FacingStorageBlock(BlockBehaviour.Properties.copy(Blo
 
 	override fun newBlockEntity(pos: BlockPos, state: BlockState): BlockEntity = CreativeChestBlockEntity(pos, state)
 
+	override fun <T : BlockEntity> getTicker(level: Level, state: BlockState, blockEntityType: BlockEntityType<T>): BlockEntityTicker<T>? {
+		if (!level.isClientSide) return null
+		return BlockEntityTicker { _, _, _, blockEntity -> (blockEntity as? LidBlockEntity)?.lid?.clientTick() }
+	}
+
 	@Deprecated("Deprecated in Java")
 	override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape = SHAPE
 

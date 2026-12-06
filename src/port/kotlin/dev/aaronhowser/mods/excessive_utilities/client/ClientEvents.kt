@@ -57,6 +57,7 @@ object ClientEvents {
 			event.registerBlockEntityRenderer(ModBlockEntityTypes.MANUAL_MILL.get()) { context -> ManualMillBER(context) }
 			event.registerBlockEntityRenderer(ModBlockEntityTypes.TRASH_CAN.get()) { context -> ChestLidRenderer(context) }
 			event.registerBlockEntityRenderer(ModBlockEntityTypes.PLAYER_CHEST.get()) { context -> ChestLidRenderer(context) }
+			event.registerBlockEntityRenderer(ModBlockEntityTypes.CREATIVE_CHEST.get()) { context -> ChestLidRenderer(context) }
 			event.registerBlockEntityRenderer(ModBlockEntityTypes.CREATIVE_HARVEST.get()) { context -> CreativeHarvestRenderer(context) }
 			event.registerBlockEntityRenderer(ModBlockEntityTypes.RESTURBED_MOB_SPAWNER.get()) { context -> ResturbedMobSpawnerRenderer(context) }
 			event.registerBlockEntityRenderer(ModBlockEntityTypes.RAINBOW_GENERATOR.get()) { context ->

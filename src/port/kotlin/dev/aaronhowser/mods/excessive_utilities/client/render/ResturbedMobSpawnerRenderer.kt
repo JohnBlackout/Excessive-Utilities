@@ -31,11 +31,14 @@ class ResturbedMobSpawnerRenderer(context: BlockEntityRendererProvider.Context) 
 		val size = maxOf(entity.bbWidth, entity.bbHeight)
 		if (size > 1f) scale /= size
 		poseStack.translate(0.5, 0.4, 0.5)
-		poseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTick.toDouble(), spawner.getoSpin(), spawner.spin).toFloat() * 10f))
+		// Switched off by redstone the spawner stops ticking, so the last two spin values stay apart: don't blend them
+		val powered = level.hasNeighborSignal(blockEntity.blockPos)
+		val spin = if (powered) spawner.spin else Mth.lerp(partialTick.toDouble(), spawner.getoSpin(), spawner.spin)
+		poseStack.mulPose(Axis.YP.rotationDegrees(spin.toFloat() * 10f))
 		poseStack.translate(0.0, -0.2, 0.0)
 		poseStack.mulPose(Axis.XP.rotationDegrees(-30f))
 		poseStack.scale(scale, scale, scale)
-		entityRenderer.render(entity, 0.0, 0.0, 0.0, 0f, partialTick, poseStack, bufferSource, packedLight)
+		entityRenderer.render(entity, 0.0, 0.0, 0.0, 0f, if (powered) 0f else partialTick, poseStack, bufferSource, packedLight)
 		poseStack.popPose()
 	}
 

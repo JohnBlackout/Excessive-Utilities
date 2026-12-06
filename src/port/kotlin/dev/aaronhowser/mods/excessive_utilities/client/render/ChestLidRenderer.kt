@@ -3,6 +3,7 @@ package dev.aaronhowser.mods.excessive_utilities.client.render
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
 import dev.aaronhowser.mods.excessive_utilities.ExcessiveUtilities
+import dev.aaronhowser.mods.excessive_utilities.block.storage.CreativeChestBlock
 import dev.aaronhowser.mods.excessive_utilities.block.storage.PlayerChestBlock
 import dev.aaronhowser.mods.excessive_utilities.block.storage.TrashCanBlock
 import dev.aaronhowser.mods.excessive_utilities.block_entity.storage.LidBlockEntity
@@ -37,6 +38,7 @@ class ChestLidRenderer<T>(
 		val lidModelLocation = when {
 			block is PlayerChestBlock -> PLAYER_CHEST_LID
 			block is TrashCanBlock && block.type == TrashCanBlock.Type.CHEST -> TRASH_CHEST_LID
+			block is CreativeChestBlock -> CREATIVE_CHEST_LID
 			else -> return
 		}
 
@@ -80,7 +82,8 @@ class ChestLidRenderer<T>(
 
 		val TRASH_CHEST_LID: ResourceLocation = ExcessiveUtilities.modResource("block/trash_can_chest_lid")
 		val PLAYER_CHEST_LID: ResourceLocation = ExcessiveUtilities.modResource("block/player_chest_lid")
-		val LID_MODELS: List<ResourceLocation> = listOf(TRASH_CHEST_LID, PLAYER_CHEST_LID)
+		val CREATIVE_CHEST_LID: ResourceLocation = ExcessiveUtilities.modResource("block/creative_chest_lid")
+		val LID_MODELS: List<ResourceLocation> = listOf(TRASH_CHEST_LID, PLAYER_CHEST_LID, CREATIVE_CHEST_LID)
 	}
 
 }

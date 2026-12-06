@@ -32,8 +32,16 @@ class UnstableIngotItem(properties: Item.Properties = Item.Properties()) : Item(
 		val countdown = tag.getInt(COUNTDOWN_NBT)
 
 		val currentMenu = getCurrentMenuId(entity)
-		if (!tag.contains(MENU_NBT) && currentMenu == VANILLA_CRAFTING_MENU_ID) tag.putString(MENU_NBT, currentMenu.toString())
-		val requiredMenu = if (tag.contains(MENU_NBT)) tag.getString(MENU_NBT) else return
+		// The crafted event can miss the stack (shift-click, or crafting tables from other mods); then the first
+		// screen it is seen in counts. With no screen open it has already left the table.
+		if (!tag.contains(MENU_NBT)) {
+			if (currentMenu == null) {
+				explode(level, entity, stack)
+				return
+			}
+			tag.putString(MENU_NBT, currentMenu.toString())
+		}
+		val requiredMenu = tag.getString(MENU_NBT)
 
 		if (countdown <= 0 || currentMenu?.toString() != requiredMenu) {
 			explode(level, entity, stack)
@@ -65,7 +73,6 @@ class UnstableIngotItem(properties: Item.Properties = Item.Properties()) : Item(
 		const val MENU_NBT = "CraftedInMenu"
 		const val MAX_COUNTDOWN = 20 * 10
 		const val EXPLOSION_RADIUS = 2.0f
-		val VANILLA_CRAFTING_MENU_ID = ResourceLocation("minecraft", "crafting")
 
 		private fun getCurrentMenuId(player: Player): ResourceLocation? {
 			val type = try {

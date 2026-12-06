@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 
 /** One slot in the middle: Mini Chest and Creative Chest. */
-class SingleSlotMenu(
+open class SingleSlotMenu(
 	containerId: Int,
 	playerInventory: Inventory,
 	val chestContainer: Container,

@@ -4,13 +4,9 @@ import dev.aaronhowser.mods.excessive_utilities.config.ClientConfig
 import dev.aaronhowser.mods.excessive_utilities.config.ServerConfig
 import dev.aaronhowser.mods.excessive_utilities.registry.ModBlockEntityTypes
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet
-import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.core.BlockPos
-import net.minecraft.network.chat.Component
 import net.minecraft.tags.GameEventTags
-import net.minecraft.world.item.ItemStack
-import net.minecraft.world.item.TooltipFlag
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelAccessor
@@ -25,9 +21,7 @@ import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.VoxelShape
 import net.minecraftforge.client.event.sound.PlaySoundEvent
 import net.minecraftforge.event.VanillaGameEvent
-import java.util.Locale
 import java.util.WeakHashMap
-import kotlin.math.pow
 
 /** Silences sounds (client) and sculk/warden vibrations (server) around it. */
 class SoundMufflerBlock : Block(BlockBehaviour.Properties.copy(Blocks.WHITE_WOOL)), EntityBlock {
@@ -83,17 +77,6 @@ class SoundMufflerBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Mo
 			if (!gameEvent.`is`(GameEventTags.VIBRATIONS) && !gameEvent.`is`(GameEventTags.SHRIEKER_CAN_LISTEN) && !gameEvent.`is`(GameEventTags.WARDEN_CAN_LISTEN)) return
 			if (isMufflerInRange(event.level, event.eventPosition, ServerConfig.CONFIG.soundMufflerRadius.get())) event.isCanceled = true
 		}
-	}
-
-}
-
-/** 9^level of the base block in one. */
-class CompressedBlock(compressionLevel: Int, properties: BlockBehaviour.Properties) : Block(properties) {
-
-	private val formatted = "%,d".format(Locale.US, 9.0.pow(compressionLevel).toLong())
-
-	override fun appendHoverText(stack: ItemStack, level: BlockGetter?, tooltip: MutableList<Component>, flag: TooltipFlag) {
-		tooltip += Component.literal(formatted).withStyle(ChatFormatting.GRAY)
 	}
 
 }

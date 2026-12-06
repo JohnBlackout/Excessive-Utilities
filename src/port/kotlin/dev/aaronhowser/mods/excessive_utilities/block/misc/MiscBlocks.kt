@@ -114,8 +114,15 @@ class CreativeHarvestBlock : Block(BlockBehaviour.Properties.copy(Blocks.STONE))
 
 	override fun onDestroyedByPlayer(state: BlockState, level: Level, pos: BlockPos, player: Player, willHarvest: Boolean, fluid: FluidState): Boolean {
 		val harvest = level.getBlockEntity(pos) as? CreativeHarvestBlockEntity
-		if (!willHarvest || player.isSecondaryUseActive || level !is ServerLevel || harvest == null) {
+		if (player.isSecondaryUseActive || harvest == null) {
 			return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid)
+		}
+		// The client must not remove it either: a new block entity there would show stone until the next update
+		if (level !is ServerLevel) return false
+		if (!willHarvest) {
+			// Creative mode: no drops, the block stays
+			level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS)
+			return false
 		}
 
 		val params = LootParams.Builder(level)
@@ -124,7 +131,8 @@ class CreativeHarvestBlock : Block(BlockBehaviour.Properties.copy(Blocks.STONE))
 			.withParameter(LootContextParams.THIS_ENTITY, player)
 		for (drop in harvest.mimicBlockState.getDrops(params)) popResource(level, pos, drop)
 
-		// The block stays
+		// The block stays; resend it in case the client already showed it broken
+		level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS)
 		return false
 	}
 
