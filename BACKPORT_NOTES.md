@@ -334,3 +334,5 @@ Extension functions most used: `toComponent`, `isItem`, `isBlock`, `saveItems`, 
   walls).
 - Visuals not ported: Angel Ring wings on the player, ring recharge bar, builder/destruction wand preview, the QED /
   Ender Quarry / Ender Collector / Ender Porcupine block entity renderers.
+- Worldgen fix: 1.20.1 int/float providers need the "value" wrapper (`{"type": "minecraft:uniform", "value": {...}}`);
+  tools/port_worldgen.py adds it (the Depths carver and gold ore placement failed to load and blocked worlds).
